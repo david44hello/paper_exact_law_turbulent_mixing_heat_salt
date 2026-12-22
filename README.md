@@ -30,3 +30,15 @@ pdflatex -interaction=nonstopmode exact_law_turbulent_mixing_heat_salt.tex
 ## Rights
 
 All rights reserved.
+
+<!-- TIMESTAMP_PROOFS_START -->
+## Cryptographic Timestamp Proofs
+
+Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
+
+- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-22 02:39:26 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-22 02:39 UTC`)
+
+Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
+
+*Verify independently:* drag any `.ots` file together with its certified file onto [opentimestamps.org](https://opentimestamps.org), or verify any `.tsr` file with `openssl ts -verify`.
+<!-- TIMESTAMP_PROOFS_END -->
