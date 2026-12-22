@@ -1,0 +1,556 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,enumitem,graphicx,microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\hypersetup{
+  pdftitle={One Exact Law Caps How Differently 3D Turbulence Mixes Heat, Salt, and Elements},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Nu}{Nu}
+\DeclareMathOperator{\Prandtl}{Pr}
+\DeclareMathOperator{\Rey}{Re}
+\DeclareMathOperator{\Ray}{Ra}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+
+\title[One Exact Law Caps Unequal Turbulent Mixing]{One Exact Law Caps How Differently 3D Turbulence Mixes Heat, Salt, and Elements}
+\author{Dave Goel}
+\subjclass[2020]{Primary 76F25; Secondary 76R50, 76E06, 86A05}
+\keywords{differential diffusion, turbulent transport, double-diffusive convection, salt fingering, semiconvection, Gram matrix, Nusselt number, Reynolds analogy}
+
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25510818}{December 22, 2026, 02:44 UTC}\footnotemark[1]
+\end{center}
+\vspace{0.4\baselineskip}
+
+\begin{abstract}
+Turbulent transport of several diffusing scalars (heat, salt, dissolved gases, helium, and heavy elements in oceans, stars, and giant-planet interiors) is routinely modeled by Reynolds analogy, which assigns every scalar the same eddy diffusivity. We prove an exact, parameter-free compatibility law that limits how far the eddy diffusivities $K_i$ of different scalars can differ. It holds for every statistically stationary three-dimensional incompressible flow with nonzero scalar transport, passive or buoyancy-driven, in triply periodic domains without net through-flow and in fixed-value (Dirichlet) or fixed-flux (Neumann) layers, at arbitrary Reynolds, Rayleigh, and Prandtl numbers, advecting $M \ge 2$ scalars with molecular diffusivities $\kappa_1,\dots,\kappa_M > 0$ and parallel mean gradients. Exact variance and cross-variance balances express each microscale scalar-gradient correlation $\rho_{ij}$ through $K_i$, $K_j$, $\kappa_i$, and $\kappa_j$ alone, and force the matrix with entries $(K_i+K_j)/(\kappa_i+\kappa_j)$ to be positive semidefinite. For two scalars with $\tau = \kappa_j/\kappa_i < 1$ this gives $\tau \le K_j/K_i \le 1/\tau$, the Nusselt monotonicity $\Nu_j \ge \Nu_i$ with $1 \le (\Nu_j-1)/(\Nu_i-1) \le \tau^{-2}$ in all three geometries, and the gradient-alignment floor $|\rho_{ij}| \ge 2\sqrt{\tau}/(1+\tau)$, attained exactly at Reynolds analogy; an explicit periodic shear family attains the upper diffusivity endpoint and approaches the lower one. For $M \ge 3$ scalars the law excludes diffusivity triples that satisfy every pairwise bound. Combined with the energy budget of unforced Boussinesq double-diffusive convection, it forbids Reynolds analogy, bounds the turbulent flux ratio by $\tau R_\rho \le \gamma < 1$ in salt fingering and $\tau R_0 \le \gamma < 1$ in semiconvection, rules out stationary dissipating states for $R_\rho \ge 1/\tau$ or $R_0 \ge 1/\tau$, forces $\gamma \to 1$ along every salt-fingering branch that approaches $R_\rho = 1/\tau$, and gives the thermal-flux-to-dissipation floor $\tau R_\rho/(1-\tau R_\rho)$, which exceeds Osborn's $0.20$ once $\tau R_\rho > 1/6$. We also derive a closed-form buoyancy-gradient norm, an extension to non-parallel mean gradients, and exact finite-time-window balances, and we test the results in $57$ three-dimensional direct numerical simulations of ocean salt fingering, low-Prandtl-number semiconvection, three-scalar turbulence, and wall-bounded layers, together with a nine-scalar tilted-front simulation.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{Public chronology (all times UTC; \href{https://github.com/david44hello/paper_exact_law_turbulent_mixing_heat_salt/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
+\item \textbf{2026-12-22, 02:42 UTC} --- v1 (GitHub): Full PDF and \LaTeX{} source posted publicly (\url{https://github.com/david44hello/paper_exact_law_turbulent_mixing_heat_salt/tree/v1}).
+\item \textbf{2026-12-22, 02:44 UTC} --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25510818}{doi:10.5281/zenodo.25510818} (latest version at \href{https://doi.org/10.5281/zenodo.25510817}{doi:10.5281/zenodo.25510817}).
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+
+\section{Introduction}
+\label{sec:intro}
+
+Across geophysical, astrophysical, and engineering fluid dynamics, turbulent flows simultaneously transport multiple scalars whose molecular diffusivities $\kappa_1 > \kappa_2 > \dots > \kappa_M > 0$ span orders of magnitude: heat and salt in Earth's oceans ($\tau = \kappa_S / \kappa_T \approx 0.01$)~\cite{Schmitt1994,Radko2013}, dissolved $\mathrm{CO}_2$, oxygen, and nutrients in marine biogeochemistry, heat, helium, and heavy elements in stellar interiors and the dilute cores of Jupiter and Saturn revealed by \emph{Juno} gravity measurements and \emph{Cassini} ring seismology ($\Prandtl, \tau \sim 10^{-2}$--$10^{-1}$)~\cite{Wahl2017,Moll2017,Garaud2018,MankovichFuller2021,Fuentes2024}, and fuel, oxidizer, and enthalpy in turbulent mixing~\cite{YeungPope1993}. Standard eddy-diffusivity parameterizations invoke Reynolds analogy---assuming identical macroscopic turbulent diffusivities $K_i = K_j$ once the Reynolds number is large---yet both laboratory measurements and direct numerical simulations (DNS) demonstrate that differential molecular diffusion persists even at high Reynolds numbers, controlling the spontaneous emergence of thermohaline staircases~\cite{Radko2003,Brown2013,Caulfield2021}, elevating oceanic mixing efficiency far above Osborn's classical $0.20$ shear-turbulence benchmark~\cite{Osborn1980,PeltierCaulfield2003,Gregg2018}, and governing whether giant-planet dilute cores survive over gigayear timescales~\cite{Mirouh2012,Wood2013,Fuentes2024}.
+
+Prior analytical, homogenization, and diagnostic studies established important precursors in distinct specialized settings:
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \emph{Interfacial variational flux-ratio bounds:} Stern~\cite{Stern1982} applied Howard-type variational methods to transport across a sharp two-layer diffusive interface between semi-infinite layers, proving an interfacial flux-ratio lower bound $\sqrt{\tau}$ (and extending relative-flux inequalities to a third solute). Bulk three-dimensional low-$\Prandtl$ semiconvection DNS~\cite{Rosenblum2011,Mirouh2012,Wood2013,Moll2017,Garaud2018} distinguish bulk from sharp-interface transport and routinely exhibit total flux ratios dipping below $\sqrt{\tau}$ at low inverse density ratio $R_0$.
+  \item \emph{Background-method Nusselt ceilings and plate cross-variance balances:} Balmforth \emph{et al.}~\cite{Balmforth2006} adapted the Doering--Constantin background method~\cite{DoeringConstantin1994} to bound the Nusselt number of the unstably stratified scalar in wall-bounded DDC, explicitly combining kinetic energy, scalar variance, and cross-variance balances (their Eqs.~(3.5)--(3.9) and (3.21), alongside Joseph's energy-stability criterion), while Traxler \emph{et al.}~\cite{Traxler2011}, Radko~\cite{Radko2013}, Yang \emph{et al.}~\cite{Yang2015,Yang2016}, and Garaud~\cite{Garaud2018} developed asymptotic, parasitic-saturation, and Grossmann--Lohse scaling theories for $\Nu_T$, $\Nu_S$, and flux ratios $\gamma$ (noting the energetic balance of Shen and Veronis~\cite{ShenVeronis1997}).
+  \item \emph{Two-scalar differential diffusion, periodic homogenization, and sorted-buoyancy diagnostics:} For two oceanic tracers, de Szoeke~\cite{DeSzoeke1998} (his Eqs.~(12)--(20)) derived the equilibrium gradient-correlation threshold $2\sqrt{\kappa_1\kappa_2}/(\kappa_1+\kappa_2)$ and reciprocal diffusivity-ratio branches; in isotropic passive-scalar DNS, Yeung and Pope~\cite{YeungPope1993} and Yeung~\cite{Yeung1998} measured joint gradient correlations and cross-dissipation coherency; in periodic passive-scalar homogenization, Avellaneda and Vergassola~\cite{Avellaneda1995} (their Eq.~(14)), Majda and Kramer~\cite{MajdaKramer1999} (their Eq.~(55) for exact Fourier-mode oscillating shear diffusivities), and Murphy \emph{et al.}~\cite{Murphy2017} (their Eq.~(18)) obtained Stieltjes spectral representations $K(\kappa) = \int \frac{\kappa}{\kappa^2+\lambda^2}\,d\mu(\lambda)$ whose kernel integrand implicitly induces the positive-semidefinite Pick/Loewner matrix $(K_i+K_j)/(\kappa_i+\kappa_j)$ for periodic passive flows; Radko~\cite{Radko2005} (pp.~95--96) analyzed the approach of $\gamma_{\mathrm{SF}}$ to unity and its interior minimum in thermohaline staircase theory; and Middleton and Taylor~\cite{MiddletonTaylor2020,Middleton2021,MiddletonTaylor2025} (building on Winters \emph{et al.}~\cite{Winters1995}) linked local sorted-buoyancy BPE release to pointwise scalar-gradient alignment angles.
+\end{enumerate}
+
+Building directly upon these foundations, the present paper establishes a unified, elementary PDE framework that extends beyond prior work in five concrete directions: (a) a single direct cross-variance proof of $M$-component positive-semidefinite compatibility ($\mathbf{A}_{ij} = (K_i+K_j)/(\kappa_i+\kappa_j) \succeq 0$, equivalently $\widetilde{\mathbf{G}} \succeq 0$) covering \emph{both} active and passive nonlinear 3D flows across triply-periodic, fixed-value Dirichlet, and fixed-flux Neumann geometries without invoking periodic homogenization; (b) explicit $M \ge 3$ determinantal elliptope geometry in diffusivity-ratio coordinates, rigid principal-minor boundary locking, an exact rational pairwise-feasible forbidden tuple ($\det\widetilde{\mathbf{G}} = -6561/10201 < 0$), and the finite-energy realizability obstruction $\ker\mathbf{A} \subseteq \mathbf{K}^\perp$; (c) the fixed-flux Neumann centered-gradient congruence $(D\mathbf{B}^{\mathrm{N}}D)_{ij} = (K_i^{\mathrm{eff}} + K_j^{\mathrm{eff}})/(\kappa_i + \kappa_j) \succeq 0$, unifying the exact excess-Nusselt envelope $1 \le (\Nu_j - 1)/(\Nu_i - 1) \le \tau_{ij}^{-2}$ and flow-independent monotonicity $\Nu_j \ge \Nu_i$ across all three geometries; (d) unified derivation of turbulent and (periodic/Dirichlet) total bulk double-diffusive flux-ratio bounds, necessary stationary nonexistence restrictions $R_\rho, R_0 < 1/\tau$, the conditional squeeze pinch, and the thermal-flux-to-dissipation floor $\Gamma_{\mathrm{SF}} \ge \tau R_\rho/(1-\tau R_\rho)$; and (e) explicit non-parallel 3D cross-diffusivity elliptope and finite-time-window transient identities.
+
+\medskip\noindent\textbf{Summary of main results.}
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \textbf{Exact cross-dissipation identity, universal diffusivity envelope, and unified Nusselt bounds (Theorem~\ref{thm:envelope}):} In triply-periodic, fixed-value Dirichlet, and fixed-flux Neumann domains (zero boundary terms in all three), the normalized microscale gradient correlation $\rho_{ij}$ satisfies the exact algebraic law $\rho_{ij} = \sgn(G_i G_j)\frac{\sqrt{\kappa_i\kappa_j}}{\kappa_i+\kappa_j}(\sqrt{K_i/K_j} + \sqrt{K_j/K_i})$, forcing $\tau_{ij} \le K_j/K_i \le 1/\tau_{ij}$, universal Nusselt monotonicity $\Nu_j \ge \Nu_i$ and the unified stationary excess-Nusselt envelope $1 \le (\Nu_j - 1)/(\Nu_i - 1) \le \tau_{ij}^{-2}$ for every $\kappa_j < \kappa_i$ in all three geometries (via a centered-gradient Gram congruence in fixed-flux Neumann layers), and the universal microscale alignment floor $|\rho_{ij}| \ge 2\sqrt{\tau_{ij}}/(1+\tau_{ij})$ achieved uniquely at Reynolds analogy ($19.80\%$ for seawater $\tau = 0.01$). An exact nonlinear unidirectional shear family $\mathbf{u} = W\cos(kx)\cos(\omega t)\hat{\mathbf{z}}$ sweeps the entire interval $(\tau_{ij}, 1/\tau_{ij}]$, achieving exact saturation at the upper endpoint, asymptotic saturation at the lower endpoint, and the exact Reynolds-analogy floor at $\omega_* = k^2\sqrt{\kappa_i\kappa_j}$.
+  \item \textbf{$M$-component positive-semidefinite Gram elliptope (Theorem~\ref{thm:elliptope}):} The unsigned diffusivity-ratio matrix $\widetilde{\mathbf{G}}(K_1,\dots,K_M)$ is congruent to the spacetime $L^2$ gradient Gram matrix and therefore satisfies $\widetilde{\mathbf{G}} \succeq 0$. For $M = 3$, $\det\widetilde{\mathbf{G}} \ge 0$ strictly forbids pairwise-feasible diffusivity tuples (e.g., $\det\widetilde{\mathbf{G}} = -6561/10201 \approx -0.6432 < 0$ for $\kappa_1:\kappa_2:\kappa_3 = 1:0.1:0.01$ and $K_2/K_1 = 10, K_3/K_2 = 0.1$), rigidly locks $\widetilde{G}_{13} = \widetilde{G}_{23}$ whenever pair $(1,2)$ saturates, and carries an explicit single-frequency periodic shear curve on $\det\widetilde{\mathbf{G}} = 0$.
+  \item \textbf{Double-diffusive regime separation, necessary stationary cutoffs, conditional squeeze pinch, and thermal-flux floor (Theorems~\ref{thm:ddc}--\ref{thm:pinch}):} Coupling $\widetilde{\mathbf{G}} \succeq 0$ with the exact unforced Boussinesq kinetic-energy budget strictly forbids Reynolds analogy ($K_S = K_T$), establishes the necessary stationary conditions $R_\rho < 1/\tau$ and $R_0 < 1/\tau$ at arbitrary amplitude, yields universal bulk turbulent flux-ratio envelopes $\tau R_\rho \le \gamma_{\mathrm{SF}}^{\mathrm{turb}} < 1$ and $\tau R_0 \le \gamma_{\mathrm{ODDC}}^{\mathrm{turb}} < 1$ (and periodic/Dirichlet total bounds $\gamma_{\mathrm{SF}}^{\mathrm{tot}} > \tau R_\rho$ and $\tau R_0 \le \gamma_{\mathrm{ODDC}}^{\mathrm{tot}} < 1$, comparing numerically with Stern's sharp-interface $\sqrt{\tau}$ across $R_0 = \tau^{-1/2}$), squeezes $\gamma_{\mathrm{SF}}^{\mathrm{turb}}(R_\rho) \to 1^-$ along sustained high-$\Ray$ branches to guarantee an interior minimizer whenever an initial decrease occurs, and proves the thermal-flux-to-dissipation floor $\Gamma_{\mathrm{SF}} \ge \tau R_\rho/(1-\tau R_\rho)$ (exceeding Osborn's $0.20$ shear-turbulence benchmark for $\tau R_\rho > 1/6$).
+  \item \textbf{Closed-form buoyancy-gradient norm, 3D non-parallel fronts, and finite-window diagnostics (Theorems~\ref{thm:bpe}--\ref{thm:finite}):} We express the exact microscale buoyancy-gradient squared norm $\langle|\nabla b|^2\rangle$ purely in terms of macroscopic fluxes $(K_T, K_S)$ (contrasted explicitly with the diffusive buoyancy-variance budget $\chi_b$), extend $\mathbf{G} \succeq 0$ to arbitrary non-parallel 3D mean gradients $\mathbf{g}_1,\dots,\mathbf{g}_M$ (tilted oceanic fronts~\cite{RuddickKerr2003}), and derive exact finite-time-window balances for transient DNS verification.
+  \item \textbf{Three-dimensional direct numerical simulations and separate numerical checks:} Section~\ref{sec:dns} tests these laws in four suites of 3D double-precision DNS (ocean salt fingering, low-$\Prandtl$ planetary semiconvection, $M=3$ isotropic/stratified/rotating turbulence, and wall-bounded Dirichlet/Neumann layers plus tilted 3D fronts), and Section~\ref{sec:verification} reports algebraic and numerical checks made with a separate code.
+\end{enumerate}
+
+\section{Governing Equations, Geometries, and Exact Cross-Variance Balances}
+\label{sec:setup}
+
+Let $\mathbf{u}(\mathbf{x},t)$ be a sufficiently smooth, divergence-free ($\nabla\cdot\mathbf{u} = 0$) three-dimensional velocity field advecting $M \ge 2$ scalar fields $C_1,\dots,C_M$ with constant strictly positive molecular diffusivities $\kappa_1,\dots,\kappa_M > 0$ (not required to be distinct; when ordering pairs we write $\kappa_j \le \kappa_i$ so $\tau_{ij} := \kappa_j/\kappa_i \in (0, 1]$). We consider three canonical domain geometries simultaneously:
+\begin{enumerate}[label=(\Alph*),leftmargin=*,nosep]
+  \item[\textbf{(P)}] \emph{Triply-periodic homogeneous turbulence:} $\Omega = \mathbb{T}^3 = \prod_{\alpha=1}^3 [0, L_\alpha)$, with uniform mean gradients $\mathbf{g}_i \in \mathbb{R}^3 \setminus \{\mathbf{0}\}$ and decomposition $C_i(\mathbf{x},t) = \mathbf{g}_i\cdot\mathbf{x} + c_i(\mathbf{x},t)$ where $\mathbf{u}, c_i$ are $\mathbb{T}^3$-periodic.
+  \item[\textbf{(D)}] \emph{Fixed-value (Dirichlet) wall-bounded layer:} $\Omega = \Omega_\perp \times [0, H]$ (horizontally periodic, or horizontal cross-section $\Omega_\perp$ with insulating impermeable sidewalls $\mathbf{n}\cdot\nabla c_i = 0$, $\mathbf{u}\cdot\mathbf{n} = 0$ on $\partial\Omega_\perp\times[0,H]$), uniform vertical background gradients $\mathbf{g}_i = G_i\hat{\mathbf{z}}$ with $G_i = (C_i(H) - C_i(0))/H \ne 0$, decomposition $C_i(\mathbf{x},t) = C_i(0) + G_i z + c_i(\mathbf{x},t)$ satisfying $c_i|_{z=0,H} = 0$, and impermeable plates $w|_{z=0,H} = 0$ (no-slip or stress-free).
+  \item[\textbf{(N)}] \emph{Fixed-flux (Neumann) wall-bounded layer:} Same domain $\Omega = \Omega_\perp \times [0, H]$ with fixed uniform vertical boundary fluxes $F_i = -\kappa_i\partial_z C_i|_{z=0,H} = -\kappa_i G_i^{\mathrm{flux}} \ne 0$, decomposition $C_i(\mathbf{x},t) = G_i^{\mathrm{flux}} z + c_i(\mathbf{x},t)$ satisfying $\partial_z c_i|_{z=0,H} = 0$, insulating sidewalls, and impermeable plates $w|_{z=0,H} = 0$.
+\end{enumerate}
+
+In all three geometries, the scalar fluctuations obey the exact advection--diffusion equations
+\begin{equation}
+  \partial_t c_i + \mathbf{u}\cdot\nabla c_i + \mathbf{u}\cdot\mathbf{g}_i = \kappa_i \nabla^2 c_i, \qquad i = 1,\dots,M,
+  \label{eq:scalar-pde}
+\end{equation}
+with $\mathbf{g}_i = G_i\hat{\mathbf{z}}$ in (D) and $\mathbf{g}_i = G_i^{\mathrm{flux}}\hat{\mathbf{z}}$ in (N). No assumption is placed on the momentum equation driving $\mathbf{u}$ in Theorems~\ref{thm:envelope}--\ref{thm:elliptope} and~\ref{thm:nonparallel}: the flow may be passive, buoyancy-driven, rotating, magnetized, forced, laminar, or fully turbulent at arbitrary $\Rey$.
+
+For any finite averaging window $[t_0, t_0+T]$ ($T > 0$), denote the spacetime volume average and normalized endpoint drift by
+\begin{equation}
+  \langle f \rangle_T := \frac{1}{T|\Omega|}\int_{t_0}^{t_0+T}\!\!\int_\Omega f(\mathbf{x},t)\,d\mathbf{x}\,dt,
+  \qquad
+  \Delta_T(f) := \frac{1}{T|\Omega|}\int_\Omega \big[f(\mathbf{x},t_0+T) - f(\mathbf{x},t_0)\big]\,d\mathbf{x},
+\end{equation}
+and write $\langle f \rangle := \lim_{T\to\infty}\langle f \rangle_T$ in statistically stationary states (where $L^2$-boundedness guarantees $\lim_{T\to\infty}\Delta_T(c_i c_j) = 0$).
+
+\begin{lemma}[Exact Zero-Boundary-Term Variance and Cross-Variance Balances]
+\label{lem:cross-balance}
+In all three geometries \textup{(P)}, \textup{(D)}, and \textup{(N)}, every sufficiently regular solution of~\eqref{eq:scalar-pde} satisfies, for every $i,j \in \{1,\dots,M\}$ and every finite window $[t_0, t_0+T]$,
+\begin{align}
+  \frac{1}{2}\Delta_T(c_i^2) + \mathbf{g}_i\cdot\langle\mathbf{u}c_i\rangle_T &= -\kappa_i\langle|\nabla c_i|^2\rangle_T, \label{eq:var-fin}\\
+  \Delta_T(c_i c_j) + \mathbf{g}_i\cdot\langle\mathbf{u}c_j\rangle_T + \mathbf{g}_j\cdot\langle\mathbf{u}c_i\rangle_T &= -(\kappa_i + \kappa_j)\langle\nabla c_i\cdot\nabla c_j\rangle_T. \label{eq:cross-fin}
+\end{align}
+In particular, whenever the flow is statistically stationary ($\Delta_T(c_i c_j) \to 0$),
+\begin{equation}
+  -\mathbf{g}_i\cdot\langle\mathbf{u}c_i\rangle = \kappa_i\langle|\nabla c_i|^2\rangle,
+  \qquad
+  -\mathbf{g}_i\cdot\langle\mathbf{u}c_j\rangle - \mathbf{g}_j\cdot\langle\mathbf{u}c_i\rangle = (\kappa_i + \kappa_j)\langle\nabla c_i\cdot\nabla c_j\rangle.
+  \label{eq:stat-balances}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Multiply~\eqref{eq:scalar-pde} for $c_i$ by $c_j$, multiply~\eqref{eq:scalar-pde} for $c_j$ by $c_i$, add the resulting equations, and integrate over $\Omega \times [t_0, t_0+T]$. By the product rule and divergence theorem,
+\begin{equation*}
+  \int_\Omega \big[c_j(\mathbf{u}\cdot\nabla c_i) + c_i(\mathbf{u}\cdot\nabla c_j)\big]\,d\mathbf{x}
+  = \int_{\partial\Omega} (\mathbf{u}\cdot\mathbf{n})\,c_i c_j\,dS - \int_\Omega (\nabla\cdot\mathbf{u})\,c_i c_j\,d\mathbf{x} = 0,
+\end{equation*}
+since $\nabla\cdot\mathbf{u} = 0$ in $\Omega$ and $\mathbf{u}\cdot\mathbf{n} = 0$ on solid boundaries (or cancels by periodicity in (P)). For the diffusive terms, Green's first identity gives
+\begin{equation*}
+  \int_\Omega \big(\kappa_i c_j\nabla^2 c_i + \kappa_j c_i\nabla^2 c_j\big)\,d\mathbf{x}
+  = \int_{\partial\Omega}\big(\kappa_i c_j\nabla c_i\cdot\mathbf{n} + \kappa_j c_i\nabla c_j\cdot\mathbf{n}\big)\,dS
+    - (\kappa_i + \kappa_j)\int_\Omega \nabla c_i\cdot\nabla c_j\,d\mathbf{x}.
+\end{equation*}
+The boundary integral vanishes identically in (P) by periodicity, in (D) because $c_i = c_j = 0$ on $z = 0, H$ and $\nabla c_i\cdot\mathbf{n} = \nabla c_j\cdot\mathbf{n} = 0$ on sidewalls, and in (N) because $\nabla c_i\cdot\mathbf{n} = \nabla c_j\cdot\mathbf{n} = 0$ on all boundaries. Dividing by $T|\Omega|$ yields~\eqref{eq:cross-fin}, and setting $j = i$ yields~\eqref{eq:var-fin}.
+\end{proof}
+
+\begin{lemma}[Exact Nusselt Identifications in Dirichlet and Neumann Layers]
+\label{lem:nusselt}
+Let $\mathbf{g}_i = G_i\hat{\mathbf{z}}$ in \textup{(P)} (with zero net vertical through-flow $\langle w\rangle_{\mathrm{horiz}} = 0$) or \textup{(D)}, or $\mathbf{g}_i = G_i^{\mathrm{flux}}\hat{\mathbf{z}}$ in \textup{(N)} (under uniform-in-time $H^2(\Omega)$ regularity or an ergodic stationary measure on $C^1(\bar{\Omega})$) for a statistically stationary flow.
+\begin{enumerate}[label=(\roman*),leftmargin=*,nosep]
+  \item In \textup{(P)} and \textup{(D)}, defining the turbulent eddy diffusivity $K_i := -\langle w c_i\rangle/G_i$ and Nusselt number $\Nu_i := \langle w C_i - \kappa_i\partial_z C_i\rangle/(-\kappa_i G_i)$, we have $K_i = \kappa_i(\Nu_i - 1) = \kappa_i\langle|\nabla c_i|^2\rangle/G_i^2 \ge 0$ and $\Nu_i \ge 1$.
+  \item In \textup{(N)}, let $G_i^{\mathrm{eff}} := (\overline{C_i}(H) - \overline{C_i}(0))/H$ be the realized mean vertical gradient across the layer and $\Nu_i^{\mathrm{N}} := F_i / (-\kappa_i G_i^{\mathrm{eff}}) = G_i^{\mathrm{flux}}/G_i^{\mathrm{eff}}$ the fixed-flux Nusselt number. Then $K_i^{\mathrm{N}} := -\langle w c_i\rangle / G_i^{\mathrm{flux}} = \kappa_i(1 - (\Nu_i^{\mathrm{N}})^{-1}) = \kappa_i\langle|\nabla c_i|^2\rangle/(G_i^{\mathrm{flux}})^2 \ge 0$, while the realized-gradient diffusivity $K_i^{\mathrm{eff}} := -\langle w c_i\rangle / G_i^{\mathrm{eff}} = \Nu_i^{\mathrm{N}} K_i^{\mathrm{N}} = \kappa_i(\Nu_i^{\mathrm{N}} - 1)$. Furthermore, the $H^2(\Omega)$ trace bound $|G_i^{\mathrm{flux}}| = |\partial_z C_i|_{z=0}| \le c\|\nabla C_i\|_{L^2}^{1/2}\|C_i\|_{H^2}^{1/2}$ precludes vanishing mean gradient energy, so $\partial_z C_i|_{z=0,H} = G_i^{\mathrm{flux}} \ne 0$ guarantees $\kappa_i\langle|\nabla C_i|^2\rangle = \kappa_i G_i^{\mathrm{flux}} G_i^{\mathrm{eff}} = \kappa_i (G_i^{\mathrm{flux}})^2 / \Nu_i^{\mathrm{N}} > 0$ unconditionally, proving $\Nu_i^{\mathrm{N}} \ge 1$ and $0 \le K_i^{\mathrm{N}} < \kappa_i$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In \textup{(P)} (with zero net vertical through-flow $\langle w\rangle_{\mathrm{horiz}} = 0$) and \textup{(D)} (where $\overline{w}(z) \equiv 0$ by incompressibility and impermeable plates), $\langle\partial_z c_i\rangle = 0$ by periodicity or $c_i|_{z=0,H} = 0$, so $\langle w C_i - \kappa_i\partial_z C_i\rangle = \langle w c_i\rangle - \kappa_i G_i$, giving $\Nu_i = 1 + K_i/\kappa_i \ge 1$ via~\eqref{eq:stat-balances}. In \textup{(N)}, horizontal averaging of the constant vertical flux gives $-\kappa_i G_i^{\mathrm{flux}} = \langle w c_i\rangle - \kappa_i G_i^{\mathrm{eff}}$, so the flux-normalized convective diffusivity $K_i^{\mathrm{N}} := -\langle w c_i\rangle/G_i^{\mathrm{flux}}$ (distinct from the realized-gradient diffusivity $K_i^{\mathrm{eff}} := -\langle w c_i\rangle/G_i^{\mathrm{eff}} = \Nu_i^{\mathrm{N}} K_i^{\mathrm{N}}$) satisfies $K_i^{\mathrm{N}}/\kappa_i = 1 - G_i^{\mathrm{eff}}/G_i^{\mathrm{flux}} = 1 - (\Nu_i^{\mathrm{N}})^{-1}$. Expanding the full scalar gradient dissipation using $\langle\partial_z c_i\rangle = G_i^{\mathrm{eff}} - G_i^{\mathrm{flux}}$ yields
+\begin{equation*}
+  \kappa_i\langle|\nabla C_i|^2\rangle = \kappa_i (G_i^{\mathrm{flux}})^2 + 2\kappa_i G_i^{\mathrm{flux}}(G_i^{\mathrm{eff}} - G_i^{\mathrm{flux}}) + (G_i^{\mathrm{flux}})^2\kappa_i\!\left(1 - \frac{G_i^{\mathrm{eff}}}{G_i^{\mathrm{flux}}}\right) = \kappa_i G_i^{\mathrm{flux}} G_i^{\mathrm{eff}} > 0,
+\end{equation*}
+so $G_i^{\mathrm{eff}}$ shares the sign of $G_i^{\mathrm{flux}}$ and $\Nu_i^{\mathrm{N}} = (1 - K_i^{\mathrm{N}}/\kappa_i)^{-1} \ge 1$.
+\end{proof}
+
+\section{Universal Differential-Diffusion Envelope and Multicomponent Gram Elliptope}
+\label{sec:gram}
+
+Throughout this section, let $K_i > 0$ denote the exact eddy diffusivity of Lemma~\ref{lem:nusselt} ($K_i = \kappa_i(\Nu_i-1)$ in (P)/(D) and $K_i^{\mathrm{N}} = \kappa_i(1-(\Nu_i^{\mathrm{N}})^{-1})$ in (N)), let $\tau_{ij} := \kappa_j/\kappa_i \in (0, 1]$ whenever $\kappa_j \le \kappa_i$, and define the normalized microscale scalar-gradient correlation
+\begin{equation}
+  \rho_{ij} := \frac{\langle\nabla c_i\cdot\nabla c_j\rangle}{\|\nabla c_i\|_2\,\|\nabla c_j\|_2} \in [-1, 1],
+  \qquad
+  \|\nabla c_i\|_2 := \langle|\nabla c_i|^2\rangle^{1/2}.
+  \label{eq:rho-def}
+\end{equation}
+
+\begin{theorem}[Exact Microscale--Macroscale Identity, Universal Envelope, Unified Nusselt Bounds, and Nonlinear Saturation]
+\label{thm:envelope}
+For any statistically stationary non-trivial three-dimensional incompressible flow ($K_i > 0$ for all $i$) in geometry \textup{(P)} (with zero net vertical through-flow $\langle w\rangle_{\mathrm{horiz}} = 0$), \textup{(D)}, or \textup{(N)} (under the $H^2(\Omega)$ regularity of Lemma~\ref{lem:nusselt}(ii), with $G_i$ denoting $G_i^{\mathrm{flux}}$ and $K_i$ denoting $K_i^{\mathrm{N}}$ in~\textup{(N)}) with parallel gradients $\mathbf{g}_i = G_i\hat{\mathbf{z}}$ ($G_i \ne 0$):
+\begin{enumerate}[label=(\roman*),leftmargin=*,nosep]
+  \item \emph{Exact cross-dissipation identity:}
+  \begin{equation}
+    \rho_{ij} = \sgn(G_i G_j)\,\frac{\sqrt{\kappa_i\kappa_j}}{\kappa_i + \kappa_j}\!\left(\sqrt{\frac{K_i}{K_j}} + \sqrt{\frac{K_j}{K_i}}\right).
+    \label{eq:cross-id}
+  \end{equation}
+  \item \emph{Universal differential-diffusion envelope:} For every pair with $\kappa_j < \kappa_i$ ($\tau_{ij} = \kappa_j/\kappa_i < 1$),
+  \begin{equation}
+    \tau_{ij} \le \frac{K_j}{K_i} \le \frac{1}{\tau_{ij}}.
+    \label{eq:diff-envelope}
+  \end{equation}
+  \item \emph{Unified universal Nusselt envelope and monotonicity across \textup{(P)}, \textup{(D)}, and \textup{(N)}:} Whenever $\kappa_j < \kappa_i$,
+  \begin{equation}
+    1 \le \frac{\Nu_j - 1}{\Nu_i - 1} \le \frac{1}{\tau_{ij}^2} \quad \textup{in all three geometries (P), (D), and (N)},
+    \label{eq:nu-envelope}
+  \end{equation}
+  where $\Nu_i = \Nu_i^{\mathrm{N}}$ in \textup{(N)} (which strictly strengthens the uncentered Neumann flux-ratio envelope $1 \le [1 - (\Nu_j^{\mathrm{N}})^{-1}]/[1 - (\Nu_i^{\mathrm{N}})^{-1}] \le \tau_{ij}^{-2}$ and implies that the realized-gradient diffusivities $K_i^{\mathrm{eff}} = \kappa_i(\Nu_i^{\mathrm{N}} - 1)$ also satisfy $\tau_{ij} \le K_j^{\mathrm{eff}}/K_i^{\mathrm{eff}} \le \tau_{ij}^{-1}$ and the full $M\times M$ elliptope $\widetilde{\mathbf{G}}(\mathbf{K}^{\mathrm{eff}}) \succeq 0$). In particular, $\Nu_j \ge \Nu_i$ in every statistically stationary three-dimensional incompressible flow (the slower-diffusing scalar always experiences equal or greater turbulent Nusselt enhancement).
+  \item \emph{Universal Reynolds-analogy gradient-alignment floor:}
+  \begin{equation}
+    |\rho_{ij}| \ge \frac{2\sqrt{\tau_{ij}}}{1 + \tau_{ij}} > 0,
+    \label{eq:reynolds-floor}
+  \end{equation}
+  with equality if and only if Reynolds analogy holds ($K_i = K_j$). For oceanic seawater ($\tau = 0.01$), $|\rho_{\nabla T,\nabla S}| \ge 20/101 \approx 0.19802$.
+  \item \emph{Exact upper and asymptotic lower nonlinear saturation in geometry \textup{(P)}:} In the triply-periodic domain \textup{(P)}, for any pair with distinct diffusivities $\kappa_j < \kappa_i$ ($\tau_{ij} \in (0,1)$), the exact unidirectional shear family $\mathbf{u}(\mathbf{x},t) = W\cos(kx)\cos(\omega t)\hat{\mathbf{z}}$ ($k \in (2\pi/L_x)\mathbb{Z}\setminus\{0\}$, $\omega \in [0,\infty)$, satisfying $\mathbf{u}\cdot\nabla\mathbf{u} \equiv 0$ and $\mathbf{u}\cdot\nabla c_i \equiv 0$ identically, solving the forced Navier--Stokes equation with divergence-free laminar body force $\mathbf{f} = W[-\omega\sin(\omega t) + \nu k^2\cos(\omega t)]\cos(kx)\hat{\mathbf{z}}$ and $\nabla p \equiv 0$) yields the oscillating-shear eddy diffusivity~\cite{MajdaKramer1999} $K_i(\omega) = \frac{W^2}{4}\frac{\kappa_i k^2}{\omega^2 + (\kappa_i k^2)^2}$ (with prefactor $W^2/2$ at $\omega=0$), attaining exact upper saturation $K_j/K_i = 1/\tau_{ij}$ at $\omega = 0$, approaching lower saturation $K_j/K_i \to \tau_{ij}^+$ asymptotically as $\omega/(\kappa_i k^2) \to \infty$, sweeping the entire interval $(\tau_{ij}, 1/\tau_{ij}]$, and attaining exact Reynolds analogy $K_i(\omega_*) = K_j(\omega_*)$ and exact floor~\eqref{eq:reynolds-floor} at $\omega_* = k^2\sqrt{\kappa_i\kappa_j}$. (When $\kappa_j = \kappa_i$, $\tau_{ij} = 1$, $K_j = K_i$ identically, and the envelope collapses to $\{1\}$.)
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+From~\eqref{eq:stat-balances}, $\|\nabla c_i\|_2 = |G_i|\sqrt{K_i/\kappa_i}$ and $(\kappa_i+\kappa_j)\langle\nabla c_i\cdot\nabla c_j\rangle = -G_i\langle wc_j\rangle - G_j\langle wc_i\rangle = G_i G_j(K_i + K_j)$. Dividing by $(\kappa_i+\kappa_j)\|\nabla c_i\|_2\|\nabla c_j\|_2$ gives~\eqref{eq:cross-id}. By Cauchy--Schwarz in the spacetime/stationary-statistical Hilbert space $L^2(\Omega\times[t_0,t_0+T];\mathbb{R}^3)$ (taking $T \to \infty$), $|\rho_{ij}| \le 1$, which for $x := \sqrt{K_j/K_i} > 0$ reads $x + x^{-1} \le \tau_{ij}^{1/2} + \tau_{ij}^{-1/2}$, equivalently $(x - \tau_{ij}^{1/2})(x - \tau_{ij}^{-1/2}) \le 0$, proving~\eqref{eq:diff-envelope}. Substituting Lemma~\ref{lem:nusselt}(i) into~\eqref{eq:diff-envelope} immediately proves~\eqref{eq:nu-envelope} in \textup{(P)} and \textup{(D)}, while Lemma~\ref{lem:nusselt}(ii) gives the uncentered Neumann bound $1 \le [1 - (\Nu_j^{\mathrm{N}})^{-1}]/[1 - (\Nu_i^{\mathrm{N}})^{-1}] \le \tau_{ij}^{-2}$. To prove the stronger unified bound~\eqref{eq:nu-envelope} in fixed-flux Neumann layers \textup{(N)}, write $q_i := c_i / G_i^{\mathrm{flux}}$ and $a_i := K_i^{\mathrm{N}}/\kappa_i = 1 - (\Nu_i^{\mathrm{N}})^{-1} \in (0,1)$. By Lemma~\ref{lem:nusselt}(ii), $\langle\partial_z q_i\rangle = G_i^{\mathrm{eff}}/G_i^{\mathrm{flux}} - 1 = -a_i$, so the centered gradients $\nabla q_i + a_i\hat{\mathbf{z}}$ form a positive-semidefinite Gram matrix
+\begin{equation*}
+  B_{ij}^{\mathrm{N}} := \big\langle (\nabla q_i + a_i\hat{\mathbf{z}})\cdot(\nabla q_j + a_j\hat{\mathbf{z}})\big\rangle
+  = \langle\nabla q_i\cdot\nabla q_j\rangle - a_i a_j
+  = \frac{\kappa_i a_i + \kappa_j a_j}{\kappa_i + \kappa_j} - a_i a_j \succeq 0.
+\end{equation*}
+Congruence by the positive diagonal matrix $D := \diag(\Nu_1^{\mathrm{N}},\dots,\Nu_M^{\mathrm{N}})$ with $\Nu_i^{\mathrm{N}} = (1 - a_i)^{-1}$ gives
+\begin{equation*}
+  (D\mathbf{B}^{\mathrm{N}} D)_{ij}
+  = \frac{\kappa_i a_i(1-a_j) + \kappa_j a_j(1-a_i)}{(\kappa_i + \kappa_j)(1-a_i)(1-a_j)}
+  = \frac{\kappa_i(\Nu_i^{\mathrm{N}} - 1) + \kappa_j(\Nu_j^{\mathrm{N}} - 1)}{\kappa_i + \kappa_j}
+  = \frac{K_i^{\mathrm{eff}} + K_j^{\mathrm{eff}}}{\kappa_i + \kappa_j} \succeq 0.
+\end{equation*}
+Since $D\mathbf{B}^{\mathrm{N}} D$ has the exact same algebraic structure as $\mathbf{A}(\mathbf{K})$ with $K_i$ replaced by $K_i^{\mathrm{eff}} = \kappa_i(\Nu_i^{\mathrm{N}} - 1)$, applying the two-scalar determinant condition $(D\mathbf{B}^{\mathrm{N}} D)_{ii}(D\mathbf{B}^{\mathrm{N}} D)_{jj} \ge (D\mathbf{B}^{\mathrm{N}} D)_{ij}^2$ directly yields $\tau_{ij} \le K_j^{\mathrm{eff}}/K_i^{\mathrm{eff}} \le \tau_{ij}^{-1}$, which is~\eqref{eq:nu-envelope} in \textup{(N)} (and yields $\widetilde{\mathbf{G}}(\mathbf{K}^{\mathrm{eff}}) \succeq 0$ for any $M \ge 2$). By AM--GM, $x + x^{-1} \ge 2$ with equality if and only if $x = 1$ ($K_i = K_j$), proving~\eqref{eq:reynolds-floor}. Finally, for $\mathbf{u} = W\cos(kx)\cos(\omega t)\hat{\mathbf{z}}$, the exact time-periodic solution of~\eqref{eq:scalar-pde} is $c_i(x,t) = -G_i W\cos(kx)[\kappa_i k^2\cos(\omega t) + \omega\sin(\omega t)]/[\omega^2 + (\kappa_i k^2)^2]$, yielding $K_i(\omega)$ and $K_j(\omega)/K_i(\omega) = \tau_{ij}(\omega^2 + \kappa_i^2 k^4)/(\omega^2 + \kappa_j^2 k^4)$, which achieves all stated limits and equals $1$ at $\omega_* = k^2\sqrt{\kappa_i\kappa_j}$.
+\end{proof}
+
+\begin{remark}[Independence of Gradient Signs for a Fixed Velocity Field]
+Notice from~\eqref{eq:cross-id} that for a fixed velocity field $\mathbf{u}$, reversing the sign of one background gradient ($G_i G_j < 0$) merely flips the sign of $\rho_{ij}$ while leaving $|\rho_{ij}|$ and the diffusivity envelope~\eqref{eq:diff-envelope} strictly unchanged, because $K_i = -\langle w c_i\rangle/G_i = \kappa_i\langle|\nabla c_i|^2\rangle/G_i^2 > 0$ holds unconditionally regardless of the sign of $G_i$ (in an active buoyancy-coupled flow, reversing $G_i$ changes the velocity field itself, yet the same universal envelope holds for the resulting stationary flow).
+\end{remark}
+
+\begin{theorem}[$M$-Component Positive-Semidefinite Gram Elliptope]
+\label{thm:elliptope}
+Define the unsigned symmetric $M\times M$ diffusivity-ratio matrix $\widetilde{\mathbf{G}}(K_1,\dots,K_M)$ by $\widetilde{G}_{ii} = 1$ and
+\begin{equation}
+  \widetilde{G}_{ij}(K_1,\dots,K_M) := \frac{\sqrt{\kappa_i\kappa_j}}{\kappa_i + \kappa_j}\!\left(\sqrt{\frac{K_i}{K_j}} + \sqrt{\frac{K_j}{K_i}}\right), \qquad 1 \le i,j \le M.
+  \label{eq:G-tilde}
+\end{equation}
+Under the hypotheses of Theorem~\ref{thm:envelope}:
+\begin{enumerate}[label=(\roman*),leftmargin=*,nosep]
+  \item \emph{Positive semidefiniteness:} $\widetilde{\mathbf{G}}(K_1,\dots,K_M) \succeq 0$ (equivalently, the unnormalized kernel matrix $A_{ij} := (K_i + K_j)/(\kappa_i + \kappa_j) = \langle(\nabla c_i/G_i)\cdot(\nabla c_j/G_j)\rangle$ satisfies $\mathbf{A} \succeq 0$).
+  \item \emph{Strict $M = 3$ determinantal tightening for distinct diffusivities:} For $M = 3$ scalars with \emph{distinct} diffusivities $\kappa_1 > \kappa_2 > \kappa_3 > 0$, the feasible region in the 2D diffusivity-ratio plane $(x, y) := (K_2/K_1, K_3/K_1)$ (the inverse image of the ambient 3-variable correlation elliptope $\{(\rho_{12},\rho_{23},\rho_{13}) : \det \ge 0\}$) is carved by intersecting $\det\widetilde{\mathbf{G}} = 1 + 2\widetilde{G}_{12}\widetilde{G}_{23}\widetilde{G}_{13} - \widetilde{G}_{12}^2 - \widetilde{G}_{23}^2 - \widetilde{G}_{13}^2 \ge 0$ with the pairwise constraints $\widetilde{G}_{ij} \le 1$. Specifically, for $\kappa_1:\kappa_2:\kappa_3 = 1 : \frac{1}{10} : \frac{1}{100}$, $\det\widetilde{\mathbf{G}}$ factors algebraically as
+  \begin{equation}
+    \det\widetilde{\mathbf{G}}(1, x, y) = -\frac{81\,(101 x - 10 y - 10)(10 x y + 10 x - 101 y)}{1{,}234{,}321\, x y},
+    \label{eq:det-factor}
+  \end{equation}
+  so its feasible PSD boundary is the intersection of this 1D algebraic zero locus (one straight line and one hyperbola in $(x,y)$ coordinates) with the pairwise box $\tau_{ij} \le K_j/K_i \le 1/\tau_{ij}$ (points on the algebraic zero locus outside the pairwise box, such as $x = 11, y = 110.1$, violate the $2\times 2$ minor $1 - \widetilde{G}_{12}^2 = -109/1331 < 0$ and are non-PSD). The pairwise-feasible tuple $(K_1, K_2, K_3) = (1, 10, 1)$ satisfies all three pairwise bounds~\eqref{eq:diff-envelope} yet yields $\det\widetilde{\mathbf{G}} = -6561/10201 \approx -0.643172 < 0$ and is globally impossible for any three-dimensional incompressible flow. (Conversely, if two diffusivities coincide, e.g.\ $\kappa_1 = \kappa_2$, then $K_1 = K_2$, the first two Gram rows coincide, and $\det\widetilde{\mathbf{G}} \equiv 0$ throughout the pairwise interval with no additional $3\times 3$ tightening.)
+  \item \emph{Rigid principal-minor locking:} Whenever any pair $(1, 2)$ saturates an endpoint ($\widetilde{G}_{12} = 1$), applying the $3\times 3$ principal-minor inequality $\det\widetilde{\mathbf{G}}_{\{1,2,k\}} = -(\widetilde{G}_{1k} - \widetilde{G}_{2k})^2 \ge 0$ to each remaining index $k \in \{3,\dots,M\}$ rigidly locks $\widetilde{G}_{1k} = \widetilde{G}_{2k}$ identically.
+  \item \emph{An explicit nonlinear PDE curve on the feasible boundary $\det\widetilde{\mathbf{G}} = 0$ in geometry \textup{(P)}:} For distinct diffusivities $\kappa_1 > \dots > \kappa_M > 0$ under the triply-periodic single-frequency nonlinear shear flow $\mathbf{u} = W\cos(kx)\cos(\omega t)\hat{\mathbf{z}}$ of Theorem~\ref{thm:envelope}(v), all $M \ge 3$ gradients $\nabla c_i$ lie in the two-dimensional subspace $\operatorname{span}\{\sin(kx)\cos(\omega t), \sin(kx)\sin(\omega t)\}$, whence $\rank(\widetilde{\mathbf{G}}) \le 2$ and $\det\widetilde{\mathbf{G}}(\omega) \equiv 0$ identically for all $\omega \in (0,\infty)$, tracing one branch of the 1D feasible PSD boundary~\eqref{eq:det-factor} for $M=3$ (and a 1D curve on the singular boundary $\det\widetilde{\mathbf{G}} = 0$ for $M > 3$; while for $M=3$, the complementary feasible branch contains e.g.\ $K = (1, 1, 9.1)$ at $\kappa = (1, 0.1, 0.01)$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The correlation matrix $\mathbf{G} = (\rho_{ij})$ is the Gram matrix of the unit vectors $\hat{\mathbf{v}}_i = \nabla c_i/\|\nabla c_i\|_2$ in the spacetime/stationary-statistical real Hilbert space, so $\mathbf{v}^\top\mathbf{G}\mathbf{v} = \langle|\sum_i v_i\hat{\mathbf{v}}_i|^2\rangle \ge 0$ for all $\mathbf{v} \in \mathbb{R}^M$. Setting $D = \diag(\sgn(G_1),\dots,\sgn(G_M))$,~\eqref{eq:cross-id} gives $\widetilde{\mathbf{G}} = D\mathbf{G}D$, which preserves positive semidefiniteness. For $M=3$, $\det\widetilde{\mathbf{G}} \ge 0$ is immediate from $\widetilde{\mathbf{G}} \succeq 0$; evaluating at $\kappa = (1, 1/10, 1/100)$ and $K = (1, 10, 1)$ gives $\widetilde{G}_{12} = \widetilde{G}_{23} = 1$ and $\widetilde{G}_{13} = 20/101$, so $\det\widetilde{\mathbf{G}} = -(1 - 20/101)^2 = -6561/10201 < 0$. Parts (iii) and (iv) follow directly from factoring $\det\widetilde{\mathbf{G}}$ at $\widetilde{G}_{12} = 1$ and from $\dim\operatorname{span}\{\nabla c_1,\dots,\nabla c_M\} \le 2$.
+\end{proof}
+
+\begin{remark}[Finite-Energy Realizability Obstruction: $\ker\mathbf{A} \subseteq \mathbf{K}^\perp$]
+\label{rem:realizability}
+Positive semidefiniteness $\mathbf{A} \succeq 0$ is necessary but not sufficient for exact finite-energy realizability. Writing $q_i := c_i/G_i$ gives $A_{ij} = \langle\nabla q_i\cdot\nabla q_j\rangle$ and $K_i = -\langle w q_i\rangle$. Under finite mean vertical kinetic energy $\langle w^2\rangle < \infty$ and zero mean vertical through-flow, Cauchy--Schwarz and the Poincar\'e inequality yield $|\mathbf{v}^\top\mathbf{K}|^2 \le C_P^2\langle w^2\rangle\,\mathbf{v}^\top\mathbf{A}\mathbf{v}$ for every $\mathbf{v} \in \mathbb{R}^M$, whence $\ker\mathbf{A} \subseteq \mathbf{K}^\perp$. Consequently, the complementary algebraic boundary point $K = (1, 1, 9.1)$ at $\kappa = (1, 0.1, 0.01)$ satisfies $\mathbf{A}(10, -11, 1)^\top = \mathbf{0}$ yet $(10, -11, 1)\mathbf{K}^\top = 8.1 \ne 0$, proving it is physically unrealizable at finite kinetic energy (and similarly ruling out exact finite-energy attainment of the lower pairwise endpoint $K_j/K_i = \tau_{ij}$ for $\kappa_j < \kappa_i$, consistent with its asymptotic approach as $\omega \to \infty$ in Theorem~\ref{thm:envelope}(v)).
+\end{remark}
+
+\section{Double-Diffusive Regime Separation, Squeeze Pinch, and Thermal-Flux Mixing Floor}
+\label{sec:ddc}
+
+Consider unforced Boussinesq double-diffusive convection with linear equation of state $\rho/\rho_0 = 1 - \alpha(T - T_0) + \beta(S - S_0)$, buoyancy $b = g(\alpha\theta - \beta s)$ ($\alpha,\beta,g > 0$), diffusivity ratio $\tau := \kappa_S/\kappa_T \in (0, 1)$, and momentum equation
+\begin{equation}
+  \partial_t\mathbf{u} + \mathbf{u}\cdot\nabla\mathbf{u} = -\nabla p + \nu\nabla^2\mathbf{u} + b\,\hat{\mathbf{z}} - 2\boldsymbol{\Omega}\times\mathbf{u} + \frac{1}{\rho_0}\mathbf{J}\times\mathbf{B},
+  \label{eq:boussinesq}
+\end{equation}
+allowing arbitrary viscosity $\nu > 0$ ($\Prandtl = \nu/\kappa_T$), rotation $\boldsymbol{\Omega}$, and an unforced solenoidal ($\nabla\cdot\mathbf{B} = 0$, $\mathbf{J} = \mu_0^{-1}\nabla\times\mathbf{B}$) resistive MHD magnetic field obeying $\partial_t\mathbf{B} = \nabla\times(\mathbf{u}\times\mathbf{B}) + \eta\nabla^2\mathbf{B}$ ($\eta > 0$) with zero net boundary Poynting flux $\int_{\partial\Omega}(\mathbf{E}\times\mathbf{B})\cdot\mathbf{n}\,dS = 0$ (e.g., periodic or perfectly conducting walls and zero external electromotive force), supplemented by mechanical boundary conditions that annihilate boundary viscous traction work---namely triply-periodic boundaries in \textup{(P)}, or horizontally periodic / no-slip / planar stress-free impermeable walls in \textup{(D)} and \textup{(N)} (noting that on curved axisymmetric stress-free walls, viscous dissipation is governed by the symmetric strain-rate tensor $\mathbf{S} = \frac{1}{2}(\nabla\mathbf{u} + \nabla\mathbf{u}^\top)$ rather than $\nabla\mathbf{u}$~\cite{Guermond2013}). Taking the dot product of~\eqref{eq:boussinesq} with $\mathbf{u}$ and combining with the stationary magnetic energy balance $\frac{1}{\rho_0}\langle\mathbf{u}\cdot(\mathbf{J}\times\mathbf{B})\rangle = -\varepsilon_\eta := -\frac{\eta}{\rho_0\mu_0}\langle|\nabla\times\mathbf{B}|^2\rangle \le 0$ (while Coriolis does zero work) yields the exact energetic balance for any statistically stationary dissipating flow ($\varepsilon_{\mathrm{tot}} := 2\nu\langle|\mathbf{S}|^2\rangle + \varepsilon_\eta > 0$, reducing to $\nu\langle|\nabla\mathbf{u}|^2\rangle + \varepsilon_\eta$ on periodic, no-slip, or planar stress-free domains):
+\begin{equation}
+  \varepsilon_{\mathrm{tot}} = \langle w b \rangle = g\big(\alpha\langle w\theta\rangle - \beta\langle w s\rangle\big) = g\big(\beta G_S K_S - \alpha G_T K_T\big) > 0.
+  \label{eq:tke-budget}
+\end{equation}
+
+\begin{theorem}[DDC Regime Separation Across the Forbidden Reynolds-Analogy Wall and Stationary Nonexistence Cutoffs]
+\label{thm:ddc}
+For any statistically stationary, unforced, three-dimensional Boussinesq double-diffusive flow with $\varepsilon_{\mathrm{tot}} > 0$ (at arbitrary $\Ray, \Prandtl, \boldsymbol{\Omega}$, unforced zero-Poynting-flux resistive MHD, and traction-free/no-slip/periodic mechanical boundaries) in geometry \textup{(P)}, \textup{(D)}, or \textup{(N)} (with $G_T, G_S$ denoting $G_T^{\mathrm{flux}}, G_S^{\mathrm{flux}}$ and $K_T, K_S$ denoting $K_T^{\mathrm{N}}, K_S^{\mathrm{N}}$ in \textup{(N)}):
+\begin{enumerate}[label=(\roman*),leftmargin=*,nosep]
+  \item \emph{Oceanic salt fingering ($G_T, G_S > 0$, density ratio $R_\rho := \alpha G_T / (\beta G_S) > 1$):} Reynolds analogy ($K_S = K_T$) is strictly forbidden, and in all three geometries \textup{(P)}, \textup{(D)}, and \textup{(N)},
+  \begin{equation}
+    R_\rho < \frac{K_S}{K_T} \le \frac{1}{\tau},
+    \qquad
+    \tau R_\rho \le \gamma_{\mathrm{SF}}^{\mathrm{turb}} := R_\rho\frac{K_T}{K_S} < 1,
+    \qquad
+    \rho_{\nabla\theta,\nabla s} > \frac{\sqrt{\tau}}{1+\tau}\!\left(R_\rho^{1/2} + R_\rho^{-1/2}\right) > \frac{2\sqrt{\tau}}{1+\tau}.
+    \label{eq:sf-bounds}
+  \end{equation}
+  In geometries \textup{(P)} and \textup{(D)}, the ratio of total vertical buoyancy fluxes additionally obeys $\gamma_{\mathrm{SF}}^{\mathrm{tot}} := R_\rho\frac{K_T + \kappa_T}{K_S + \kappa_S} > \tau R_\rho$ (note that $\gamma_{\mathrm{SF}}^{\mathrm{tot}}$ need not lie below $1$ at finite $\Nu_S$; in fixed-flux \textup{(N)}, the boundary fluxes fix $\gamma_{\mathrm{SF}}^{\mathrm{tot,(N)}} = R_\rho^{\mathrm{flux}}/\tau$ identically). In all three geometries, $R_\rho < 1/\tau$ is a \textbf{necessary condition for any statistically stationary, unforced, dissipating salt-fingering state ($\varepsilon_{\mathrm{tot}} > 0$) of any amplitude} (no such state can exist for $R_\rho \ge 1/\tau$).
+  \item \emph{Oscillatory double-diffusive convection / planetary and stellar semiconvection ($G_T, G_S < 0$, inverse density ratio $R_0 := \beta|G_S|/(\alpha|G_T|) > 1$):} Reynolds analogy is again strictly forbidden, and in all three geometries \textup{(P)}, \textup{(D)}, and \textup{(N)},
+  \begin{equation}
+    \tau \le \frac{K_S}{K_T} < \frac{1}{R_0},
+    \qquad
+    \tau R_0 \le \gamma_{\mathrm{ODDC}}^{\mathrm{turb}} := R_0\frac{K_S}{K_T} < 1,
+    \qquad
+    \rho_{\nabla\theta,\nabla s} > \frac{\sqrt{\tau}}{1+\tau}\!\left(R_0^{1/2} + R_0^{-1/2}\right) > \frac{2\sqrt{\tau}}{1+\tau}.
+    \label{eq:oddc-bounds}
+  \end{equation}
+  In geometries \textup{(P)} and \textup{(D)}, the total flux ratio additionally obeys $\tau R_0 \le \gamma_{\mathrm{ODDC}}^{\mathrm{tot}} := \tau R_0\frac{\Nu_S}{\Nu_T} < 1$ (whereas in fixed-flux \textup{(N)}, the imposed boundary fluxes fix $\gamma_{\mathrm{ODDC}}^{\mathrm{tot,(N)}} = \tau R_0^{\mathrm{flux}} < 1$ directly). In all three geometries, $R_0 < 1/\tau$ is a \textbf{necessary condition for any statistically stationary, unforced, dissipating semiconvective state ($\varepsilon_{\mathrm{tot}} > 0$) of any amplitude} (no such state can exist for $R_0 \ge 1/\tau$). Comparing values with Stern's sharp-interface semi-infinite-layer bound $\sqrt{\tau}$~\cite{Stern1982} (which governs a distinct interfacial setup~\cite{Moll2017}), the bulk lower bound $\tau R_0$ exceeds $\sqrt{\tau}$ precisely for $R_0 > \tau^{-1/2}$ while lying below $\sqrt{\tau}$ for $1 < R_0 < \tau^{-1/2}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+First note that $\varepsilon_{\mathrm{tot}} > 0$ in~\eqref{eq:tke-budget} forces at least one of $K_T, K_S$ to be strictly positive, and the unnormalized PSD kernel $A_{ij} = (K_i + K_j)/(\kappa_i + \kappa_j) \succeq 0$ (Lemma~\ref{lem:cross-balance}) implies that $K_i = 0$ would force the entire $i$-th row to vanish ($K_i + K_j = 0 \Rightarrow K_j = 0$); hence $\varepsilon_{\mathrm{tot}} > 0$ guarantees $K_T > 0$ and $K_S > 0$ automatically. In salt fingering ($G_T, G_S > 0$),~\eqref{eq:tke-budget} reads $\varepsilon_{\mathrm{tot}} = g\beta G_S K_S(1 - R_\rho K_T/K_S) > 0$, forcing $K_S/K_T > R_\rho > 1$. Combining with~\eqref{eq:diff-envelope} gives $R_\rho < K_S/K_T \le 1/\tau$, whence $\tau R_\rho \le \gamma_{\mathrm{SF}}^{\mathrm{turb}} < 1$ and $R_\rho < 1/\tau$. For the total flux ratio in \textup{(P)}/\textup{(D)}, $K_S \le K_T/\tau$ and $\kappa_S = \tau\kappa_T < \kappa_T$ give $(K_T + \kappa_T)/(K_S + \kappa_S) \ge \tau(K_T + \kappa_T)/(K_T + \tau^2\kappa_T) > \tau$, proving $\gamma_{\mathrm{SF}}^{\mathrm{tot}} > \tau R_\rho$. In ODDC ($G_T = -|G_T| < 0$, $G_S = -|G_S| < 0$),~\eqref{eq:tke-budget} reads $\varepsilon_{\mathrm{tot}} = g\alpha|G_T|K_T(1 - R_0 K_S/K_T) > 0$, forcing $K_S/K_T < 1/R_0 < 1$; combining with~\eqref{eq:diff-envelope} gives $\tau \le K_S/K_T < 1/R_0$, $\tau R_0 \le \gamma_{\mathrm{ODDC}}^{\mathrm{turb}} < 1$, and $R_0 < 1/\tau$. In \textup{(P)}/\textup{(D)}, since $\Nu_i = 1 + K_i/\kappa_i$ (Lemma~\ref{lem:nusselt}(i)) and $\Nu_S \ge \Nu_T$ by Theorem~\ref{thm:envelope}(iii), $\gamma_{\mathrm{ODDC}}^{\mathrm{tot}} = \tau R_0 (\Nu_S/\Nu_T) \ge \tau R_0$, while $K_S/K_T < 1/R_0$ and $\tau R_0 < 1$ yield $\gamma_{\mathrm{ODDC}}^{\mathrm{tot}} = R_0(K_S + \tau\kappa_T)/(K_T + \kappa_T) < (K_T + \tau R_0\kappa_T)/(K_T + \kappa_T) < 1$. In fixed-flux \textup{(N)}, the imposed fluxes satisfy $F_i = -\kappa_i G_i^{\mathrm{flux}}$ directly, giving $\gamma_{\mathrm{SF}}^{\mathrm{tot,(N)}} = R_\rho^{\mathrm{flux}}/\tau$ and $\gamma_{\mathrm{ODDC}}^{\mathrm{tot,(N)}} = \tau R_0^{\mathrm{flux}} < 1$. Monotonicity of $x + x^{-1}$ on $(1,\infty)$ gives the enhanced $\rho_{\nabla\theta,\nabla s}$ floors. Finally, $\tau R_0 > \sqrt{\tau} \iff R_0 > \tau^{-1/2}$.
+\end{proof}
+
+\begin{theorem}[Conditional Squeeze Pinch of $\gamma_{\mathrm{SF}}^{\mathrm{turb}}(R_\rho)$ and Thermal-Flux-to-Dissipation Floor]
+\label{thm:pinch}
+In statistically stationary unforced salt fingering with positive dissipation $\varepsilon_{\mathrm{tot}} > 0$ ($1 < R_\rho < 1/\tau$):
+\begin{enumerate}[label=(\roman*),leftmargin=*,nosep]
+  \item \emph{Conditional squeeze pinch:} For any branch $\gamma_{\mathrm{SF}}^{\mathrm{turb}}(R_\rho)$ of stationary states remaining defined arbitrarily close to $(1/\tau)^-$ (e.g., in the high-$\Ray$, large-domain limit),~\eqref{eq:sf-bounds} enforces $\lim_{R_\rho \to (1/\tau)^-}\gamma_{\mathrm{SF}}^{\mathrm{turb}}(R_\rho) = 1^-$. Consequently, no branch reaching $1/\tau$ can remain monotonically decreasing throughout, and any continuous branch with an observed decrease $\gamma_{\mathrm{SF}}^{\mathrm{turb}}(R_1) < \gamma_{\mathrm{SF}}^{\mathrm{turb}}(R_0)$ ($R_1 > R_0$) necessarily attains an interior minimizer on a compact subinterval $[R_0, R_2] \subset (1, 1/\tau)$ (without excluding subsequent oscillations; cf.\ Radko's discussion of the approach to unity and interior minimum~\cite{Radko2005}, and note also that when molecular diffusion is retained, Radko's mean-field $\gamma$-instability criterion involves the total flux ratio $\gamma_{\mathrm{SF}}^{\mathrm{tot}}$~\cite{Radko2003,Radko2005,Traxler2011}).
+  \item \emph{Thermal-flux-to-dissipation floor:} Defining the salt-finger thermal-flux-to-dissipation ratio $\Gamma_{\mathrm{SF}} := \mathcal{B}_T/\varepsilon_{\mathrm{tot}}$ with $\mathcal{B}_T = -\alpha g\langle w\theta\rangle = \alpha g G_T K_T$ and $\varepsilon_{\mathrm{tot}} = \beta g G_S K_S - \alpha g G_T K_T$,
+  \begin{equation}
+    \Gamma_{\mathrm{SF}} := \frac{\mathcal{B}_T}{\varepsilon_{\mathrm{tot}}} = \frac{\gamma_{\mathrm{SF}}^{\mathrm{turb}}}{1 - \gamma_{\mathrm{SF}}^{\mathrm{turb}}} \ge \frac{\tau R_\rho}{1 - \tau R_\rho}.
+    \label{eq:super-osborn}
+  \end{equation}
+  In particular, $\Gamma_{\mathrm{SF}}$ diverges along branches approaching $R_\rho \to (1/\tau)^-$ and exceeds Osborn's classical $0.20$ shear-turbulence parameterization value~\cite{Osborn1980} (which explicitly excludes double diffusion) whenever $\tau R_\rho > 1/6$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part (i) follows directly from squeezing $\tau R_\rho \le \gamma_{\mathrm{SF}}^{\mathrm{turb}}(R_\rho) < 1$ as $R_\rho \to (1/\tau)^-$ and the intermediate/extreme value property on compact subintervals. For part (ii), dividing $\mathcal{B}_T$ by $\varepsilon_{\mathrm{tot}} = \mathcal{B}_T[(\gamma_{\mathrm{SF}}^{\mathrm{turb}})^{-1} - 1]$ gives $\Gamma_{\mathrm{SF}} = \gamma_{\mathrm{SF}}^{\mathrm{turb}}/(1 - \gamma_{\mathrm{SF}}^{\mathrm{turb}})$, and strict monotonicity of $x \mapsto x/(1-x)$ on $[0, 1)$ together with $\gamma_{\mathrm{SF}}^{\mathrm{turb}} \ge \tau R_\rho$ proves~\eqref{eq:super-osborn}; evaluating at $\tau R_\rho > 1/6$ yields $\Gamma_{\mathrm{SF}} > (1/6)/(5/6) = 1/5 = 0.20$.
+\end{proof}
+
+\section{Buoyancy-Gradient Norm, Non-Parallel 3D Fronts, and Finite-Window Diagnostics}
+\label{sec:extensions}
+
+\begin{theorem}[Closed-Form Microscale Buoyancy-Gradient Norm Identity]
+\label{thm:bpe}
+For scaled dimensionless buoyancy $\tilde{b} := b/g = \alpha\theta - \beta s$ in any statistically stationary DDC flow (with $R_\rho = \alpha G_T/(\beta G_S)$ in salt fingering and $R_\rho = R_0^{-1}$ in ODDC, so $G_T G_S > 0$ in both):
+\begin{equation}
+  \langle|\nabla\tilde{b}|^2\rangle = \frac{(\beta G_S)^2}{\kappa_T}\!\left[\left(R_\rho^2 - \frac{2 R_\rho}{1 + \tau}\right)K_T + \left(\frac{1}{\tau} - \frac{2 R_\rho}{1 + \tau}\right)K_S\right] \ge 0.
+  \label{eq:bpe-id}
+\end{equation}
+Algebraically, the right-hand side vanishes identically at $R_\rho = 1/\tau$ and $K_S/K_T = 1/\tau$ (density-compensated thermohaline spice mode, realizable in a forced steady elevator flow since unforced buoyancy production vanishes at $R_\rho = 1/\tau$). By contrast, under unequal diffusivities $\kappa_T \ne \kappa_S$, the actual diffusive buoyancy-variance budget term $\chi_{\tilde{b}} := \langle\nabla\tilde{b}\cdot(\alpha\kappa_T\nabla\theta - \beta\kappa_S\nabla s)\rangle$ reduces directly via~\eqref{eq:stat-balances} to $\chi_{\tilde{b}} = (\beta G_S)^2(R_\rho - 1)(R_\rho K_T - K_S)$, which is strictly negative in salt fingering ($K_S > R_\rho K_T$), consistent with the sorted-buoyancy background-potential-energy release analysis of~\cite{MiddletonTaylor2020} (where sorted-coordinate weighting enters the full BPE budget).
+\end{theorem}
+
+\begin{proof}
+Expanding $\langle|\nabla(\alpha\theta - \beta s)|^2\rangle = \alpha^2\langle|\nabla\theta|^2\rangle + \beta^2\langle|\nabla s|^2\rangle - 2\alpha\beta\langle\nabla\theta\cdot\nabla s\rangle$ and substituting $\langle|\nabla\theta|^2\rangle = G_T^2 K_T/\kappa_T$, $\langle|\nabla s|^2\rangle = G_S^2 K_S/(\tau\kappa_T)$, and $\langle\nabla\theta\cdot\nabla s\rangle = G_T G_S(K_T + K_S)/[(1+\tau)\kappa_T]$ from~\eqref{eq:stat-balances} directly yields~\eqref{eq:bpe-id}. Substituting $R_\rho = 1/\tau$ and $K_S = K_T/\tau$ cancels the bracket identically to zero.
+\end{proof}
+
+\begin{theorem}[3D Non-Parallel Gradient Cross-Diffusivity Elliptope]
+\label{thm:nonparallel}
+Let $\mathbf{g}_1,\dots,\mathbf{g}_M \in \mathbb{R}^3 \setminus \{\mathbf{0}\}$ be arbitrary (not necessarily parallel) mean gradients in a statistically stationary flow in geometry \textup{(P)} with positive directional transport $K_{ii} := -\mathbf{g}_i\cdot\langle\mathbf{u}c_i\rangle/\|\mathbf{g}_i\|^2 > 0$ (modeling tilted oceanic thermohaline fronts and lateral intrusions~\cite{RuddickKerr2003}). Defining the symmetric cross-gradient diffusivities $K_{ij} := -(\mathbf{g}_i\cdot\langle\mathbf{u}c_j\rangle + \mathbf{g}_j\cdot\langle\mathbf{u}c_i\rangle)/(2\|\mathbf{g}_i\|\|\mathbf{g}_j\|)$, the $M\times M$ correlation matrix $\mathbf{G} = (\rho_{ij})_{i,j=1}^M$ has entries
+\begin{equation}
+  G_{ij} = \rho_{ij} = \frac{2\sqrt{\kappa_i\kappa_j}}{\kappa_i + \kappa_j}\,\frac{K_{ij}}{\sqrt{K_{ii}K_{jj}}} \in [-1, 1]
+  \label{eq:nonparallel-gram}
+\end{equation}
+and is universally positive semidefinite ($\mathbf{G} \succeq 0$), imposing the exact cross-gradient diffusivity ceiling $|K_{ij}| \le \frac{\kappa_i + \kappa_j}{2\sqrt{\kappa_i\kappa_j}}\sqrt{K_{ii}K_{jj}}$ and reducing to Theorem~\ref{thm:elliptope} via sign-diagonal congruence $G_{ij} = \sgn(G_i G_j)\widetilde{G}_{ij}$ when $\mathbf{g}_i \parallel \mathbf{g}_j$.
+\end{theorem}
+
+\begin{proof}
+Immediate from~\eqref{eq:stat-balances}: $\|\nabla c_i\|_2 = \|\mathbf{g}_i\|\sqrt{K_{ii}/\kappa_i}$ and $(\kappa_i + \kappa_j)\langle\nabla c_i\cdot\nabla c_j\rangle = 2\|\mathbf{g}_i\|\|\mathbf{g}_j\|K_{ij}$, so $\rho_{ij}$ takes the form~\eqref{eq:nonparallel-gram}, and $\mathbf{G} = (\rho_{ij})$ is the spacetime $L^2$ gradient Gram matrix and hence positive semidefinite.
+\end{proof}
+
+\begin{theorem}[Exact Finite-Time-Window Transient Identity]
+\label{thm:finite}
+On any finite time window $[t_0, t_0+T]$ ($T > 0$) without assuming statistical stationarity, for parallel vertical gradients $\mathbf{g}_i = G_i\hat{\mathbf{z}}$ ($G_i \ne 0$) and non-trivial scalar gradients ($\nabla c_i \not\equiv 0$ on $[t_0, t_0+T]$), define $K_i^{(T)} := -\langle w c_i\rangle_T/G_i$, the strictly positive dissipation-effective diffusivity $K_i^{\mathrm{diss},(T)} := K_i^{(T)} - \Delta_T(c_i^2)/(2 G_i^2) = \kappa_i\langle|\nabla c_i|^2\rangle_T/G_i^2 > 0$, and the cross-drift correction $\delta_{ij}^{(T)} := -\Delta_T(c_i c_j)/(G_i G_j)$. Then in all three geometries \textup{(P)}, \textup{(D)}, and \textup{(N)}, the finite-window correlation matrix $\mathbf{G}^{(T)} = (\rho_{ij}^{(T)})_{i,j=1}^M$ has entries
+\begin{equation}
+  \rho_{ij}^{(T)} = \sgn(G_i G_j)\,\frac{\sqrt{\kappa_i\kappa_j}}{\kappa_i + \kappa_j}\,\frac{K_i^{(T)} + K_j^{(T)} + \delta_{ij}^{(T)}}{\sqrt{K_i^{\mathrm{diss},(T)} K_j^{\mathrm{diss},(T)}}} \in [-1, 1]
+  \label{eq:finite-window}
+\end{equation}
+and is positive semidefinite ($\mathbf{G}^{(T)} \succeq 0$).
+\end{theorem}
+
+\begin{proof}
+Divide~\eqref{eq:cross-fin} by $(\kappa_i + \kappa_j)\|\nabla c_i\|_{2,T}\|\nabla c_j\|_{2,T}$ using~\eqref{eq:var-fin} for the denominator norms.
+\end{proof}
+
+\section{Three-Dimensional Direct Numerical Simulations}
+\label{sec:dns}
+
+To test Theorems~\ref{thm:envelope}--\ref{thm:finite} across fully nonlinear three-dimensional turbulence, we carried out four suites of double-precision (\texttt{float64}) pseudospectral and spectral sine--cosine direct numerical simulations (DNS) on single GPUs, comprising $57$ 3D runs (resolutions $48^3$--$64^3$ for wall-bounded plates and $96^3$--$160^3$ for triply-periodic domains), supplemented by three exact 3D endpoint saturation benchmarks and a separate $96^3$ nine-scalar tilted-front simulation (seven tilt angles, an $M=3$ mutually orthogonal triad, and a $9\times 9$ simultaneous scalar Gram matrix). Every run tracks macroscopic turbulent diffusivities $K_i$, direct microscale gradient correlations $\rho_{ij}$, and the dissipation-normalized finite-window cross-dissipation balance residual $\mathrm{xres} := |\Delta_T(c_i c_j) + \mathrm{prod}_{ij} + \mathrm{diss}_{ij}|/\max(|\mathrm{diss}_{ij}|, 10^{-30})$ (using a $10^{-12}$ floor in the tilted-front simulation; variance residuals use the analogous molecular dissipation denominator $\max(|\mathrm{diss}_i|, 10^{-30})$). We explicitly distinguish stationary-regime parity (on well-converged runs with small flux--dissipation mismatch $\max\mathrm{stat\_rel} := \max_i |K_i^{\mathrm{flux}} - K_i^{\mathrm{diss}}|/K_i^{\mathrm{flux}}$) from finite-horizon transient runs governed by Theorem~\ref{thm:finite}.
+
+\subsection{Suite 1: 3D Ocean Salt Fingering, Radko Pinch, and Mixing above Osborn's Value}
+\label{sec:suite1}
+
+Suite~1 solves the 3D incompressible Boussinesq salt-fingering equations ($\Prandtl = 7$) across $19$ runs spanning $\tau = 0.25$ ($96^3$, $R_\rho \in [1.2, 3.6]$), $\tau = 0.10$ ($96^3$--$128^3$, $R_\rho \in [1.4, 8.5]$), and two high-resolution $160^3$ runs ($\tau = 0.10, R_\rho = 2.0$ and ocean-like $\tau = 0.05, R_\rho = 3.0$; high-wavenumber salinity spectral tail fraction $\le 3.2\times 10^{-4}$ for both $160^3$ runs). Across all $19/19$ runs, all flux-ratio, diffusivity-envelope, and proxy-floor inequalities of Theorems~\ref{thm:envelope},~\ref{thm:ddc}, and~\ref{thm:pinch} hold with zero violations ($\max\mathrm{xres} \le 1.97\times 10^{-2}$, with salinity variance residual reaching $6.77\%$ on the transient $160^3, \tau = 0.05$ run), while direct thermal-flux-to-dissipation ratios $\mathcal{B}_T/\varepsilon_{\mathrm{tot}}$ are checked on the $16/19$ runs that recorded kinetic dissipation $\varepsilon_{\mathrm{tot}}$ (Table~\ref{tab:suite1} and Figs.~\ref{fig:envelope} and~\ref{fig:ddc}(a)).
+
+\begin{table}[t]
+\centering
+\caption{Selected 3D \texttt{float64} ocean salt-fingering finite-window DNS runs (Suite~1, $\Prandtl = 7$; $0/19$ flux-ratio or diffusivity-envelope violations, $\max\mathrm{xres} \le 1.97\times 10^{-2}$). Printed lower bounds $\tau R_\rho/(1-\tau R_\rho)$ are rounded \emph{down} to three decimals, and the column $\Gamma_{\mathrm{SF}}$ reports the stationary flux-ratio proxy $\gamma_{\mathrm{SF}}^{\mathrm{turb}}/(1-\gamma_{\mathrm{SF}}^{\mathrm{turb}})$ (across the $16/19$ runs that recorded kinetic dissipation $\varepsilon_{\mathrm{tot}}$, directly measured $\mathcal{B}_T/\varepsilon_{\mathrm{tot}}$ reaches $8.540$). On tightly converged runs ($\max\mathrm{stat\_rel} < 7\%$), $\rho_{\mathrm{direct}}/\rho_{\mathrm{Thm\,1}}$ parity spans $0.04\%$--$1.7\%$, and buoyancy-gradient norm parity on the tightest runs ($\max\mathrm{stat\_rel} < 2\%$) spans $0.6\%$--$2.3\%$.}
+\label{tab:suite1}
+\footnotesize
+\begin{tabular}{@{}cccccccccc@{}}
+\toprule
+Grid & $\tau$ & $R_\rho$ & $K_S/K_T$ & $\gamma_{\mathrm{SF}}^{\mathrm{turb}}$ & $\tau R_\rho$ & $\Gamma_{\mathrm{SF}}$ & $\frac{\tau R_\rho}{1-\tau R_\rho}$ & $\rho_{\mathrm{direct}}/\rho_{\mathrm{Thm\,1}}$ & $\mathrm{xres}$ \\
+\midrule
+$96^3$  & $0.25$ & $1.40$ & $1.7828$ & $0.7853$ & $0.350$ & $3.657$ & $0.538$ & $0.8347/0.8337$ & $1.30\times 10^{-4}$ \\
+$96^3$  & $0.25$ & $1.60$ & $2.0807$ & $0.7690^\dagger$ & $0.400$ & $3.329$ & $0.666$ & $0.8487/0.8543$ & $2.64\times 10^{-4}$ \\
+$96^3$  & $0.25$ & $2.00$ & $2.5752$ & $0.7766$ & $0.500$ & $3.477$ & $1.000$ & $0.8907/0.8912$ & $4.52\times 10^{-4}$ \\
+$96^3$  & $0.25$ & $2.50$ & $3.1055$ & $0.8050$ & $0.625$ & $4.129$ & $1.666$ & $0.9313/0.9319$ & $9.13\times 10^{-4}$ \\
+$96^3$  & $0.25$ & $3.30$ & $3.6865$ & $0.8952$ & $0.825$ & $8.538$ & $4.714$ & $0.9827/0.9763$ & $3.64\times 10^{-4}$ \\
+$96^3$  & $0.25$ & $3.60$ & $3.8016$ & $0.9470$ & $0.900$ & $17.857$ & $9.000$ & $0.9992/0.9851$ & $3.59\times 10^{-3}$ \\
+\addlinespace
+$128^3$ & $0.10$ & $1.80$ & $2.7306$ & $0.6592$ & $0.180$ & $1.934$ & $0.219$ & $0.6450/0.6490$ & $1.31\times 10^{-4}$ \\
+$128^3$ & $0.10$ & $2.00$ & $3.0743$ & $0.6505^\dagger$ & $0.200$ & $1.862$ & $0.250$ & $0.6659/0.6680$ & $4.35\times 10^{-4}$ \\
+$128^3$ & $0.10$ & $2.50$ & $3.6216$ & $0.6903$ & $0.250$ & $2.229$ & $0.333$ & $0.7336/0.6982$ & $3.35\times 10^{-4}$ \\
+$96^3$  & $0.10$ & $7.50$ & $9.3987$ & $0.7980$ & $0.750$ & $3.950$ & $3.000$ & $0.9810/0.9751$ & $6.95\times 10^{-4}$ \\
+$96^3$  & $0.10$ & $8.50$ & $9.5259$ & $0.8923$ & $0.850$ & $8.285$ & $5.666$ & $0.9968/0.9804$ & $7.48\times 10^{-3}$ \\
+$160^3$ & $0.05$ & $3.00$ & $4.7661$ & $0.6295$ & $0.150$ & $1.699$ & $0.176$ & $0.9727/0.5625^*$ & $1.96\times 10^{-2}$ \\
+\bottomrule
+\end{tabular}
+\\[3pt]
+\scriptsize $^\dagger$Discrete sampled interior minimum of $\gamma_{\mathrm{SF}}^{\mathrm{turb}}(R_\rho)$. $^*$Finite-horizon high-resolution transient window ($\mathrm{stat\_rel}_S = 0.790$) satisfying exact finite-window Theorem~\ref{thm:finite} balance; note that near $R_\rho \to 1/\tau$ ($R_\rho = 3.6, 8.5$), partial cancellation in~\eqref{eq:bpe-id} amplifies small finite-window drifts into $712\%$ and $199\%$ relative discrepancies in $\langle|\nabla\tilde{b}|^2\rangle$ even when $\rho_{\mathrm{direct}}/\rho_{\mathrm{Thm\,1}}$ agrees to $\le 1.7\%$ and $\mathrm{xres} \le 7.5\times 10^{-3}$.
+\end{table}
+
+Two finite-window consistency signatures of Theorems~\ref{thm:ddc}--\ref{thm:pinch} emerge vividly in Fig.~\ref{fig:ddc}(a). First, for both $\tau = 0.25$ and $\tau = 0.10$, the discrete sampled turbulent flux ratio $\gamma_{\mathrm{SF}}^{\mathrm{turb}}(R_\rho)$ exhibits an interior minimum ($0.7690$ at $R_\rho = 1.60$ for $\tau = 0.25$; $0.6505$ at $R_\rho = 2.00$ for $\tau = 0.10$ on $128^3$ with $\le 0.32\%$ $\rho$ parity and $\le 2.14\%$ $\langle|\nabla\tilde{b}|^2\rangle$ parity; note that neighboring $\tau = 0.10$ runs use $L = 30$ vs.\ $L = 36$) before recovering upward toward $1^-$ under the pinch $\tau R_\rho \le \gamma_{\mathrm{SF}}^{\mathrm{turb}} < 1$ (reaching $0.9470$ at $\tau R_\rho = 0.90$). Second, the stationary thermal-flux-ratio proxy $\gamma_{\mathrm{SF}}^{\mathrm{turb}}/(1-\gamma_{\mathrm{SF}}^{\mathrm{turb}})$ spans $1.69$--$17.86$---exceeding Osborn's $0.20$ shear-turbulence value by $8.4\times$ to $89.3\times$ and tracking the diverging lower bound $\tau R_\rho/(1-\tau R_\rho)$ across the entire fingering interval---while across the $16/19$ runs that recorded kinetic dissipation $\varepsilon_{\mathrm{tot}}$ directly, the directly measured thermal-flux-to-dissipation ratio $\mathcal{B}_T/\varepsilon_{\mathrm{tot}}$ reaches $8.540$ (at $\tau=0.25, R_\rho=3.30$, matching $\gamma/(1-\gamma) = 8.538$ to $0.03\%$, whereas transient $R_\rho=1.20$ gives $3.681$ direct vs.\ $3.383$ flux-ratio proxy; the three runs at $R_\rho=3.60, 8.50$ and $128^3\,R_\rho=2.00$ report only the flux-ratio proxy, because $\varepsilon_{\mathrm{tot}}$ was not recorded there). On the most tightly equilibrated runs ($\tau = 0.25$, $R_\rho = 2.0, 2.5$, $\max\mathrm{stat\_rel} \le 0.74\%$), direct microscale buoyancy-gradient norm $\langle|\nabla\tilde{b}|^2\rangle$ matches Theorem~\ref{thm:bpe}'s closed-form formula~\eqref{eq:bpe-id} within $0.75\%$ and $0.62\%$, respectively (whereas near $R_\rho \to 1/\tau$ at $R_\rho=3.6, 8.5$, finite-window cancellation produces $712\%$ and $199\%$ relative buoyancy-gradient norm offsets despite $\mathrm{xres} \le 7.5\times 10^{-3}$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_universal_envelope_bifurcation.pdf}
+\caption{\textbf{(a)} Exact microscale--macroscale cross-dissipation law (Theorem~\ref{thm:envelope}) and DDC regime separation across the forbidden Reynolds-analogy wall $K_S/K_T = 1$ (Theorem~\ref{thm:ddc}), overlaid with $30$ triply-periodic 3D finite-window DNS runs from Suites~1--3 with flux--dissipation mismatch $\max\mathrm{stat\_rel} \le 35\%$ (not all fully converged to strict statistical stationarity; see text) and periodic shear saturation benchmarks (yellow stars: exact upper saturation and asymptotic lower saturation). \textbf{(b)} Unified universal Nusselt monotonicity $\Nu_2 \ge \Nu_1$ and excess-Nusselt upper limit $(\Nu_2 - 1)/(\Nu_1 - 1) \le \tau^{-2}$ (Theorem~\ref{thm:envelope}(iii), valid in all three geometries (P), (D), and (N) via the centered-gradient congruence $D\mathbf{B}^{\mathrm{N}}D \succeq 0$) across all $51$ triply-periodic runs from Suites~1--3; wall-bounded Dirichlet and fixed-flux Neumann runs (Suite~4, where all plate-drop estimates satisfy the unified $\tau^{-2}$ bound while transient flux estimates diagnose finite-window imbalance) are detailed in Section~\ref{sec:suite4} and Table~\ref{tab:suite4}.}
+\label{fig:envelope}
+\end{figure}
+
+\subsection{Suite 2: 3D Giant-Planet Low-\texorpdfstring{$\Prandtl$}{Pr} Semiconvection and the Stern Crossover}
+\label{sec:suite2}
+
+Suite~2 probes the low-Prandtl-number astrophysical and giant-planet semiconvection (ODDC) regime via finite-window consistency checks across $19$ 3D $96^3$ runs at $(\Prandtl, \tau) = (0.05, 0.05)$, $(0.03, 0.03)$, and $(0.10, 0.10)$, sweeping $R_0$ across both sides of the Stern crossover $R_0^{\star} = \tau^{-1/2}$ ($4.47$, $5.77$, and $3.16$, respectively). All $19/19$ runs satisfy the bounds of Theorem~\ref{thm:ddc}(ii) with zero violations, cross-dissipation residuals $\mathrm{xres} \le 6.46\times 10^{-4}$, and scalar-variance residuals $\le 3.66\times 10^{-3}$ (Table~\ref{tab:suite2} and Fig.~\ref{fig:ddc}(b); finite-window transient drift remains visible in slower-equilibrating runs even inside the $\max\mathrm{stat\_rel} \le 35\%$ diagnostic partition, e.g.\ $\tau = 0.05, R_0 = 8.5$ exhibits $33.1\%$ salinity flux--dissipation imbalance, buoyancy-production-to-viscous-dissipation ratio $0.516$, and $|\rho_{\mathrm{direct}} - \rho_{\mathrm{Thm\,1}}| = 0.1400$ while closing Theorem~\ref{thm:finite} to $\mathrm{xres} = 1.54\times 10^{-4}$).
+
+\begin{table}[t]
+\centering
+\caption{Selected 3D \texttt{float64} giant-planet/stellar low-$\Prandtl$ semiconvection finite-window DNS runs (Suite~2, $96^3$; $0/19$ flux-ratio or diffusivity-envelope violations, $\mathrm{xres} \le 6.46\times 10^{-4}$, variance residual $\le 3.66\times 10^{-3}$). Demonstrates both low-$R_0$ total-flux dips below Stern's $\sqrt{\tau}$ and high-$R_0$ dominance of $\tau R_0$ over $\sqrt{\tau}$ (up to $\approx 2.25\times$, strictly $\le 2.26\times$).}
+\label{tab:suite2}
+\footnotesize
+\begin{tabular}{@{}cccccccccc@{}}
+\toprule
+$\Prandtl=\tau$ & $R_0$ & $K_S/K_T$ & $\gamma_{\mathrm{ODDC}}^{\mathrm{turb}}$ & $\gamma_{\mathrm{ODDC}}^{\mathrm{tot}}$ & $\tau R_0$ & $\sqrt{\tau}$ (Stern) & Regime vs.\ $\sqrt{\tau}$ & $\rho_{\mathrm{direct}}/\rho_{\mathrm{Thm\,1}}$ & $\mathrm{xres}$ \\
+\midrule
+$0.05$ & $1.70$ & $0.2415$ & $0.4106$ & $0.2072$ & $0.0850$ & $0.2236$ & $\gamma_{\mathrm{tot}} < \sqrt{\tau}$ & $0.5168/0.5380$ & $1.54\times 10^{-4}$ \\
+$0.05$ & $2.50$ & $0.1835$ & $0.4588$ & $0.2144$ & $0.1250$ & $0.2236$ & $\gamma_{\mathrm{tot}} < \sqrt{\tau}$ & $0.5833/0.5883$ & $5.94\times 10^{-5}$ \\
+$0.05$ & $5.50$ & $0.1133$ & $0.6230$ & $0.3259$ & $0.2750$ & $0.2236$ & $\tau R_0 > \sqrt{\tau}$ & $0.8041/0.7044$ & $1.46\times 10^{-4}$ \\
+$0.05$ & $8.50$ & $0.0907$ & $0.7707$ & $0.4556$ & $0.4250$ & $0.2236$ & $\tau R_0 \approx 1.90\sqrt{\tau}$ & $0.9114/0.7714$ & $1.54\times 10^{-4}$ \\
+\addlinespace
+$0.03$ & $1.20$ & $0.5532$ & $0.6638$ & $0.1481$ & $0.0360$ & $0.1732$ & $\gamma_{\mathrm{tot}} < \sqrt{\tau}$ & $0.7894/0.3512^*$ & $9.89\times 10^{-5}$ \\
+$0.03$ & $6.50$ & $0.0665$ & $0.4324$ & $0.2193$ & $0.1950$ & $0.1732$ & $\tau R_0 > \sqrt{\tau}$ & $0.7374/0.6954$ & $8.71\times 10^{-5}$ \\
+$0.03$ & $10.00$ & $0.0484$ & $0.4838$ & $0.3130$ & $0.3000$ & $0.1732$ & $\tau R_0 \approx 1.73\sqrt{\tau}$ & $0.8281/0.8015$ & $1.61\times 10^{-4}$ \\
+$0.03$ & $13.00$ & $0.0540$ & $0.7023$ & $0.4055$ & $0.3900$ & $0.1732$ & $\tau R_0 \approx 2.25\sqrt{\tau}$ & $0.8760/0.7626$ & $2.48\times 10^{-4}$ \\
+\addlinespace
+$0.10$ & $1.60$ & $0.2986$ & $0.4778$ & $0.2869$ & $0.1600$ & $0.3162$ & $\gamma_{\mathrm{tot}} < \sqrt{\tau}$ & $0.6684/0.6832$ & $2.09\times 10^{-5}$ \\
+$0.10$ & $2.20$ & $0.2433$ & $0.5354$ & $0.3043$ & $0.2200$ & $0.3162$ & $\gamma_{\mathrm{tot}} < \sqrt{\tau}$ & $0.7329/0.7246$ & $6.72\times 10^{-5}$ \\
+$0.10$ & $4.50$ & $0.1420$ & $0.6388$ & $0.4681$ & $0.4500$ & $0.3162$ & $\tau R_0 \approx 1.42\sqrt{\tau}$ & $0.9234/0.8713$ & $1.56\times 10^{-4}$ \\
+\bottomrule
+\end{tabular}
+\\[3pt]
+\scriptsize $^*$Slow diffusive spin-up of the $\tau = 0.03$ scalar ($\mathrm{stat\_rel}_S = 0.914$) produces a transient $\Delta_T(s^2)$ offset between stationary $\rho_{\mathrm{Thm\,1}}$ and $\rho_{\mathrm{direct}}$, while exact finite-window Theorem~\ref{thm:finite} closes to $\mathrm{xres} = 9.89\times 10^{-5}$.
+\end{table}
+
+Crucially, Suite~2 reconciles Stern's (1982) sharp-interface $\sqrt{\tau}$ lower bound~\cite{Stern1982} with bulk low-$\Prandtl$ planetary semiconvection DNS~\cite{Mirouh2012,Wood2013,Garaud2018}. For $R_0 < \tau^{-1/2}$, bulk 3D ODDC \emph{total} flux ratios $\gamma_{\mathrm{ODDC}}^{\mathrm{tot}}$ dip strictly below $\sqrt{\tau}$ across all three parameter sets---including four finite-window runs with $\max\mathrm{stat\_rel} \le 20\%$ ($0.2072, 0.2144 < 0.2236$ at $\tau = 0.05$; $0.2869, 0.3043 < 0.3162$ at $\tau = 0.10$) plus the strongly transient spin-up run at $\tau = 0.03, R_0 = 1.2$ ($0.1481 < 0.1732$, $\mathrm{stat\_rel}_S = 91.4\%$, $\mathrm{xres} = 9.89\times 10^{-5}$; turbulent $\gamma_{\mathrm{ODDC}}^{\mathrm{turb}}$ remains above $\sqrt{\tau}$ in these runs)---while strictly obeying our exact floor $\tau R_0$. Conversely, for $R_0 > \tau^{-1/2}$, our universal floor $\tau R_0$ strictly exceeds $\sqrt{\tau}$ by over $2.25\times$ ($0.3900$ vs.\ $0.1732$ at $\tau = 0.03, R_0 = 13.0$), with the realized 3D DNS total flux ratio $\gamma_{\mathrm{ODDC}}^{\mathrm{tot}} = 0.4055$ sitting within $4.0\%$ of the exact bound (and within $4.1\%$ at $\tau = 0.10, R_0 = 4.5$: $0.4681$ vs.\ $0.4500$). All $19/19$ runs remain strictly on the diffusive side ($\tau \le K_S/K_T < R_0^{-1} < 1$) of the forbidden Reynolds-analogy wall.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_ocean_sf_and_planet_oddc.pdf}
+\caption{\textbf{(a)} 3D ocean salt-fingering flux ratio $\gamma_{\mathrm{SF}}^{\mathrm{turb}}(R_\rho)$ showing sampled interior minima, the exact pinch $\tau R_\rho \le \gamma_{\mathrm{SF}}^{\mathrm{turb}} < 1$, and stationary thermal-flux-ratio proxy $\gamma_{\mathrm{SF}}^{\mathrm{turb}}/(1-\gamma_{\mathrm{SF}}^{\mathrm{turb}})$ (up to $17.86$, while directly measured $\mathcal{B}_T/\varepsilon_{\mathrm{tot}}$ reaches $8.54$ across the $16/19$ runs that recorded $\varepsilon_{\mathrm{tot}}$; distinct from conventional irreversible mixing efficiency, Theorems~\ref{thm:ddc}--\ref{thm:pinch}). \textbf{(b)} 3D giant-planet low-$\Prandtl$ semiconvection compared against Stern's sharp-interface $\sqrt{\tau}$ value: bulk total flux ratios $\gamma_{\mathrm{ODDC}}^{\mathrm{tot}}$ dip below $\sqrt{\tau}$ for $R_0 < \tau^{-1/2}$ while hugging our universal bulk floor $\tau R_0$ (exceeding $\sqrt{\tau}$ by $\approx 2.25\times$) for $R_0 > \tau^{-1/2}$.}
+\label{fig:ddc}
+\end{figure}
+
+\subsection{Suite 3: 3D Forced Isotropic, Rotating, and Stratified \texorpdfstring{$M=3$}{M=3} Turbulence in the Curved Gram Elliptope}
+\label{sec:suite3}
+
+Suite~3 tests Theorems~\ref{thm:envelope} and~\ref{thm:elliptope} via: (i) 3D periodic endpoint saturation benchmarks at $\tau \in \{0.01, 0.10, 0.25\}$ (steady elevator modes attaining exact upper saturation factor $1.000000$ and $\rho = 1.000000$; high-frequency oscillatory shear achieving asymptotic lower saturation factors $1.000094$--$1.000101$ and $\rho \ge 0.99995$); and (ii) $13$ full 3D \texttt{float64} $M=3$ turbulence runs ($96^3$, $128^3$, and a high-resolution $160^3$ run at $\Rey_\lambda = 332.6$) with $\kappa_1 : \kappa_2 : \kappa_3 = 1 : 0.1 : 0.01$ (seawater $\tau_{13} = 0.01$ floor $20/101 = 0.19802$) plus a secondary ladder $1 : 0.25 : 0.0625$, spanning isotropic turbulence, Coriolis rotation ($\Omega$), and stable buoyancy stratification ($N$) (Fig.~\ref{fig:elliptope} and Table~\ref{tab:suite3}).
+
+Across the finite-window isotropic DNS sequence from $\Rey_\lambda = 3.1$ to $146.6$ (\texttt{iso\_highRe}) and $332.6$ (\texttt{iso\_160\_highRe}, measurement horizon $T_{\mathrm{meas}} = 1.06$), the $M=3$ realizations move inside the curved $3\times 3$ Gram elliptope from $(K_2/K_1, K_3/K_2) = (4.44, 2.39)$ to $(1.53, 1.09)$ at $\Rey_\lambda = 146.6$ ($\mathrm{stat\_rel}_{\max} = 58.1\%$, $\rho_{13}^{\mathrm{dir}} = 0.1840$) and $(1.56, 1.05)$ at $\Rey_\lambda = 332.6$ ($\mathrm{stat\_rel}_{\max} = 37.2\%$, $\rho_{13}^{\mathrm{dir}} = 0.2575$; high-resolution $160^3$ run: $\Nu - 1 = [6.96, 108.3, 1135.9]$, $\det\widetilde{\mathbf{G}} = 0.4188 > 0$, $\mathrm{xres} = 1.54\times 10^{-4}$). Because these finite-window runs retain non-zero endpoint drifts $\Delta_T(c_i c_j)$ (even \texttt{iso\_modRe} at $\max\mathrm{stat\_rel} = 29.4\%$ exhibits a $30.4\%$ production-normalized [$23.3\%$ dissipation-normalized] stationary cross-balance offset on scalars $2,3$ that closes to $\mathrm{xres} = 2.43\times 10^{-4}$ under Theorem~\ref{thm:finite}), direct gradient correlations $\rho_{ij}^{\mathrm{dir}}$ can dip slightly below their stationary Reynolds-analogy floors $2\sqrt{\tau_{ij}}/(1+\tau_{ij})$ on finite horizons: counting over \emph{all} $13 \times 3 = 39$ scalar pairs across the $13$ Suite~3 runs yields $13/39$ strict stationary-floor crossings spanning $6$ runs ($11/39$ pairs across $5$ runs exceeding a $2\times 10^{-3}$ margin, and $4/13$ runs for pair $(1,3)$ alone---\texttt{iso\_transRe}, \texttt{iso\_highRe}, \texttt{iso\_ladder2\_modRe}, and \texttt{rot\_Omega0.5}; e.g.\ \texttt{strat\_N1.0} has $\rho_{23}^{\mathrm{dir}} = 0.571700$ vs.\ floor $0.574960$ while closing to $\mathrm{xres} = 8.69\times 10^{-4}$). Separating these finite-window stationary-floor crossings from exact matrix/budget invariants, Suite~3 yields $0/13$ PSD violations ($\lambda_{\min}(\widetilde{\mathbf{G}}) \ge 0$), $0/13$ Nusselt-monotonicity violations, and $0/13$ finite-window Theorem~\ref{thm:finite} balance violations ($\max\mathrm{xres} \le 8.70\times 10^{-4}$), providing finite-window consistency checks of Theorems~\ref{thm:envelope}--\ref{thm:elliptope} rather than a proof of asymptotic convergence onto $0.1980$. Spanning the diagonal of the curved $3\times 3$ elliptope (Fig.~\ref{fig:elliptope}(a)), the strong-rotation ($\Omega = 8.0$, transient $\mathrm{stat\_rel}_3 = 88.6\%$, $\mathrm{xres} = 3.46\times 10^{-7}$) and strong-stratification ($N = 8.0$, $\max|\Delta G| = 0.62\%$, $\mathrm{xres} = 1.40\times 10^{-4}$) realizations---run with modified viscosity $\nu = 0.06$, forcing $f = 0.7$, and linear large-scale drag $0.08$ for numerical stability and therefore serving as realized physical test points across the elliptope rather than a single-parameter sweep---populate the opposite extremes $(6.650, 1.693)$ and $(0.2165, 0.1737)$ toward the upper-right $(10,10)$ and lower-left $(0.1,0.1)$ rigid-locking corners ($\det\widetilde{\mathbf{G}} = 0.1549, 0.1438 > 0$), while moderate stratification ($N = 1.0$) sits near Reynolds analogy ($K_2/K_1 = 1.234, K_3/K_2 = 0.975$, $0.36\%$ Gram parity, $\rho_{13} = 0.1985$, $\rho_{23} = 0.5717$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_m3_gram_elliptope.pdf}
+\caption{\textbf{(a)} Curved $3\times 3$ multicomponent Gram elliptope $\det\widetilde{\mathbf{G}} \ge 0$ for $\kappa_1:\kappa_2:\kappa_3 = 1:0.1:0.01$ inside the pairwise box (red dashed), highlighting the forbidden negative-determinant corners ($\det\widetilde{\mathbf{G}} = -6561/10201 \approx -0.643$, red crosses), rigid locking stars ($\det\widetilde{\mathbf{G}} = 0$), and the full diagonal span of 3D rotating ($\Omega = 8$), isotropic, high-resolution $160^3$, and strongly stratified ($N = 8$) DNS trajectories. \textbf{(b)} Finite-window diffusivity ratios $K_2/K_1, K_3/K_2$ and direct microscale alignment $|\rho_{13}|$ versus $\Rey_\lambda$ ($3$ to $333$) alongside the stationary seawater floor $20/101 = 0.1980$.}
+\label{fig:elliptope}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Selected 3D \texttt{float64} $M=3$ multicomponent finite-window turbulence runs ($\kappa_1:\kappa_2:\kappa_3 = 1:0.1:0.01$, seawater floor $20/101 = 0.1980$; Suite~3: $0/13$ PSD, Nusselt-monotonicity, or finite-window Theorem~\ref{thm:finite} violations, $\max\mathrm{xres} \le 8.70\times 10^{-4}$; across all $39$ scalar pairs, $13/39$ strict / $11/39$ ($>2\times 10^{-3}$) finite-window direct-alignment crossings below the stationary floor; $\max|\Delta G| := \max_{i,j}|\widetilde{G}_{ij}^{\mathrm{dir}} - \widetilde{G}_{ij}^{\mathrm{Thm\,1}}|$ denotes entrywise max-norm discrepancy).}
+\label{tab:suite3}
+\footnotesize
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Run & Grid & $\Rey_\lambda$ & $K_2/K_1$ & $K_3/K_2$ & $\rho_{13}^{\mathrm{dir}}$ & $\max|\Delta G|$ & $\lambda_{\min}(\widetilde{\mathbf{G}})$ & $\det\widetilde{\mathbf{G}}$ & $\mathrm{xres}$ \\
+\midrule
+\texttt{iso\_laminar\_Re1} & $96^3$  & $3.1$   & $4.4364$ & $2.3940$ & $0.5201$ & $0.1816$ & $0.1821$ & $0.2575$ & $1.17\times 10^{-5}$ \\
+\texttt{iso\_lowRe}        & $96^3$  & $24.7$  & $3.2337$ & $1.5042$ & $0.4462$ & $0.1830$ & $0.2238$ & $0.3372$ & $1.52\times 10^{-5}$ \\
+\texttt{iso\_modRe}        & $128^3$ & $91.1$  & $1.6635$ & $1.1047$ & $0.2003$ & $0.0189$ & $0.2701$ & $0.4149$ & $2.43\times 10^{-4}$ \\
+\texttt{iso\_highRe}       & $128^3$ & $146.6$ & $1.5283$ & $1.0850$ & $0.1840$ & $0.0296$ & $0.2732$ & $0.4197$ & $6.50\times 10^{-4}$ \\
+\texttt{iso\_160\_highRe} & $160^3$ & $332.6$ & $1.5575$ & $1.0485$ & $0.2575$ & $0.0709$ & $0.2724$ & $0.4188$ & $1.54\times 10^{-4}$ \\
+\texttt{rot\_Omega2.0}     & $96^3$  & $144.2$ & $2.6164$ & $1.1661$ & $0.2697$ & $0.0616$ & $0.2426$ & $0.3718$ & $6.34\times 10^{-4}$ \\
+\texttt{rot\_Omega8.0}     & $96^3$  & $137.2$ & $6.6499$ & $1.6926$ & $0.9853$ & $0.6237^*$ & $0.1043$ & $0.1549$ & $3.46\times 10^{-7}$ \\
+\texttt{strat\_N1.0}       & $96^3$  & $86.8$  & $1.2344$ & $0.9748$ & $0.1985$ & $0.0036$ & $0.2780$ & $0.4278$ & $8.69\times 10^{-4}$ \\
+\texttt{strat\_N3.0}       & $96^3$  & $207.9$ & $0.6779$ & $0.6352$ & $0.2603$ & $0.0533$ & $0.2696$ & $0.4115$ & $1.67\times 10^{-4}$ \\
+\texttt{strat\_N8.0}       & $96^3$  & $98.7$  & $0.2165$ & $0.1737$ & $0.5235$ & $0.0062$ & $0.1266$ & $0.1438$ & $1.40\times 10^{-4}$ \\
+\bottomrule
+\end{tabular}
+\\[3pt]
+\scriptsize $^*$Strong-rotation Taylor--Proudman columnar shear produces slow diffusive equilibration of the slowest scalar ($\kappa_3 = 0.01$, $\mathrm{stat\_rel}_3 = 0.886$), yielding a large transient offset between direct and stationary Gram entries while exact finite-window Theorem~\ref{thm:finite} closes to $\mathrm{xres} = 3.46\times 10^{-7}$.
+\end{table}
+
+\subsection{Suite 4: 3D Wall-Bounded Dirichlet \& Neumann Layers and Tilted 3D Oceanic Fronts}
+\label{sec:suite4}
+
+Suite~4 directly tests Lemma~\ref{lem:nusselt}, Theorem~\ref{thm:envelope}(iii), and Theorem~\ref{thm:nonparallel} across two complementary 3D geometries (Fig.~\ref{fig:walls} and Table~\ref{tab:suite4}):
+\begin{enumerate}[leftmargin=*,nosep]
+  \item \emph{3D Wall-Bounded Dirichlet and Neumann Plates ($48^3$--$64^3$):} Using a spectral sine/cosine vertical basis enforcing boundary conditions to floating-point precision ($\text{max BC error} \le 5.89\times 10^{-15}$ across all $6$ Dirichlet and Neumann runs), forced $M=2$ and $M=3$ turbulence and active salt-fingering DDC confirm tight Gram-matrix agreement ($\max|\Delta G|$ spanning $0.02\%$--$0.20\%$ across all three Dirichlet runs and $0.29\%$--$3.14\%$ across all three Neumann runs; $\mathrm{xres} \le 6.85\times 10^{-3}$) and universal Nusselt monotonicity $\Nu_j \ge \Nu_i$ in both boundary conditions (with both flux-derived $\Nu_i^{\mathrm{N}}$ and independent plate-drop $\Nu_{\mathrm{drop}}$ strictly monotone). Testing the stronger unified excess-Nusselt envelope~\eqref{eq:nu-envelope} ($1 \le (\Nu_j - 1)/(\Nu_i - 1) \le \tau_{ij}^{-2}$, proved for fixed-flux Neumann layers via $D\mathbf{B}^{\mathrm{N}}D \succeq 0$ in Theorem~\ref{thm:envelope}(iii)): all three Dirichlet runs and all three Neumann plate-drop estimates satisfy~\eqref{eq:nu-envelope} and $\mathbf{B}^{\mathrm{N}} \succeq 0$ cleanly (\texttt{forced\_M2\_tau0.1}: $19.02 \le 100$; \texttt{forced\_M3\_sw}: $8.66 \le 16$, $29.01 \le 400$, $3.35 \le 25$; active \texttt{ddc\_SF\_R1.8} at $\tau = 0.25$: plate-drop excess ratio $13.11 \le 16$ with centered $\lambda_{\min}(\mathbf{B}^{\mathrm{N}}_{\mathrm{drop}}) = +0.00381$). On the active transient Neumann run \texttt{ddc\_SF\_R1.8} ($\max\mathrm{stat\_rel} = 21.5\%$, $29.8\%$ offset between $\Nu_{\mathrm{flux}}$ and $\Nu_{\mathrm{drop}}$), the finite-window flux estimate yields $(\Nu_2^{\mathrm{flux}} - 1)/(\Nu_1^{\mathrm{flux}} - 1) = 17.72 > 16$ with centered flux-matrix $\lambda_{\min}(\mathbf{B}^{\mathrm{N}}_{\mathrm{flux}}) = -0.00320 < 0$---directly diagnosing finite-window transient imbalance---while the weaker uncentered flux ratio $[1-(\Nu_2^{\mathrm{flux}})^{-1}]/[1-(\Nu_1^{\mathrm{flux}})^{-1}] = 8.37 \le 16$ and the exact drift-corrected Theorem~\ref{thm:finite} balance ($\mathrm{xres} = 5.71\times 10^{-3}$) both hold.
+  \item \emph{3D Tilted Non-Parallel Fronts ($96^3$, $9$ simultaneous scalars, Theorem~\ref{thm:nonparallel}):} Sweeping the tilt angle $\theta = \angle(\mathbf{g}_0, \mathbf{g}_j) \in \{0^\circ, 30^\circ, 60^\circ, 90^\circ, 120^\circ, 150^\circ, 180^\circ\}$ yields zero violations ($\mathrm{xres} \le 8.07\times 10^{-5}$, $|\rho_{\mathrm{dir}} - \rho_{\mathrm{Thm\,6}}| \le 0.0183$), exhibits genuine nonzero anisotropic cross-diffusivity $K_{0j} = +0.1535$ at orthogonal $\theta = 90^\circ$ (bounded strictly below $K_{0j}^{\max} = 5.015$), exact mirror antisymmetry at $\theta = 180^\circ$ ($K_{0j} = -2.6083$), positive semidefiniteness of the $M=3$ mutually orthogonal triad formula matrix $\mathbf{G}_{\mathrm{Thm\,6}}$ ($\lambda_{\min} = 0.8416$, $\det = 0.9750$; direct matrix $\mathbf{G}_{\mathrm{dir}}$ similarly has $\lambda_{\min} = 0.8582$, $\det = 0.9792$), and PSD verification of the full $9\times 9$ simultaneous Gram matrix ($\lambda_{\min} = -3.99\times 10^{-16}$, zero within \texttt{float64} machine precision).
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{3D wall-bounded Dirichlet ($c_i|_{z=0,H}=0$) and Neumann ($\partial_z c_i|_{z=0,H}=0$) spectral plate finite-window DNS runs (Suite~4A/B, $48^3$--$64^3$; $0/6$ PSD, Nusselt-monotonicity, boundary-condition, or finite-window Theorem~\ref{thm:finite} violations, and $0/6$ plate-drop excess-Nusselt violations, while transient flux-derived \texttt{ddc\_SF\_R1.8} exhibits $(\Nu_2^{\mathrm{flux}}-1)/(\Nu_1^{\mathrm{flux}}-1) = 17.72 > 16$ with centered $\lambda_{\min} = -0.00320$ diagnosing finite-window drift; all boundary-condition errors $\le 5.89\times 10^{-15}$; $\max|\Delta G|$ is entrywise max-norm discrepancy against Theorem~\ref{thm:elliptope} evaluated from $K_{\mathrm{flux}}$; for Dirichlet runs, $\Nu_{\mathrm{drop}} \equiv \Nu_{\mathrm{flux}}$ by definition).}
+\label{tab:suite4}
+\footnotesize
+\setlength{\tabcolsep}{2.7pt}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+BC & Run & Max BC Err & $\Nu_{\mathrm{flux}}$ & $\Nu_{\mathrm{drop}}$ & $\max|\Delta G|$ & $\det\widetilde{\mathbf{G}}$ & $\mathrm{xres}$ \\
+\midrule
+Dirichlet & \texttt{forced\_M2\_tau0.1} & $3.58\times 10^{-15}$ & $[1.065, 2.721]$ & $[1.065, 2.721]$ & $0.0003$ & $0.5841$ & $9.23\times 10^{-6}$ \\
+Dirichlet & \texttt{forced\_M3\_sw}     & $5.88\times 10^{-15}$ & $[1.065, 1.679, 3.720]$ & $[1.065, 1.679, 3.720]$ & $0.0005$ & $0.0413$ & $1.09\times 10^{-5}$ \\
+Dirichlet & \texttt{ddc\_SF\_R2.0}      & $2.37\times 10^{-15}$ & $[1.211, 3.150]$ & $[1.211, 3.150]$ & $0.0019$ & $0.2102$ & $6.85\times 10^{-3}$ \\
+Neumann   & \texttt{forced\_M2\_tau0.1} & $2.07\times 10^{-15}$ & $[1.113, 2.983]$ & $[1.114, 3.167]$ & $0.0030$ & $0.6543$ & $3.06\times 10^{-6}$ \\
+Neumann   & \texttt{forced\_M3\_sw}     & $3.21\times 10^{-15}$ & $[1.113, 1.950, 3.726]$ & $[1.114, 1.987, 4.305]$ & $0.0074$ & $0.0257$ & $3.06\times 10^{-6}$ \\
+Neumann   & \texttt{ddc\_SF\_R1.8}      & $2.28\times 10^{-15}$ & $[1.072, 2.270]$ & $[1.045, 1.593]$ & $0.0313$ & $0.2689$ & $5.71\times 10^{-3}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_parity_walls_tilted.pdf}
+\caption{\textbf{(a)} Microscale--macroscale parity $\rho_{\mathrm{direct}}$ versus $\rho_{\mathrm{theory}}$ (Theorems~\ref{thm:envelope} and~\ref{thm:nonparallel}) across all four 3D DNS suites ($94$ total scalar pairs, computed directly from the stored run summaries): filled circles/triangles/diamonds/squares show all $56$ pairs with $\max\mathrm{stat\_rel} \le 35\%$ (the comparison is ``outcome-blind'' in that pairs are sorted by this flux--dissipation mismatch alone, never by how well $\rho_{\mathrm{direct}}$ and $\rho_{\mathrm{theory}}$ agree; median $|\rho_{\mathrm{dir}} - \rho_{\mathrm{theory}}| = 0.00782$, max $= 0.1400$; note this diagnostic threshold does not imply strict statistical stationarity, as \texttt{iso\_ladder2\_modRe} at $34.2\%$ still shows a $0.010$ transient dip), gold stars show the $7$ Suite~4C tilted-front pairs separately ($\mathrm{xres} \le 8.07\times 10^{-5}$, diagonal $\mathrm{stat\_rel}$ not recorded in that simulation), and open gray circles show all $31$ transient spin-up pairs ($\max\mathrm{stat\_rel} > 35\%$). \textbf{(b)} 3D anisotropic tilted oceanic front sweep (Theorem~\ref{thm:nonparallel}, $96^3$): symmetric cross-diffusivity $K_{0j}(\theta)$ and signed gradient alignment $\rho_{0j}(\theta)$ from $\theta = 0^\circ$ to $180^\circ$, highlighting nonzero orthogonal cross-transport $K_{0j}(90^\circ) = +0.154$ strictly inside the exact Theorem~\ref{thm:nonparallel} envelope.}
+\label{fig:walls}
+\end{figure}
+
+\section{Separate Numerical Checks, Scope, and Open Questions}
+\label{sec:verification}
+
+\subsection{Algebraic and Numerical Checks with a Separate Code}
+\label{sec:checks}
+
+We checked the algebra and the simulation summaries with a second code that shares no solver code with the 3D DNS. The checks fall into four groups.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+  \item \emph{Exact and analytic values.} The seawater floor $20/101$; the forbidden triple with $\det\widetilde{\mathbf{G}} = -6561/10201$ and $\lambda_{\min} = -0.318665$; the high-frequency oscillatory limit $K_2/K_1 = 0.1000000010$ at $\omega = 10^4$; the Stern and Osborn thresholds; and the Nusselt envelopes in the Dirichlet case and, through the centered congruence $D\mathbf{B}^{\mathrm{N}}D \succeq 0$, in the Neumann case.
+  \item \emph{Randomized tests ($10{,}000$ in total).}
+  \begin{itemize}[leftmargin=*,nosep]
+    \item $3{,}000$ exact 3D periodic multi-harmonic shear solutions on $\mathbb{T}^3$ for $M \in \{2,3,4\}$, with integer harmonics $\mathbf{k}_m = m\mathbf{k}_0 \in \mathbb{Z}^3 \setminus \{\mathbf{0}\}$ and amplitudes $\mathbf{a}_m \perp \mathbf{k}_0$. These satisfy the cross-mode cancellation $\mathbf{a}_n\cdot\mathbf{k}_m = 0$ (observed $\le 2.5\times 10^{-14}$) and the mode diffusion--forcing balance (observed $\le 4.5\times 10^{-16}$). With unit mean-gradient directions $U \in \mathbb{R}^{3\times M}$, they satisfy $K = -\frac{1}{2}(U^\top F + F^\top U)$, and $v^\top K v = 0$ for all $v \in \ker U$ when $M=4$ (observed $\le 1.8\times 10^{-14}$). The eigenvalues are unchanged under the sign congruence (observed difference $0$), and the non-parallel Gram matrices agree to $\le 6.7\times 10^{-15}$. The enforced tolerance for each of these checks is $10^{-12}$. The two-scalar buoyancy-gradient formula satisfies Cauchy--Schwarz and agrees to a relative error $\le 4.4\times 10^{-13}$ (enforced tolerance $10^{-10}$).
+    \item $3{,}000$ checks of the salt-fingering and ODDC bounds.
+    \item $4{,}000$ pairwise-feasible tuples with $M \in \{3,4\}$ constructed to violate positive semidefiniteness, all $4{,}000$ of which were correctly rejected.
+  \end{itemize}
+  \item \emph{A separate 2D simulation.} A spectral double-precision RK4 simulation ($32^2$, $M=3$ scalars with mixed-sign mean gradients $+1.0, -1.2, +0.8$) closes the finite-window balances of Theorem~\ref{thm:finite} with dissipation-normalized residuals $\le 2.56\times 10^{-6}$ (variance) and $\le 1.86\times 10^{-6}$ (cross-variance), against an enforced tolerance of $10^{-5}$ and with the normalization used for the 3D DNS. The Gram-matrix entries agree to $\max|\mathbf{G}_{\mathrm{Thm\,7}} - \mathbf{G}_{\mathrm{direct}}| \le 1.95\times 10^{-7}$ (enforced tolerance $10^{-6}$).
+  \item \emph{Recomputation from the 3D run summaries.} For all $19/19/13/6$ runs of Suites~1--4, the $3$ endpoint saturation benchmarks, and the $7$ tilt angles, we recomputed the derived quantities from the stored averages: the flux and dissipation ratios $\gamma_{\mathrm{SF}}$, $\gamma_{\mathrm{ODDC}}$, $\gamma_{\mathrm{ODDC}}^{\mathrm{tot}}$, and $\gamma_{\mathrm{ODDC}}^{\mathrm{diss}}$; the stationarity imbalances $\mathrm{stat\_rel}$; the flux-ratio proxies and direct ratios $\mathcal{B}_T/\varepsilon_{\mathrm{tot}}$; the buoyancy-gradient norm formula; the Nusselt numbers, including the centered Neumann plate-drop bounds; the Suite~3 values of $\Rey_\lambda$ and saturation factors; the Gram matrices built from $\mathbf{K}_{\mathrm{flux}}$ and $\mathbf{K}_{\mathrm{diss}}$, with their eigenvalues and determinants; the alignment-floor counts over all $39$ Suite~3 pairs; the tilted-front ceilings; and the $56/7/31$ partition of Figure~\ref{fig:walls}(a) at threshold $0.35$, with its pair counts and its median and maximum discrepancies.
+\end{enumerate}
+Some quantities cannot be recomputed in this way, because the raw field histories or full cross-flux arrays were not stored. These are the per-run $\mathrm{xres}$, the maximum boundary-condition error, the minimum eigenvalue of the $9\times 9$ Gram matrix, and the entries of the $3\times 3$ triad matrices $\mathbf{G}_{\mathrm{direct}}$ and $\mathbf{G}_{\mathrm{Thm\,6}}$. We report them as the simulations output them. For the two triad matrices we checked symmetry, unit diagonal, positive definiteness, eigenvalues, $\lambda_{\min}$, determinant, and exact agreement with the overlapping $90^\circ$ measurement of the angle sweep.
+
+\subsection{Scope, Limitations, and Open Questions}
+\label{sec:open}
+Our theorems hold without closure approximations under constant scalar diffusivities $\kappa_i > 0$, incompressible flow ($\nabla\cdot\mathbf{u} = 0$), and zero-flux/periodic/Dirichlet/Neumann scalar boundaries with zero interior scalar sources. Non-Boussinesq compressibility, temperature- or salinity-dependent molecular diffusivities $\kappa_i(T,S)$, nonlinear equations of state (cabbeling and thermobaricity), and interior radiative or chemical sources modify~\eqref{eq:scalar-pde} by explicit extra terms that can be tracked systematically via the same cross-variance machinery.
+
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{Open Question 7.1 (Sharp $M \ge 3$ Turbulent Interior Occupancy):} Remark~\ref{rem:realizability} proves that $\widetilde{\mathbf{G}} \succeq 0$ is necessary but not sufficient for finite-energy realizability ($\ker\mathbf{A} \subseteq \mathbf{K}^\perp$ excludes complementary boundary points such as $K=(1,1,9.1)$); while Theorem~\ref{thm:elliptope}(iv) exhibits an explicit rank-2 periodic shear curve on the feasible boundary $\det\widetilde{\mathbf{G}} = 0$, what is the tightest achievable sub-region of the $3\times 3$ Gram elliptope accessible to fully developed isotropic high-$\Rey$ turbulence at fixed Schmidt/Prandtl numbers?
+  \item \textbf{Open Question 7.2 (Non-Boussinesq and Variable-$\kappa_i$ Extensions):} Can the cross-dissipation Gram matrix be extended to anelastic or fully compressible stellar convection with spatially varying thermal diffusivity $\kappa_T(z)$ while preserving an exact monotonicity law for compositional versus thermal Nusselt enhancement?
+  \item \textbf{Open Question 7.3 (Quantitative Staircase Wavelength and Total-Flux Pinch Bounds):} Theorem~\ref{thm:pinch}(i) establishes a conditional squeeze limit for $\gamma_{\mathrm{SF}}^{\mathrm{turb}}(R_\rho)$ without prescribing the realized minimum $R_\rho^*$, excluding oscillations, or bounding the total-flux staircase criterion $\gamma_{\mathrm{SF}}^{\mathrm{tot}}$ at finite $\Nu$; can combining $\widetilde{\mathbf{G}} \succeq 0$ with the Doering--Constantin background method~\cite{Balmforth2006} yield rigorous finite-$\Ray$ bounds on $R_\rho^*$ and equilibrium staircase step heights?
+\end{itemize}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

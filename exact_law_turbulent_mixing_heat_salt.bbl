@@ -1,0 +1,270 @@
+\begin{thebibliography}{36}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Schmitt(1994)]{Schmitt1994}
+Raymond~W. Schmitt.
+\newblock Double diffusion in oceanography.
+\newblock \emph{Annual Review of Fluid Mechanics}, 26:\penalty0 255--285, 1994.
+\newblock \doi{10.1146/annurev.fl.26.010194.001351}.
+
+\bibitem[Radko(2013)]{Radko2013}
+Timour Radko.
+\newblock \emph{Double-Diffusive Convection}.
+\newblock Cambridge University Press, Cambridge, 2013.
+\newblock \doi{10.1017/CBO9781139034173}.
+
+\bibitem[Wahl et~al.(2017)Wahl, Hubbard, Militzer, Guillot, Miguel, Movshovitz,
+  Kaspi, Helled, Reese, Galanti, Levin, Connerney, and Bolton]{Wahl2017}
+Sean~M. Wahl, William~B. Hubbard, Burkhard Militzer, Tristan Guillot, Yamila
+  Miguel, Naor Movshovitz, Yohai Kaspi, Ravit Helled, Daniel Reese, Eli
+  Galanti, Steven Levin, John~E. Connerney, and Scott~J. Bolton.
+\newblock Comparing {J}upiter interior structure models to {J}uno gravity
+  measurements and the role of a dilute core.
+\newblock \emph{Geophysical Research Letters}, 44\penalty0 (10):\penalty0
+  4649--4659, 2017.
+\newblock \doi{10.1002/2017GL073160}.
+
+\bibitem[Moll et~al.(2017)Moll, Garaud, Mankovich, and Fortney]{Moll2017}
+R.~Moll, P.~Garaud, C.~Mankovich, and J.~J. Fortney.
+\newblock Double-diffusive erosion of the core of {J}upiter.
+\newblock \emph{The Astrophysical Journal}, 849\penalty0 (1):\penalty0 24,
+  2017.
+\newblock \doi{10.3847/1538-4357/aa8d74}.
+
+\bibitem[Garaud(2018)]{Garaud2018}
+Pascale Garaud.
+\newblock Double-diffusive convection at low {P}randtl number.
+\newblock \emph{Annual Review of Fluid Mechanics}, 50:\penalty0 275--298, 2018.
+\newblock \doi{10.1146/annurev-fluid-122316-045234}.
+
+\bibitem[Mankovich and Fuller(2021)]{MankovichFuller2021}
+Christopher~R. Mankovich and Jim Fuller.
+\newblock A diffuse core in {S}aturn revealed by ring seismology.
+\newblock \emph{Nature Astronomy}, 5:\penalty0 1103--1109, 2021.
+\newblock \doi{10.1038/s41550-021-01448-3}.
+
+\bibitem[Fuentes et~al.(2024)Fuentes, Hindman, Fraser, and Anders]{Fuentes2024}
+J.~R. Fuentes, Bradley~W. Hindman, Adrian~E. Fraser, and Evan~H. Anders.
+\newblock Evolution of semiconvective staircases in rotating flows:
+  Consequences for fuzzy cores in giant planets.
+\newblock \emph{The Astrophysical Journal Letters}, 975\penalty0 (1):\penalty0
+  L1, 2024.
+\newblock \doi{10.3847/2041-8213/ad84dc}.
+
+\bibitem[Yeung and Pope(1993)]{YeungPope1993}
+P.~K. Yeung and S.~B. Pope.
+\newblock Differential diffusion of passive scalars in isotropic turbulence.
+\newblock \emph{Physics of Fluids A: Fluid Dynamics}, 5\penalty0 (10):\penalty0
+  2467--2478, 1993.
+\newblock \doi{10.1063/1.858760}.
+
+\bibitem[Radko(2003)]{Radko2003}
+Timour Radko.
+\newblock A mechanism for layer formation in a double-diffusive fluid.
+\newblock \emph{Journal of Fluid Mechanics}, 497:\penalty0 365--380, 2003.
+\newblock \doi{10.1017/S0022112003006785}.
+
+\bibitem[Brown et~al.(2013)Brown, Garaud, and Stellmach]{Brown2013}
+J.~M. Brown, P.~Garaud, and S.~Stellmach.
+\newblock Chemical transport and spontaneous layer formation in fingering
+  convection in astrophysics.
+\newblock \emph{The Astrophysical Journal}, 768\penalty0 (1):\penalty0 34,
+  2013.
+\newblock \doi{10.1088/0004-637X/768/1/34}.
+
+\bibitem[Caulfield(2021)]{Caulfield2021}
+C.~P. Caulfield.
+\newblock Layering, instabilities, and mixing in turbulent stratified flows.
+\newblock \emph{Annual Review of Fluid Mechanics}, 53:\penalty0 113--145, 2021.
+\newblock \doi{10.1146/annurev-fluid-042320-100458}.
+
+\bibitem[Osborn(1980)]{Osborn1980}
+T.~R. Osborn.
+\newblock Estimates of the local rate of vertical diffusion from dissipation
+  measurements.
+\newblock \emph{Journal of Physical Oceanography}, 10\penalty0 (1):\penalty0
+  83--89, 1980.
+
+\bibitem[Peltier and Caulfield(2003)]{PeltierCaulfield2003}
+W.~R. Peltier and C.~P. Caulfield.
+\newblock Mixing efficiency in stratified shear flows.
+\newblock \emph{Annual Review of Fluid Mechanics}, 35:\penalty0 135--167, 2003.
+\newblock \doi{10.1146/annurev.fluid.35.101101.161144}.
+
+\bibitem[Gregg et~al.(2018)Gregg, D'Asaro, Riley, and Kunze]{Gregg2018}
+M.~C. Gregg, E.~A. D'Asaro, J.~J. Riley, and E.~Kunze.
+\newblock Mixing efficiency in the ocean.
+\newblock \emph{Annual Review of Marine Science}, 10:\penalty0 443--473, 2018.
+\newblock \doi{10.1146/annurev-marine-121916-063643}.
+
+\bibitem[Mirouh et~al.(2012)Mirouh, Garaud, Stellmach, Traxler, and
+  Wood]{Mirouh2012}
+G.~M. Mirouh, P.~Garaud, S.~Stellmach, A.~L. Traxler, and T.~S. Wood.
+\newblock A new model for mixing by double-diffusive convection
+  (semi-convection). {I}. {T}he conditions for layer formation.
+\newblock \emph{The Astrophysical Journal}, 750\penalty0 (1):\penalty0 61,
+  2012.
+\newblock \doi{10.1088/0004-637X/750/1/61}.
+
+\bibitem[Wood et~al.(2013)Wood, Garaud, and Stellmach]{Wood2013}
+T.~S. Wood, P.~Garaud, and S.~Stellmach.
+\newblock A new model for mixing by double-diffusive convection
+  (semi-convection). {II}. {T}he transport of heat and composition through
+  layers.
+\newblock \emph{The Astrophysical Journal}, 768\penalty0 (2):\penalty0 157,
+  2013.
+\newblock \doi{10.1088/0004-637X/768/2/157}.
+
+\bibitem[Stern(1982)]{Stern1982}
+Melvin~E. Stern.
+\newblock Inequalities and variational principles in double-diffusive
+  turbulence.
+\newblock \emph{Journal of Fluid Mechanics}, 114:\penalty0 105--121, 1982.
+\newblock \doi{10.1017/S0022112082000068}.
+
+\bibitem[Rosenblum et~al.(2011)Rosenblum, Garaud, Traxler, and
+  Stellmach]{Rosenblum2011}
+E.~Rosenblum, P.~Garaud, A.~Traxler, and S.~Stellmach.
+\newblock Turbulent mixing and layer formation in double-diffusive convection:
+  {T}hree-dimensional numerical simulations and theory.
+\newblock \emph{The Astrophysical Journal}, 731\penalty0 (1):\penalty0 66,
+  2011.
+\newblock \doi{10.1088/0004-637X/731/1/66}.
+
+\bibitem[Balmforth et~al.(2006)Balmforth, Ghadge, Kettapun, and
+  Mandre]{Balmforth2006}
+N.~J. Balmforth, S.~A. Ghadge, A.~Kettapun, and S.~D. Mandre.
+\newblock Bounds on double-diffusive convection.
+\newblock \emph{Journal of Fluid Mechanics}, 569:\penalty0 29--50, 2006.
+\newblock \doi{10.1017/S0022112006002230}.
+
+\bibitem[Doering and Constantin(1994)]{DoeringConstantin1994}
+Charles~R. Doering and Peter Constantin.
+\newblock Variational bounds on energy dissipation in incompressible flows:
+  Shear flow.
+\newblock \emph{Physical Review E}, 49\penalty0 (5):\penalty0 4087--4099, 1994.
+\newblock \doi{10.1103/PhysRevE.49.4087}.
+
+\bibitem[Traxler et~al.(2011)Traxler, Garaud, and Stellmach]{Traxler2011}
+A.~Traxler, P.~Garaud, and S.~Stellmach.
+\newblock Numerically determined transport laws for fingering
+  (``thermohaline'') convection in astrophysics.
+\newblock \emph{The Astrophysical Journal Letters}, 728\penalty0 (2):\penalty0
+  L29, 2011.
+\newblock \doi{10.1088/2041-8205/728/2/L29}.
+
+\bibitem[Yang et~al.(2015)Yang, van~der Poel, Ostilla-M\'onico, Sun, Verzicco,
+  Grossmann, and Lohse]{Yang2015}
+Yantao Yang, Erwin~P. van~der Poel, Rodolfo Ostilla-M\'onico, Chao Sun, Roberto
+  Verzicco, Siegfried Grossmann, and Detlef Lohse.
+\newblock Salinity transfer in bounded double diffusive convection.
+\newblock \emph{Journal of Fluid Mechanics}, 768:\penalty0 476--491, 2015.
+\newblock \doi{10.1017/jfm.2015.93}.
+
+\bibitem[Yang et~al.(2016)Yang, Verzicco, and Lohse]{Yang2016}
+Yantao Yang, Roberto Verzicco, and Detlef Lohse.
+\newblock Scaling laws and flow structures of double diffusive convection in
+  the finger regime.
+\newblock \emph{Journal of Fluid Mechanics}, 802:\penalty0 667--689, 2016.
+\newblock \doi{10.1017/jfm.2016.484}.
+
+\bibitem[Shen and Veronis(1997)]{ShenVeronis1997}
+Colin~Y. Shen and George Veronis.
+\newblock Numerical simulation of two-dimensional salt fingers.
+\newblock \emph{Journal of Geophysical Research: Oceans}, 102\penalty0
+  (C10):\penalty0 23131--23143, 1997.
+\newblock \doi{10.1029/97JC01580}.
+
+\bibitem[de~Szoeke(1998)]{DeSzoeke1998}
+Roland~A. de~Szoeke.
+\newblock The dissipation of fluctuating tracer variances.
+\newblock \emph{Journal of Physical Oceanography}, 28\penalty0 (10):\penalty0
+  2064--2074, 1998.
+
+\bibitem[Yeung(1998)]{Yeung1998}
+P.~K. Yeung.
+\newblock Correlations and conditional statistics in differential diffusion:
+  {S}calars with uniform mean gradients.
+\newblock \emph{Physics of Fluids}, 10\penalty0 (10):\penalty0 2621--2635,
+  1998.
+\newblock \doi{10.1063/1.869775}.
+
+\bibitem[Avellaneda and Vergassola(1995)]{Avellaneda1995}
+Marco Avellaneda and Massimo Vergassola.
+\newblock Stieltjes integral representation of effective diffusivities in
+  time-dependent flows.
+\newblock \emph{Physical Review E}, 52\penalty0 (3):\penalty0 3249--3251, 1995.
+\newblock \doi{10.1103/PhysRevE.52.3249}.
+
+\bibitem[Majda and Kramer(1999)]{MajdaKramer1999}
+Andrew~J. Majda and Peter~R. Kramer.
+\newblock Simplified models for turbulent diffusion: {T}heory, numerical
+  modelling, and physical phenomena.
+\newblock \emph{Physics Reports}, 314\penalty0 (4--5):\penalty0 237--574, 1999.
+\newblock \doi{10.1016/S0370-1573(98)00083-0}.
+
+\bibitem[Murphy et~al.(2017)Murphy, Cherkaev, Xin, Zhu, and Golden]{Murphy2017}
+N.~Benjamin Murphy, Elena Cherkaev, Jack Xin, Jingyi Zhu, and Kenneth~M.
+  Golden.
+\newblock Spectral analysis and computation of effective diffusivities in
+  space-time periodic incompressible flows.
+\newblock \emph{Annals of Mathematical Sciences and Applications}, 2\penalty0
+  (1):\penalty0 3--66, 2017.
+\newblock \doi{10.4310/AMSA.2017.v2.n1.a1}.
+
+\bibitem[Radko(2005)]{Radko2005}
+Timour Radko.
+\newblock What determines the thickness of layers in a thermohaline staircase?
+\newblock \emph{Journal of Fluid Mechanics}, 523:\penalty0 79--98, 2005.
+\newblock \doi{10.1017/S0022112004002290}.
+
+\bibitem[Middleton and Taylor(2020)]{MiddletonTaylor2020}
+L.~Middleton and J.~R. Taylor.
+\newblock A general criterion for the release of background potential energy
+  through double diffusion.
+\newblock \emph{Journal of Fluid Mechanics}, 893:\penalty0 R3, 2020.
+\newblock \doi{10.1017/jfm.2020.259}.
+
+\bibitem[Middleton et~al.(2021)Middleton, Fine, MacKinnon, Alford, and
+  Taylor]{Middleton2021}
+L.~Middleton, E.~C. Fine, J.~A. MacKinnon, M.~H. Alford, and J.~R. Taylor.
+\newblock Estimating dissipation rates associated with double diffusion.
+\newblock \emph{Geophysical Research Letters}, 48\penalty0 (15):\penalty0
+  e2021GL092779, 2021.
+\newblock \doi{10.1029/2021GL092779}.
+
+\bibitem[Middleton et~al.(2025)Middleton, Brown, and
+  Taylor]{MiddletonTaylor2025}
+L.~Middleton, J.~M. Brown, and J.~R. Taylor.
+\newblock Reconciling layering mechanisms in double-diffusive and
+  single-diffusive fluids.
+\newblock \emph{Journal of Fluid Mechanics}, 1019:\penalty0 R1, 2025.
+\newblock \doi{10.1017/jfm.2025.10539}.
+
+\bibitem[Winters et~al.(1995)Winters, Lombard, Riley, and D'Asaro]{Winters1995}
+Kraig~B. Winters, Peter~N. Lombard, James~J. Riley, and Eric~A. D'Asaro.
+\newblock Available potential energy and mixing in density-stratified fluids.
+\newblock \emph{Journal of Fluid Mechanics}, 289:\penalty0 115--128, 1995.
+\newblock \doi{10.1017/S002211209500125X}.
+
+\bibitem[Ruddick and Kerr(2003)]{RuddickKerr2003}
+Barry Ruddick and Oliver Kerr.
+\newblock Oceanic thermohaline intrusions: theory.
+\newblock \emph{Progress in Oceanography}, 56\penalty0 (3--4):\penalty0
+  483--497, 2003.
+\newblock \doi{10.1016/S0079-6611(03)00029-6}.
+
+\bibitem[Guermond et~al.(2013)Guermond, L\'eorat, Luddens, and
+  Nore]{Guermond2013}
+Jean-Luc Guermond, Jacques L\'eorat, Francky Luddens, and Caroline Nore.
+\newblock Remarks on the stability of the {N}avier--{S}tokes equations
+  supplemented with stress boundary conditions.
+\newblock \emph{European Journal of Mechanics - B/Fluids}, 39:\penalty0 1--10,
+  2013.
+\newblock \doi{10.1016/j.euromechflu.2012.11.003}.
+
+\end{thebibliography}
