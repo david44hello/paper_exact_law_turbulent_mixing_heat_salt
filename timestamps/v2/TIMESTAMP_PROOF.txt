@@ -11,7 +11,7 @@ Timestamp Status at a Glance
 - Proof Package Generated: 2026-12-23 02:50:20 UTC
 - Manifest (SHA256SUMS.txt) SHA-256: 371735a68f477950926bac1a59bd198094574daa67a35c1e5045cabb0aa228bf
 - RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-23 02:50:14 UTC (signed by DigiCert, serial 0xF029518680F0F9A1027D3ED366416261; verified locally with OpenSSL against system CA root bundle)
-- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-23 02:50 UTC (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- OpenTimestamps (Bitcoin Blockchain): Confirmed in Bitcoin block #981266 at 2026-12-23 03:27:48 UTC (block hash 00000000000000000001118e625798739d6bf92997c739150efb7bcf7092157f; cryptographically verified merkle root)
 
 Certified Files & Exact SHA-256 Fingerprints
 --------------------------------------------
@@ -24,8 +24,8 @@ Cryptographic Proof Files in This Folder
 ----------------------------------------
 - RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 371735a68f477950926bac1a59bd198094574daa67a35c1e5045cabb0aa228bf) at 2026-12-23 02:50:14 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
 - RFC 3161 (.tsr): exact_law_turbulent_mixing_heat_salt_v2.pdf.tsr certifies exact_law_turbulent_mixing_heat_salt_v2.pdf (SHA-256 c5f916c04cde5376fbd8a3d4b8606f250624cbcfc8f5a7f56df10f0ce574562b) at 2026-12-23 02:50:14 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 371735a68f477950926bac1a59bd198094574daa67a35c1e5045cabb0aa228bf) — Pending Bitcoin confirmation — submitted 2026-12-23 02:50 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
-- OpenTimestamps (.ots): exact_law_turbulent_mixing_heat_salt_v2.pdf.ots certifies exact_law_turbulent_mixing_heat_salt_v2.pdf (SHA-256 c5f916c04cde5376fbd8a3d4b8606f250624cbcfc8f5a7f56df10f0ce574562b) — Pending Bitcoin confirmation — submitted 2026-12-23 02:50 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 371735a68f477950926bac1a59bd198094574daa67a35c1e5045cabb0aa228bf) — Confirmed in Bitcoin block #981266 at 2026-12-23 03:27:48 UTC (block 00000000000000000001118e625798739d6bf92997c739150efb7bcf7092157f).
+- OpenTimestamps (.ots): exact_law_turbulent_mixing_heat_salt_v2.pdf.ots certifies exact_law_turbulent_mixing_heat_salt_v2.pdf (SHA-256 c5f916c04cde5376fbd8a3d4b8606f250624cbcfc8f5a7f56df10f0ce574562b) — Confirmed in Bitcoin block #981266 at 2026-12-23 03:27:48 UTC (block 00000000000000000001118e625798739d6bf92997c739150efb7bcf7092157f).
 
 Public Links & Third-Party Web Archives
 ---------------------------------------
