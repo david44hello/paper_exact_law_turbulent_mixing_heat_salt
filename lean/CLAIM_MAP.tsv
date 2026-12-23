@@ -1,0 +1,40 @@
+paper_claim	paper_section	lean_declaration	scope_class	scope_notes	comparator
+Lemma 1, cross-variance balance on a window	Section 2	MixingLaw.cross_variance_balance	PROVED	Any number of scalars, any mean gradients, all three geometries, every window of length T > 0.	yes
+Lemma 1, variance balance on a window	Section 2	MixingLaw.variance_balance	PROVED	As above.	yes
+Lemma 1, stationary balances	Section 2	MixingLaw.stationary_balance	PROVED	Stationary: bounded in L^2 uniformly in time, and the averages of u c_i exist. That the averages of the gradient products converge is proved.	yes
+Lemma 2 (i)	Section 2	MixingLaw.nusselt_periodic_dirichlet	PROVED	Stationary, vertical nonzero mean gradients, geometry (P) with zero net through-flow or (D). The averages of the total flux converge.	yes
+Lemma 2 (ii)	Section 2	MixingLaw.nusselt_neumann	PROVED	Stationary, vertical nonzero mean gradients, geometry (N) with uniform H^2 bounds. The alternative with an ergodic stationary measure is not covered. The trace inequality is replaced by another lower bound for the mean square gradient.	yes
+Theorem 1 (i)	Section 3	MixingLaw.cross_dissipation_identity	PROVED	Hypotheses of Theorem 1: Flow.Mixing.	yes
+Theorem 1 (ii)	Section 3	MixingLaw.diffusivity_envelope	PROVED	Hypotheses of Theorem 1. With the case of equal molecular diffusivities.	yes
+Theorem 1 (iii), excess Nusselt numbers	Section 3	MixingLaw.nusselt_envelope	PROVED	Hypotheses of Theorem 1, for kappa_j < kappa_i, all three geometries.	yes
+Theorem 1 (iii), fixed fluxes	Section 3	MixingLaw.neumann_envelope	PROVED	Hypotheses of Theorem 1 in geometry (N). That the centered bound is strictly stronger than the uncentered one is not stated.	yes
+Theorem 1 (iv)	Section 3	MixingLaw.gradient_alignment_floor	PROVED	Hypotheses of Theorem 1. The value is 20/101 for kappa_j/kappa_i = 1/100.	yes
+Theorem 1 (v)	Section 3	MixingLaw.shear_saturation	PROVED	Periodic box, wave number k a nonzero multiple of 2 pi/L_1, amplitude W nonzero, all mean gradients nonzero. The limit is omega to infinity for fixed k and kappa.	yes
+Theorem 2 (i)	Section 3	MixingLaw.gram_elliptope	PROVED	Hypotheses of Theorem 1. Both matrices are positive semidefinite, and the averages of (grad c_i/G_i) . (grad c_j/G_j) converge to the entries of A.	yes
+Theorem 2 (ii), region and factorization	Section 3	MixingLaw.three_scalar_region	PROVED	A statement on matrices, for kappa_1 > kappa_2 > kappa_3 > 0 and K_i > 0. The factorization is for kappa = (1, 1/10, 1/100).	yes
+Theorem 2 (ii), forbidden triple	Section 3	MixingLaw.forbidden_triple	PROVED	No flow as in Theorem 1 with kappa in the ratio 1 : 1/10 : 1/100 has K in the ratio 1 : 10 : 1.	yes
+Theorem 2 (ii), equal diffusivities	Section 3	MixingLaw.coincident_diffusivities	PROVED	K_1 = K_2 for flows as in Theorem 1 with kappa_1 = kappa_2. The statement on the matrix is for all positive numbers with kappa_1 = kappa_2 > kappa_3 and K_1 = K_2.	yes
+Theorem 2 (iii)	Section 3	MixingLaw.principal_minor_locking	PROVED	Hypotheses of Theorem 1, for every pair with G_ij = 1 and every third index.	yes
+Theorem 2 (iv)	Section 3	MixingLaw.shear_singular_boundary	PROVED	Positive semidefinite, rank at most 2, determinant 0 for three or more scalars. For kappa = (1, 1/10, 1/100) the flow stays on the hyperbola. That it runs through a whole branch, and the span of two functions, are not stated.	yes
+The energy budget	Section 4	MixingLaw.energy_budget	PROVED	DoubleDiffusion.Solves and DoubleDiffusion.Stationary, G_T and G_S nonzero. The dissipation is the average of the sum of the viscous and the ohmic part. The separate magnetic balance is not stated.	yes
+Theorem 3 (i), bounds	Section 4	MixingLaw.salt_fingering_bounds	PROVED	DoubleDiffusion.SaltFingering, all three geometries. That K_T and K_S are positive is proved.	yes
+Theorem 3 (i), total flux ratio and nonexistence	Section 4	MixingLaw.salt_fingering_total	PROVED	The identification with the total fluxes in (P) needs zero net through-flow. That the ratio need not lie below 1 is not stated.	yes
+Theorem 3 (ii), bounds	Section 4	MixingLaw.semiconvection_bounds	PROVED	DoubleDiffusion.Semiconvection, all three geometries. That K_T and K_S are positive is proved.	yes
+Theorem 3 (ii), total flux ratio and nonexistence	Section 4	MixingLaw.semiconvection_total	PROVED	The identification with the total fluxes in (P) needs zero net through-flow.	yes
+Theorem 4 (i)	Section 4	MixingLaw.squeeze_pinch	PROVED	For every branch of salt-fingering states with one tau. The limit needs 1/tau in the closure of the parameter set. The minimizer needs a continuous flux ratio on [R_0, 1/tau) and an observed decrease.	yes
+Theorem 4 (ii)	Section 4	MixingLaw.flux_dissipation_floor	PROVED	DoubleDiffusion.SaltFingering.	yes
+Theorem 4 (ii), divergence	Section 4	MixingLaw.flux_dissipation_diverges	PROVED	Along every branch of salt-fingering states. Empty if the parameter set does not approach 1/tau.	yes
+Theorem 5, both formulas	Section 5	MixingLaw.buoyancy_gradient_norm	PROVED	Two scalars in any stationary flow with vertical nonzero mean gradients, forced or not, and beta > 0. The averages converge.	yes
+Theorem 5, sign in salt fingering	Section 5	MixingLaw.buoyancy_diffusive_negative	PROVED	DoubleDiffusion.SaltFingering.	yes
+Theorem 5, compensated mode	Section 5	MixingLaw.compensated_mode	PROVED	The steady shear in the periodic box, with the body force that it needs, for a nonzero amplitude, k a nonzero multiple of 2 pi/L_1, kappa_T > 0, 0 < tau < 1, alpha and beta > 0, and G_S nonzero.	yes
+Theorem 6	Section 5	MixingLaw.nonparallel_elliptope	PROVED	Stationary, g_i nonzero in any directions, K_ii > 0. All three geometries, the paper has (P). The reduction is for the case that all gradients are parallel.	yes
+Theorem 7	Section 5	MixingLaw.finite_window_identity	PROVED	Vertical nonzero mean gradients, no stationarity. The gradient of each c_i is nonzero somewhere in the closure of the interior of the region during the window.	yes
+Consistency of the hypotheses, salt fingering	Section 4	MixingLaw.finger_branch	PROVED	An explicit steady state in the periodic box for every tau in (0,1) and every density ratio in (1, 1/tau).	no
+Consistency of the hypotheses, semiconvection	Section 4	MixingLaw.exists_semiconvection	PROVED	A state exists for every tau in (0,1) and every R_0 in (1, 1/tau). The proof uses an oscillating shear in the periodic box.	no
+The divergence theorem for a rectangle	Section 2	MixingLaw.exists_rectangle_crossSection	PROVED	Every rectangle [0,a] x [0,b] with a, b > 0 is a CrossSection.	no
+Lemma 2 (ii) with an ergodic stationary measure	Section 2		NOT-FORMALIZED	The alternative hypothesis of the paper.	no
+Theorem 2 (ii), the boundary of the feasible region	Section 3		NOT-FORMALIZED	The sentence that describes it as a part of the zero set of the determinant. The region and the factorization are proved.	no
+Remark after Theorem 1, reversed gradients for a fixed velocity	Section 3		NOT-FORMALIZED		no
+Remark after Theorem 2, finite-energy obstruction	Section 3		NOT-FORMALIZED	The Poincare bound, ker A in the complement of K, and that (1, 1, 9.1) and the lower endpoint are not attained.	no
+The dissipation reduces to the full gradient norm	Section 4		NOT-FORMALIZED	The sentence before the energy budget.	no
+Simulations and numerical checks	Sections 6 and 7		NOT-FORMALIZED		no

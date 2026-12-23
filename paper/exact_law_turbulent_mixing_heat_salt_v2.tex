@@ -34,6 +34,7 @@
 \keywords{differential diffusion, turbulent transport, double-diffusive convection, salt fingering, semiconvection, Gram matrix, Nusselt number, Reynolds analogy}
 
 \setlength{\emergencystretch}{2em}
+\dimen\footins=9.2in
 \raggedbottom
 
 \begin{document}
@@ -43,19 +44,19 @@
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25510818}{December 22, 2026, 02:44 UTC}\footnotemark[1]
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25510818}{December 22, 2026, 02:44 UTC}\footnotemark[1]\;\textperiodcentered\;\href{https://mathpreprints.org/PKZBQ.VDQTV}{mathpreprints.org/PKZBQ.VDQTV}
 \end{center}
 \vspace{0.4\baselineskip}
 
 \begin{abstract}
-Turbulent transport of several diffusing scalars (heat, salt, dissolved gases, helium, and heavy elements in oceans, stars, and giant-planet interiors) is routinely modeled by Reynolds analogy, which assigns every scalar the same eddy diffusivity. We prove an exact, parameter-free compatibility law that limits how far the eddy diffusivities $K_i$ of different scalars can differ. It holds for every statistically stationary three-dimensional incompressible flow with nonzero scalar transport, passive or buoyancy-driven, in triply periodic domains without net through-flow and in fixed-value (Dirichlet) or fixed-flux (Neumann) layers, at arbitrary Reynolds, Rayleigh, and Prandtl numbers, advecting $M \ge 2$ scalars with molecular diffusivities $\kappa_1,\dots,\kappa_M > 0$ and parallel mean gradients. Exact variance and cross-variance balances express each microscale scalar-gradient correlation $\rho_{ij}$ through $K_i$, $K_j$, $\kappa_i$, and $\kappa_j$ alone, and force the matrix with entries $(K_i+K_j)/(\kappa_i+\kappa_j)$ to be positive semidefinite. For two scalars with $\tau = \kappa_j/\kappa_i < 1$ this gives $\tau \le K_j/K_i \le 1/\tau$, the Nusselt monotonicity $\Nu_j \ge \Nu_i$ with $1 \le (\Nu_j-1)/(\Nu_i-1) \le \tau^{-2}$ in all three geometries, and the gradient-alignment floor $|\rho_{ij}| \ge 2\sqrt{\tau}/(1+\tau)$, attained exactly at Reynolds analogy; an explicit periodic shear family attains the upper diffusivity endpoint and approaches the lower one. For $M \ge 3$ scalars the law excludes diffusivity triples that satisfy every pairwise bound. Combined with the energy budget of unforced Boussinesq double-diffusive convection, it forbids Reynolds analogy, bounds the turbulent flux ratio by $\tau R_\rho \le \gamma < 1$ in salt fingering and $\tau R_0 \le \gamma < 1$ in semiconvection, rules out stationary dissipating states for $R_\rho \ge 1/\tau$ or $R_0 \ge 1/\tau$, forces $\gamma \to 1$ along every salt-fingering branch that approaches $R_\rho = 1/\tau$, and gives the thermal-flux-to-dissipation floor $\tau R_\rho/(1-\tau R_\rho)$, which exceeds Osborn's $0.20$ once $\tau R_\rho > 1/6$. We also derive a closed-form buoyancy-gradient norm, an extension to non-parallel mean gradients, and exact finite-time-window balances, and we test the results in $57$ three-dimensional direct numerical simulations of ocean salt fingering, low-Prandtl-number semiconvection, three-scalar turbulence, and wall-bounded layers, together with a nine-scalar tilted-front simulation.\footnotemark[2]
+Turbulent transport of several diffusing scalars (heat, salt, dissolved gases, helium, and heavy elements in oceans, stars, and giant-planet interiors) is routinely modeled by Reynolds analogy, which assigns every scalar the same eddy diffusivity. We prove an exact, parameter-free compatibility law that limits how far the eddy diffusivities $K_i$ of different scalars can differ. It holds for every statistically stationary three-dimensional incompressible flow with nonzero scalar transport, passive or buoyancy-driven, in triply periodic domains without net through-flow and in fixed-value (Dirichlet) or fixed-flux (Neumann) layers, the latter with uniform $H^2$ bounds, at arbitrary Reynolds, Rayleigh, and Prandtl numbers, advecting $M \ge 2$ scalars with molecular diffusivities $\kappa_1,\dots,\kappa_M > 0$ and parallel mean gradients. Exact variance and cross-variance balances express the absolute value of each microscale scalar-gradient correlation $\rho_{ij}$ through $K_i$, $K_j$, $\kappa_i$, and $\kappa_j$ alone, and force the matrix with entries $(K_i+K_j)/(\kappa_i+\kappa_j)$ to be positive semidefinite. For two scalars with $\tau = \kappa_j/\kappa_i < 1$ this gives $\tau \le K_j/K_i \le 1/\tau$, the Nusselt monotonicity $\Nu_j \ge \Nu_i$ with $1 \le (\Nu_j-1)/(\Nu_i-1) \le \tau^{-2}$ in all three geometries, and the gradient-alignment floor $|\rho_{ij}| \ge 2\sqrt{\tau}/(1+\tau)$, attained exactly at Reynolds analogy; an explicit periodic shear family attains the upper diffusivity endpoint and approaches the lower one. For $M \ge 3$ scalars with distinct diffusivities the law also excludes diffusivity triples that satisfy every pairwise bound. Combined with the energy budget of stationary dissipating unforced Boussinesq convection, it forbids Reynolds analogy in salt fingering ($R_\rho > 1$) and in semiconvection ($R_0 > 1$), bounds the turbulent flux ratio there by $\tau R_\rho \le \gamma < 1$ and $\tau R_0 \le \gamma < 1$, rules out such states for $R_\rho \ge 1/\tau$ or $R_0 \ge 1/\tau$, forces $\gamma \to 1$ along every salt-fingering branch that approaches $R_\rho = 1/\tau$, and gives the thermal-flux-to-dissipation floor $\tau R_\rho/(1-\tau R_\rho)$, which exceeds Osborn's $0.20$ once $\tau R_\rho > 1/6$. We also derive a closed-form buoyancy-gradient norm, an extension to non-parallel mean gradients, and exact finite-time-window balances, and we test the results in $57$ three-dimensional direct numerical simulations of ocean salt fingering, low-Prandtl-number semiconvection, three-scalar turbulence, and wall-bounded layers, together with a nine-scalar tilted-front simulation.\footnotemark[2]
 \end{abstract}
-\footnotetext[1]{Public chronology (all times UTC; \href{https://github.com/david44hello/paper_exact_law_turbulent_mixing_heat_salt/tree/main/timestamps}{timestamp proofs} on GitHub):
+\footnotetext[1]{Public chronology (UTC; \href{https://mathpreprints.org/PKZBQ.VDQTV}{mathpreprints.org/PKZBQ.VDQTV} and \href{https://github.com/david44hello/paper_exact_law_turbulent_mixing_heat_salt/tree/main/timestamps}{timestamp proofs}):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
-\item \textbf{2026-12-22, 02:42 UTC} --- v1 (GitHub): Full PDF and \LaTeX{} source posted publicly (\url{https://github.com/david44hello/paper_exact_law_turbulent_mixing_heat_salt/tree/v1}).
-\item \textbf{2026-12-22, 02:44 UTC} --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25510818}{doi:10.5281/zenodo.25510818} (latest version at \href{https://doi.org/10.5281/zenodo.25510817}{doi:10.5281/zenodo.25510817}).
+\item \textbf{2026-12-22, 02:39 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25510818}{doi:10.5281/zenodo.25510818} (latest \href{https://doi.org/10.5281/zenodo.25510817}{25510817}) \textperiodcentered{} \href{https://github.com/david44hello/paper_exact_law_turbulent_mixing_heat_salt/tree/v1}{GitHub v1}
+\item \textbf{2026-12-23, 02:50 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25549163}{doi:10.5281/zenodo.25549163} \textperiodcentered{} \href{https://github.com/david44hello/paper_exact_law_turbulent_mixing_heat_salt/tree/v2}{GitHub v2}
 \end{itemize}}
-\footnotetext[2]{Lean formalization forthcoming.}
+\footnotetext[2]{Lean~4 source: \url{https://github.com/david44hello/paper_exact_law_turbulent_mixing_heat_salt/tree/v2/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; Palomar entry: \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-23-000017&version=1}). All 30 checked statements (Lemmas~1 and~2, the energy budget, and Theorems~1 to~7) are proved from the differential equations, the boundary conditions and the hypotheses of each theorem, using only Lean's three standard axioms. For layers with side walls, the divergence theorem in the plane is part of the definition of the cross-section. The sentences without a Lean statement, among them the two remarks after Theorems~1 and~2 and the alternative hypothesis of an ergodic stationary measure in Lemma~2, are listed in the guide.}
 
 \section{Introduction}
 \label{sec:intro}
@@ -75,7 +76,7 @@ Building directly upon these foundations, the present paper establishes a unifie
 \begin{enumerate}[leftmargin=*,nosep]
   \item \textbf{Exact cross-dissipation identity, universal diffusivity envelope, and unified Nusselt bounds (Theorem~\ref{thm:envelope}):} In triply-periodic, fixed-value Dirichlet, and fixed-flux Neumann domains (zero boundary terms in all three), the normalized microscale gradient correlation $\rho_{ij}$ satisfies the exact algebraic law $\rho_{ij} = \sgn(G_i G_j)\frac{\sqrt{\kappa_i\kappa_j}}{\kappa_i+\kappa_j}(\sqrt{K_i/K_j} + \sqrt{K_j/K_i})$, forcing $\tau_{ij} \le K_j/K_i \le 1/\tau_{ij}$, universal Nusselt monotonicity $\Nu_j \ge \Nu_i$ and the unified stationary excess-Nusselt envelope $1 \le (\Nu_j - 1)/(\Nu_i - 1) \le \tau_{ij}^{-2}$ for every $\kappa_j < \kappa_i$ in all three geometries (via a centered-gradient Gram congruence in fixed-flux Neumann layers), and the universal microscale alignment floor $|\rho_{ij}| \ge 2\sqrt{\tau_{ij}}/(1+\tau_{ij})$ achieved uniquely at Reynolds analogy ($19.80\%$ for seawater $\tau = 0.01$). An exact nonlinear unidirectional shear family $\mathbf{u} = W\cos(kx)\cos(\omega t)\hat{\mathbf{z}}$ sweeps the entire interval $(\tau_{ij}, 1/\tau_{ij}]$, achieving exact saturation at the upper endpoint, asymptotic saturation at the lower endpoint, and the exact Reynolds-analogy floor at $\omega_* = k^2\sqrt{\kappa_i\kappa_j}$.
   \item \textbf{$M$-component positive-semidefinite Gram elliptope (Theorem~\ref{thm:elliptope}):} The unsigned diffusivity-ratio matrix $\widetilde{\mathbf{G}}(K_1,\dots,K_M)$ is congruent to the spacetime $L^2$ gradient Gram matrix and therefore satisfies $\widetilde{\mathbf{G}} \succeq 0$. For $M = 3$, $\det\widetilde{\mathbf{G}} \ge 0$ strictly forbids pairwise-feasible diffusivity tuples (e.g., $\det\widetilde{\mathbf{G}} = -6561/10201 \approx -0.6432 < 0$ for $\kappa_1:\kappa_2:\kappa_3 = 1:0.1:0.01$ and $K_2/K_1 = 10, K_3/K_2 = 0.1$), rigidly locks $\widetilde{G}_{13} = \widetilde{G}_{23}$ whenever pair $(1,2)$ saturates, and carries an explicit single-frequency periodic shear curve on $\det\widetilde{\mathbf{G}} = 0$.
-  \item \textbf{Double-diffusive regime separation, necessary stationary cutoffs, conditional squeeze pinch, and thermal-flux floor (Theorems~\ref{thm:ddc}--\ref{thm:pinch}):} Coupling $\widetilde{\mathbf{G}} \succeq 0$ with the exact unforced Boussinesq kinetic-energy budget strictly forbids Reynolds analogy ($K_S = K_T$), establishes the necessary stationary conditions $R_\rho < 1/\tau$ and $R_0 < 1/\tau$ at arbitrary amplitude, yields universal bulk turbulent flux-ratio envelopes $\tau R_\rho \le \gamma_{\mathrm{SF}}^{\mathrm{turb}} < 1$ and $\tau R_0 \le \gamma_{\mathrm{ODDC}}^{\mathrm{turb}} < 1$ (and periodic/Dirichlet total bounds $\gamma_{\mathrm{SF}}^{\mathrm{tot}} > \tau R_\rho$ and $\tau R_0 \le \gamma_{\mathrm{ODDC}}^{\mathrm{tot}} < 1$, comparing numerically with Stern's sharp-interface $\sqrt{\tau}$ across $R_0 = \tau^{-1/2}$), squeezes $\gamma_{\mathrm{SF}}^{\mathrm{turb}}(R_\rho) \to 1^-$ along sustained high-$\Ray$ branches to guarantee an interior minimizer whenever an initial decrease occurs, and proves the thermal-flux-to-dissipation floor $\Gamma_{\mathrm{SF}} \ge \tau R_\rho/(1-\tau R_\rho)$ (exceeding Osborn's $0.20$ shear-turbulence benchmark for $\tau R_\rho > 1/6$).
+  \item \textbf{Double-diffusive regime separation, necessary stationary cutoffs, conditional squeeze pinch, and thermal-flux floor (Theorems~\ref{thm:ddc}--\ref{thm:pinch}):} Coupling $\widetilde{\mathbf{G}} \succeq 0$ with the exact unforced Boussinesq kinetic-energy budget strictly forbids Reynolds analogy ($K_S = K_T$) in salt fingering ($R_\rho > 1$) and in semiconvection ($R_0 > 1$), establishes the necessary stationary conditions $R_\rho < 1/\tau$ and $R_0 < 1/\tau$ at arbitrary amplitude, yields universal bulk turbulent flux-ratio envelopes $\tau R_\rho \le \gamma_{\mathrm{SF}}^{\mathrm{turb}} < 1$ and $\tau R_0 \le \gamma_{\mathrm{ODDC}}^{\mathrm{turb}} < 1$ (and periodic/Dirichlet total bounds $\gamma_{\mathrm{SF}}^{\mathrm{tot}} > \tau R_\rho$ and $\tau R_0 \le \gamma_{\mathrm{ODDC}}^{\mathrm{tot}} < 1$, comparing numerically with Stern's sharp-interface $\sqrt{\tau}$ across $R_0 = \tau^{-1/2}$), squeezes $\gamma_{\mathrm{SF}}^{\mathrm{turb}}(R_\rho) \to 1^-$ along sustained high-$\Ray$ branches to guarantee an interior minimizer whenever an initial decrease occurs, and proves the thermal-flux-to-dissipation floor $\Gamma_{\mathrm{SF}} \ge \tau R_\rho/(1-\tau R_\rho)$ (exceeding Osborn's $0.20$ shear-turbulence benchmark for $\tau R_\rho > 1/6$).
   \item \textbf{Closed-form buoyancy-gradient norm, 3D non-parallel fronts, and finite-window diagnostics (Theorems~\ref{thm:bpe}--\ref{thm:finite}):} We express the exact microscale buoyancy-gradient squared norm $\langle|\nabla b|^2\rangle$ purely in terms of macroscopic fluxes $(K_T, K_S)$ (contrasted explicitly with the diffusive buoyancy-variance budget $\chi_b$), extend $\mathbf{G} \succeq 0$ to arbitrary non-parallel 3D mean gradients $\mathbf{g}_1,\dots,\mathbf{g}_M$ (tilted oceanic fronts~\cite{RuddickKerr2003}), and derive exact finite-time-window balances for transient DNS verification.
   \item \textbf{Three-dimensional direct numerical simulations and separate numerical checks:} Section~\ref{sec:dns} tests these laws in four suites of 3D double-precision DNS (ocean salt fingering, low-$\Prandtl$ planetary semiconvection, $M=3$ isotropic/stratified/rotating turbulence, and wall-bounded Dirichlet/Neumann layers plus tilted 3D fronts), and Section~\ref{sec:verification} reports algebraic and numerical checks made with a separate code.
 \end{enumerate}
@@ -253,7 +254,7 @@ Consider unforced Boussinesq double-diffusive convection with linear equation of
   \partial_t\mathbf{u} + \mathbf{u}\cdot\nabla\mathbf{u} = -\nabla p + \nu\nabla^2\mathbf{u} + b\,\hat{\mathbf{z}} - 2\boldsymbol{\Omega}\times\mathbf{u} + \frac{1}{\rho_0}\mathbf{J}\times\mathbf{B},
   \label{eq:boussinesq}
 \end{equation}
-allowing arbitrary viscosity $\nu > 0$ ($\Prandtl = \nu/\kappa_T$), rotation $\boldsymbol{\Omega}$, and an unforced solenoidal ($\nabla\cdot\mathbf{B} = 0$, $\mathbf{J} = \mu_0^{-1}\nabla\times\mathbf{B}$) resistive MHD magnetic field obeying $\partial_t\mathbf{B} = \nabla\times(\mathbf{u}\times\mathbf{B}) + \eta\nabla^2\mathbf{B}$ ($\eta > 0$) with zero net boundary Poynting flux $\int_{\partial\Omega}(\mathbf{E}\times\mathbf{B})\cdot\mathbf{n}\,dS = 0$ (e.g., periodic or perfectly conducting walls and zero external electromotive force), supplemented by mechanical boundary conditions that annihilate boundary viscous traction work---namely triply-periodic boundaries in \textup{(P)}, or horizontally periodic / no-slip / planar stress-free impermeable walls in \textup{(D)} and \textup{(N)} (noting that on curved axisymmetric stress-free walls, viscous dissipation is governed by the symmetric strain-rate tensor $\mathbf{S} = \frac{1}{2}(\nabla\mathbf{u} + \nabla\mathbf{u}^\top)$ rather than $\nabla\mathbf{u}$~\cite{Guermond2013}). Taking the dot product of~\eqref{eq:boussinesq} with $\mathbf{u}$ and combining with the stationary magnetic energy balance $\frac{1}{\rho_0}\langle\mathbf{u}\cdot(\mathbf{J}\times\mathbf{B})\rangle = -\varepsilon_\eta := -\frac{\eta}{\rho_0\mu_0}\langle|\nabla\times\mathbf{B}|^2\rangle \le 0$ (while Coriolis does zero work) yields the exact energetic balance for any statistically stationary dissipating flow ($\varepsilon_{\mathrm{tot}} := 2\nu\langle|\mathbf{S}|^2\rangle + \varepsilon_\eta > 0$, reducing to $\nu\langle|\nabla\mathbf{u}|^2\rangle + \varepsilon_\eta$ on periodic, no-slip, or planar stress-free domains):
+allowing arbitrary viscosity $\nu > 0$ ($\Prandtl = \nu/\kappa_T$), rotation $\boldsymbol{\Omega}$, and an unforced solenoidal ($\nabla\cdot\mathbf{B} = 0$, $\mathbf{J} = \mu_0^{-1}\nabla\times\mathbf{B}$) resistive MHD magnetic field obeying $\partial_t\mathbf{B} = \nabla\times(\mathbf{u}\times\mathbf{B}) + \eta\nabla^2\mathbf{B}$ ($\eta > 0$) with zero net boundary Poynting flux $\int_{\partial\Omega}(\mathbf{E}\times\mathbf{B})\cdot\mathbf{n}\,dS = 0$ (e.g., periodic or perfectly conducting walls and zero external electromotive force), supplemented by mechanical boundary conditions that annihilate boundary viscous traction work---namely triply-periodic boundaries in \textup{(P)}, or horizontally periodic / no-slip / planar stress-free impermeable walls in \textup{(D)} and \textup{(N)} (noting that on curved axisymmetric stress-free walls, viscous dissipation is governed by the symmetric strain-rate tensor $\mathbf{S} = \frac{1}{2}(\nabla\mathbf{u} + \nabla\mathbf{u}^\top)$ rather than $\nabla\mathbf{u}$~\cite{Guermond2013}). Stationary includes here that the kinetic and magnetic energies stay bounded. Taking the dot product of~\eqref{eq:boussinesq} with $\mathbf{u}$ and combining with the stationary magnetic energy balance $\frac{1}{\rho_0}\langle\mathbf{u}\cdot(\mathbf{J}\times\mathbf{B})\rangle = -\varepsilon_\eta := -\frac{\eta}{\rho_0\mu_0}\langle|\nabla\times\mathbf{B}|^2\rangle \le 0$ (while Coriolis does zero work) yields the exact energetic balance for any statistically stationary dissipating flow ($\varepsilon_{\mathrm{tot}} := 2\nu\langle|\mathbf{S}|^2\rangle + \varepsilon_\eta > 0$, reducing to $\nu\langle|\nabla\mathbf{u}|^2\rangle + \varepsilon_\eta$ on periodic, no-slip, or planar stress-free domains):
 \begin{equation}
   \varepsilon_{\mathrm{tot}} = \langle w b \rangle = g\big(\alpha\langle w\theta\rangle - \beta\langle w s\rangle\big) = g\big(\beta G_S K_S - \alpha G_T K_T\big) > 0.
   \label{eq:tke-budget}
@@ -272,7 +273,7 @@ For any statistically stationary, unforced, three-dimensional Boussinesq double-
     \rho_{\nabla\theta,\nabla s} > \frac{\sqrt{\tau}}{1+\tau}\!\left(R_\rho^{1/2} + R_\rho^{-1/2}\right) > \frac{2\sqrt{\tau}}{1+\tau}.
     \label{eq:sf-bounds}
   \end{equation}
-  In geometries \textup{(P)} and \textup{(D)}, the ratio of total vertical buoyancy fluxes additionally obeys $\gamma_{\mathrm{SF}}^{\mathrm{tot}} := R_\rho\frac{K_T + \kappa_T}{K_S + \kappa_S} > \tau R_\rho$ (note that $\gamma_{\mathrm{SF}}^{\mathrm{tot}}$ need not lie below $1$ at finite $\Nu_S$; in fixed-flux \textup{(N)}, the boundary fluxes fix $\gamma_{\mathrm{SF}}^{\mathrm{tot,(N)}} = R_\rho^{\mathrm{flux}}/\tau$ identically). In all three geometries, $R_\rho < 1/\tau$ is a \textbf{necessary condition for any statistically stationary, unforced, dissipating salt-fingering state ($\varepsilon_{\mathrm{tot}} > 0$) of any amplitude} (no such state can exist for $R_\rho \ge 1/\tau$).
+  In geometries \textup{(P)}, with zero net vertical through-flow, and \textup{(D)}, the ratio of total vertical buoyancy fluxes additionally obeys $\gamma_{\mathrm{SF}}^{\mathrm{tot}} := R_\rho\frac{K_T + \kappa_T}{K_S + \kappa_S} > \tau R_\rho$ (note that $\gamma_{\mathrm{SF}}^{\mathrm{tot}}$ need not lie below $1$ at finite $\Nu_S$; in fixed-flux \textup{(N)}, the boundary fluxes fix $\gamma_{\mathrm{SF}}^{\mathrm{tot,(N)}} = R_\rho^{\mathrm{flux}}/\tau$ identically). In all three geometries, $R_\rho < 1/\tau$ is a \textbf{necessary condition for any statistically stationary, unforced, dissipating salt-fingering state ($\varepsilon_{\mathrm{tot}} > 0$) of any amplitude} (no such state can exist for $R_\rho \ge 1/\tau$).
   \item \emph{Oscillatory double-diffusive convection / planetary and stellar semiconvection ($G_T, G_S < 0$, inverse density ratio $R_0 := \beta|G_S|/(\alpha|G_T|) > 1$):} Reynolds analogy is again strictly forbidden, and in all three geometries \textup{(P)}, \textup{(D)}, and \textup{(N)},
   \begin{equation}
     \tau \le \frac{K_S}{K_T} < \frac{1}{R_0},
@@ -282,7 +283,7 @@ For any statistically stationary, unforced, three-dimensional Boussinesq double-
     \rho_{\nabla\theta,\nabla s} > \frac{\sqrt{\tau}}{1+\tau}\!\left(R_0^{1/2} + R_0^{-1/2}\right) > \frac{2\sqrt{\tau}}{1+\tau}.
     \label{eq:oddc-bounds}
   \end{equation}
-  In geometries \textup{(P)} and \textup{(D)}, the total flux ratio additionally obeys $\tau R_0 \le \gamma_{\mathrm{ODDC}}^{\mathrm{tot}} := \tau R_0\frac{\Nu_S}{\Nu_T} < 1$ (whereas in fixed-flux \textup{(N)}, the imposed boundary fluxes fix $\gamma_{\mathrm{ODDC}}^{\mathrm{tot,(N)}} = \tau R_0^{\mathrm{flux}} < 1$ directly). In all three geometries, $R_0 < 1/\tau$ is a \textbf{necessary condition for any statistically stationary, unforced, dissipating semiconvective state ($\varepsilon_{\mathrm{tot}} > 0$) of any amplitude} (no such state can exist for $R_0 \ge 1/\tau$). Comparing values with Stern's sharp-interface semi-infinite-layer bound $\sqrt{\tau}$~\cite{Stern1982} (which governs a distinct interfacial setup~\cite{Moll2017}), the bulk lower bound $\tau R_0$ exceeds $\sqrt{\tau}$ precisely for $R_0 > \tau^{-1/2}$ while lying below $\sqrt{\tau}$ for $1 < R_0 < \tau^{-1/2}$.
+  In geometries \textup{(P)}, with zero net vertical through-flow, and \textup{(D)}, the total flux ratio additionally obeys $\tau R_0 \le \gamma_{\mathrm{ODDC}}^{\mathrm{tot}} := \tau R_0\frac{\Nu_S}{\Nu_T} < 1$ (whereas in fixed-flux \textup{(N)}, the imposed boundary fluxes fix $\gamma_{\mathrm{ODDC}}^{\mathrm{tot,(N)}} = \tau R_0^{\mathrm{flux}} < 1$ directly). In all three geometries, $R_0 < 1/\tau$ is a \textbf{necessary condition for any statistically stationary, unforced, dissipating semiconvective state ($\varepsilon_{\mathrm{tot}} > 0$) of any amplitude} (no such state can exist for $R_0 \ge 1/\tau$). Comparing values with Stern's sharp-interface semi-infinite-layer bound $\sqrt{\tau}$~\cite{Stern1982} (which governs a distinct interfacial setup~\cite{Moll2017}), the bulk lower bound $\tau R_0$ exceeds $\sqrt{\tau}$ precisely for $R_0 > \tau^{-1/2}$ while lying below $\sqrt{\tau}$ for $1 < R_0 < \tau^{-1/2}$.
 \end{enumerate}
 \end{theorem}
 
@@ -550,7 +551,275 @@ Our theorems hold without closure approximations under constant scalar diffusivi
 \section*{Acknowledgments}
 This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
 
-\bibliographystyle{unsrtnat}
-\bibliography{references}
+\begin{thebibliography}{36}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Schmitt(1994)]{Schmitt1994}
+Raymond~W. Schmitt.
+\newblock Double diffusion in oceanography.
+\newblock \emph{Annual Review of Fluid Mechanics}, 26:\penalty0 255--285, 1994.
+\newblock \doi{10.1146/annurev.fl.26.010194.001351}.
+
+\bibitem[Radko(2013)]{Radko2013}
+Timour Radko.
+\newblock \emph{Double-Diffusive Convection}.
+\newblock Cambridge University Press, Cambridge, 2013.
+\newblock \doi{10.1017/CBO9781139034173}.
+
+\bibitem[Wahl et~al.(2017)Wahl, Hubbard, Militzer, Guillot, Miguel, Movshovitz,
+  Kaspi, Helled, Reese, Galanti, Levin, Connerney, and Bolton]{Wahl2017}
+Sean~M. Wahl, William~B. Hubbard, Burkhard Militzer, Tristan Guillot, Yamila
+  Miguel, Naor Movshovitz, Yohai Kaspi, Ravit Helled, Daniel Reese, Eli
+  Galanti, Steven Levin, John~E. Connerney, and Scott~J. Bolton.
+\newblock Comparing {J}upiter interior structure models to {J}uno gravity
+  measurements and the role of a dilute core.
+\newblock \emph{Geophysical Research Letters}, 44\penalty0 (10):\penalty0
+  4649--4659, 2017.
+\newblock \doi{10.1002/2017GL073160}.
+
+\bibitem[Moll et~al.(2017)Moll, Garaud, Mankovich, and Fortney]{Moll2017}
+R.~Moll, P.~Garaud, C.~Mankovich, and J.~J. Fortney.
+\newblock Double-diffusive erosion of the core of {J}upiter.
+\newblock \emph{The Astrophysical Journal}, 849\penalty0 (1):\penalty0 24,
+  2017.
+\newblock \doi{10.3847/1538-4357/aa8d74}.
+
+\bibitem[Garaud(2018)]{Garaud2018}
+Pascale Garaud.
+\newblock Double-diffusive convection at low {P}randtl number.
+\newblock \emph{Annual Review of Fluid Mechanics}, 50:\penalty0 275--298, 2018.
+\newblock \doi{10.1146/annurev-fluid-122316-045234}.
+
+\bibitem[Mankovich and Fuller(2021)]{MankovichFuller2021}
+Christopher~R. Mankovich and Jim Fuller.
+\newblock A diffuse core in {S}aturn revealed by ring seismology.
+\newblock \emph{Nature Astronomy}, 5:\penalty0 1103--1109, 2021.
+\newblock \doi{10.1038/s41550-021-01448-3}.
+
+\bibitem[Fuentes et~al.(2024)Fuentes, Hindman, Fraser, and Anders]{Fuentes2024}
+J.~R. Fuentes, Bradley~W. Hindman, Adrian~E. Fraser, and Evan~H. Anders.
+\newblock Evolution of semiconvective staircases in rotating flows:
+  Consequences for fuzzy cores in giant planets.
+\newblock \emph{The Astrophysical Journal Letters}, 975\penalty0 (1):\penalty0
+  L1, 2024.
+\newblock \doi{10.3847/2041-8213/ad84dc}.
+
+\bibitem[Yeung and Pope(1993)]{YeungPope1993}
+P.~K. Yeung and S.~B. Pope.
+\newblock Differential diffusion of passive scalars in isotropic turbulence.
+\newblock \emph{Physics of Fluids A: Fluid Dynamics}, 5\penalty0 (10):\penalty0
+  2467--2478, 1993.
+\newblock \doi{10.1063/1.858760}.
+
+\bibitem[Radko(2003)]{Radko2003}
+Timour Radko.
+\newblock A mechanism for layer formation in a double-diffusive fluid.
+\newblock \emph{Journal of Fluid Mechanics}, 497:\penalty0 365--380, 2003.
+\newblock \doi{10.1017/S0022112003006785}.
+
+\bibitem[Brown et~al.(2013)Brown, Garaud, and Stellmach]{Brown2013}
+J.~M. Brown, P.~Garaud, and S.~Stellmach.
+\newblock Chemical transport and spontaneous layer formation in fingering
+  convection in astrophysics.
+\newblock \emph{The Astrophysical Journal}, 768\penalty0 (1):\penalty0 34,
+  2013.
+\newblock \doi{10.1088/0004-637X/768/1/34}.
+
+\bibitem[Caulfield(2021)]{Caulfield2021}
+C.~P. Caulfield.
+\newblock Layering, instabilities, and mixing in turbulent stratified flows.
+\newblock \emph{Annual Review of Fluid Mechanics}, 53:\penalty0 113--145, 2021.
+\newblock \doi{10.1146/annurev-fluid-042320-100458}.
+
+\bibitem[Osborn(1980)]{Osborn1980}
+T.~R. Osborn.
+\newblock Estimates of the local rate of vertical diffusion from dissipation
+  measurements.
+\newblock \emph{Journal of Physical Oceanography}, 10\penalty0 (1):\penalty0
+  83--89, 1980.
+
+\bibitem[Peltier and Caulfield(2003)]{PeltierCaulfield2003}
+W.~R. Peltier and C.~P. Caulfield.
+\newblock Mixing efficiency in stratified shear flows.
+\newblock \emph{Annual Review of Fluid Mechanics}, 35:\penalty0 135--167, 2003.
+\newblock \doi{10.1146/annurev.fluid.35.101101.161144}.
+
+\bibitem[Gregg et~al.(2018)Gregg, D'Asaro, Riley, and Kunze]{Gregg2018}
+M.~C. Gregg, E.~A. D'Asaro, J.~J. Riley, and E.~Kunze.
+\newblock Mixing efficiency in the ocean.
+\newblock \emph{Annual Review of Marine Science}, 10:\penalty0 443--473, 2018.
+\newblock \doi{10.1146/annurev-marine-121916-063643}.
+
+\bibitem[Mirouh et~al.(2012)Mirouh, Garaud, Stellmach, Traxler, and
+  Wood]{Mirouh2012}
+G.~M. Mirouh, P.~Garaud, S.~Stellmach, A.~L. Traxler, and T.~S. Wood.
+\newblock A new model for mixing by double-diffusive convection
+  (semi-convection). {I}. {T}he conditions for layer formation.
+\newblock \emph{The Astrophysical Journal}, 750\penalty0 (1):\penalty0 61,
+  2012.
+\newblock \doi{10.1088/0004-637X/750/1/61}.
+
+\bibitem[Wood et~al.(2013)Wood, Garaud, and Stellmach]{Wood2013}
+T.~S. Wood, P.~Garaud, and S.~Stellmach.
+\newblock A new model for mixing by double-diffusive convection
+  (semi-convection). {II}. {T}he transport of heat and composition through
+  layers.
+\newblock \emph{The Astrophysical Journal}, 768\penalty0 (2):\penalty0 157,
+  2013.
+\newblock \doi{10.1088/0004-637X/768/2/157}.
+
+\bibitem[Stern(1982)]{Stern1982}
+Melvin~E. Stern.
+\newblock Inequalities and variational principles in double-diffusive
+  turbulence.
+\newblock \emph{Journal of Fluid Mechanics}, 114:\penalty0 105--121, 1982.
+\newblock \doi{10.1017/S0022112082000068}.
+
+\bibitem[Rosenblum et~al.(2011)Rosenblum, Garaud, Traxler, and
+  Stellmach]{Rosenblum2011}
+E.~Rosenblum, P.~Garaud, A.~Traxler, and S.~Stellmach.
+\newblock Turbulent mixing and layer formation in double-diffusive convection:
+  {T}hree-dimensional numerical simulations and theory.
+\newblock \emph{The Astrophysical Journal}, 731\penalty0 (1):\penalty0 66,
+  2011.
+\newblock \doi{10.1088/0004-637X/731/1/66}.
+
+\bibitem[Balmforth et~al.(2006)Balmforth, Ghadge, Kettapun, and
+  Mandre]{Balmforth2006}
+N.~J. Balmforth, S.~A. Ghadge, A.~Kettapun, and S.~D. Mandre.
+\newblock Bounds on double-diffusive convection.
+\newblock \emph{Journal of Fluid Mechanics}, 569:\penalty0 29--50, 2006.
+\newblock \doi{10.1017/S0022112006002230}.
+
+\bibitem[Doering and Constantin(1994)]{DoeringConstantin1994}
+Charles~R. Doering and Peter Constantin.
+\newblock Variational bounds on energy dissipation in incompressible flows:
+  Shear flow.
+\newblock \emph{Physical Review E}, 49\penalty0 (5):\penalty0 4087--4099, 1994.
+\newblock \doi{10.1103/PhysRevE.49.4087}.
+
+\bibitem[Traxler et~al.(2011)Traxler, Garaud, and Stellmach]{Traxler2011}
+A.~Traxler, P.~Garaud, and S.~Stellmach.
+\newblock Numerically determined transport laws for fingering
+  (``thermohaline'') convection in astrophysics.
+\newblock \emph{The Astrophysical Journal Letters}, 728\penalty0 (2):\penalty0
+  L29, 2011.
+\newblock \doi{10.1088/2041-8205/728/2/L29}.
+
+\bibitem[Yang et~al.(2015)Yang, van~der Poel, Ostilla-M\'onico, Sun, Verzicco,
+  Grossmann, and Lohse]{Yang2015}
+Yantao Yang, Erwin~P. van~der Poel, Rodolfo Ostilla-M\'onico, Chao Sun, Roberto
+  Verzicco, Siegfried Grossmann, and Detlef Lohse.
+\newblock Salinity transfer in bounded double diffusive convection.
+\newblock \emph{Journal of Fluid Mechanics}, 768:\penalty0 476--491, 2015.
+\newblock \doi{10.1017/jfm.2015.93}.
+
+\bibitem[Yang et~al.(2016)Yang, Verzicco, and Lohse]{Yang2016}
+Yantao Yang, Roberto Verzicco, and Detlef Lohse.
+\newblock Scaling laws and flow structures of double diffusive convection in
+  the finger regime.
+\newblock \emph{Journal of Fluid Mechanics}, 802:\penalty0 667--689, 2016.
+\newblock \doi{10.1017/jfm.2016.484}.
+
+\bibitem[Shen and Veronis(1997)]{ShenVeronis1997}
+Colin~Y. Shen and George Veronis.
+\newblock Numerical simulation of two-dimensional salt fingers.
+\newblock \emph{Journal of Geophysical Research: Oceans}, 102\penalty0
+  (C10):\penalty0 23131--23143, 1997.
+\newblock \doi{10.1029/97JC01580}.
+
+\bibitem[de~Szoeke(1998)]{DeSzoeke1998}
+Roland~A. de~Szoeke.
+\newblock The dissipation of fluctuating tracer variances.
+\newblock \emph{Journal of Physical Oceanography}, 28\penalty0 (10):\penalty0
+  2064--2074, 1998.
+
+\bibitem[Yeung(1998)]{Yeung1998}
+P.~K. Yeung.
+\newblock Correlations and conditional statistics in differential diffusion:
+  {S}calars with uniform mean gradients.
+\newblock \emph{Physics of Fluids}, 10\penalty0 (10):\penalty0 2621--2635,
+  1998.
+\newblock \doi{10.1063/1.869775}.
+
+\bibitem[Avellaneda and Vergassola(1995)]{Avellaneda1995}
+Marco Avellaneda and Massimo Vergassola.
+\newblock Stieltjes integral representation of effective diffusivities in
+  time-dependent flows.
+\newblock \emph{Physical Review E}, 52\penalty0 (3):\penalty0 3249--3251, 1995.
+\newblock \doi{10.1103/PhysRevE.52.3249}.
+
+\bibitem[Majda and Kramer(1999)]{MajdaKramer1999}
+Andrew~J. Majda and Peter~R. Kramer.
+\newblock Simplified models for turbulent diffusion: {T}heory, numerical
+  modelling, and physical phenomena.
+\newblock \emph{Physics Reports}, 314\penalty0 (4--5):\penalty0 237--574, 1999.
+\newblock \doi{10.1016/S0370-1573(98)00083-0}.
+
+\bibitem[Murphy et~al.(2017)Murphy, Cherkaev, Xin, Zhu, and Golden]{Murphy2017}
+N.~Benjamin Murphy, Elena Cherkaev, Jack Xin, Jingyi Zhu, and Kenneth~M.
+  Golden.
+\newblock Spectral analysis and computation of effective diffusivities in
+  space-time periodic incompressible flows.
+\newblock \emph{Annals of Mathematical Sciences and Applications}, 2\penalty0
+  (1):\penalty0 3--66, 2017.
+\newblock \doi{10.4310/AMSA.2017.v2.n1.a1}.
+
+\bibitem[Radko(2005)]{Radko2005}
+Timour Radko.
+\newblock What determines the thickness of layers in a thermohaline staircase?
+\newblock \emph{Journal of Fluid Mechanics}, 523:\penalty0 79--98, 2005.
+\newblock \doi{10.1017/S0022112004002290}.
+
+\bibitem[Middleton and Taylor(2020)]{MiddletonTaylor2020}
+L.~Middleton and J.~R. Taylor.
+\newblock A general criterion for the release of background potential energy
+  through double diffusion.
+\newblock \emph{Journal of Fluid Mechanics}, 893:\penalty0 R3, 2020.
+\newblock \doi{10.1017/jfm.2020.259}.
+
+\bibitem[Middleton et~al.(2021)Middleton, Fine, MacKinnon, Alford, and
+  Taylor]{Middleton2021}
+L.~Middleton, E.~C. Fine, J.~A. MacKinnon, M.~H. Alford, and J.~R. Taylor.
+\newblock Estimating dissipation rates associated with double diffusion.
+\newblock \emph{Geophysical Research Letters}, 48\penalty0 (15):\penalty0
+  e2021GL092779, 2021.
+\newblock \doi{10.1029/2021GL092779}.
+
+\bibitem[Middleton et~al.(2025)Middleton, Brown, and
+  Taylor]{MiddletonTaylor2025}
+L.~Middleton, J.~M. Brown, and J.~R. Taylor.
+\newblock Reconciling layering mechanisms in double-diffusive and
+  single-diffusive fluids.
+\newblock \emph{Journal of Fluid Mechanics}, 1019:\penalty0 R1, 2025.
+\newblock \doi{10.1017/jfm.2025.10539}.
+
+\bibitem[Winters et~al.(1995)Winters, Lombard, Riley, and D'Asaro]{Winters1995}
+Kraig~B. Winters, Peter~N. Lombard, James~J. Riley, and Eric~A. D'Asaro.
+\newblock Available potential energy and mixing in density-stratified fluids.
+\newblock \emph{Journal of Fluid Mechanics}, 289:\penalty0 115--128, 1995.
+\newblock \doi{10.1017/S002211209500125X}.
+
+\bibitem[Ruddick and Kerr(2003)]{RuddickKerr2003}
+Barry Ruddick and Oliver Kerr.
+\newblock Oceanic thermohaline intrusions: theory.
+\newblock \emph{Progress in Oceanography}, 56\penalty0 (3--4):\penalty0
+  483--497, 2003.
+\newblock \doi{10.1016/S0079-6611(03)00029-6}.
+
+\bibitem[Guermond et~al.(2013)Guermond, L\'eorat, Luddens, and
+  Nore]{Guermond2013}
+Jean-Luc Guermond, Jacques L\'eorat, Francky Luddens, and Caroline Nore.
+\newblock Remarks on the stability of the {N}avier--{S}tokes equations
+  supplemented with stress boundary conditions.
+\newblock \emph{European Journal of Mechanics - B/Fluids}, 39:\penalty0 1--10,
+  2013.
+\newblock \doi{10.1016/j.euromechflu.2012.11.003}.
+
+\end{thebibliography}
 
 \end{document}

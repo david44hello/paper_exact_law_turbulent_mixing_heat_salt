@@ -1,0 +1,223 @@
+version: v0.4
+project:
+  name: >-
+    Bounds for the eddy diffusivities of several scalars in one flow
+  description: >-
+    Thirty compared theorems on scalars that are carried by a divergence-free velocity in a periodic box or in
+    a layer with fixed values or fixed fluxes at its plates. From the advection-diffusion equations and the
+    boundary conditions, the variance and cross-variance balances are proved on finite windows and for
+    stationary flows. For stationary flows with vertical nonzero mean gradients and positive eddy diffusivities
+    K_i, without net through-flow in the box and with uniform H^2 bounds for fixed fluxes, the matrix with
+    entries (K_i+K_j)/(kappa_i+kappa_j) is positive semidefinite. For two scalars with
+    tau = kappa_j/kappa_i < 1 this gives tau <= K_j/K_i <= 1/tau, bounds for the Nusselt numbers and a lower
+    bound for the absolute value of the correlation of the gradients. In an explicit family of shear flows the
+    steady one attains the upper bound for K_j/K_i, and fast oscillation approaches the lower one. For
+    stationary unforced Boussinesq flows with rotation, a magnetic field, zero net Poynting flux, bounded
+    energy, nonzero gradients of heat and salt and kappa_S < kappa_T, the energy budget is proved, and with positive dissipation it gives bounds for salt fingering and
+    semiconvection. Further theorems treat the buoyancy gradient, mean gradients in any directions, and finite
+    time windows without stationarity.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [physics.flu-dyn, math.AP]
+  msc2020: [76F25, 76R50, 76E06, 86A05]
+sources:
+- title: "One Exact Law Caps How Differently 3D Turbulence Mixes Heat, Salt, and Elements"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25510818
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25510818
+  relationship: formalizes
+  note: >-
+    Preprint, first version December 22, 2026. The formalization covers Lemmas 1 and 2, the energy budget and
+    Theorems 1 to 7, except for the sentences listed at the end of WHAT_TO_READ.md. Among these are the two
+    remarks, the alternative hypothesis of Lemma 2 with an ergodic stationary measure, and the simulations.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Bounds for the eddy diffusivities of several scalars in one flow
+  abstract: >-
+    Machine-checked proofs, from the differential equations and the boundary conditions, of exact balances for
+    scalars in incompressible flow and of their consequences for stationary flows. If the mean gradients are
+    vertical and nonzero, all eddy diffusivities are positive, and there is no net through-flow in the periodic
+    box and a uniform H^2 bound for fixed fluxes, then the eddy diffusivities of two scalars differ at most by
+    the ratio of their molecular diffusivities, and for several scalars a matrix built from both kinds of
+    diffusivities is positive semidefinite. For stationary unforced Boussinesq flows with two scalars, bounded
+    energy, zero net Poynting flux and positive dissipation, the energy budget and this matrix condition give
+    bounds for the flux ratios in salt fingering and in semiconvection, exclude such states from a density
+    ratio on, and force the turbulent flux ratio to tend to one along every branch of salt-fingering states
+    that approaches this density ratio.
+status:
+  completeness: complete
+  scope: >-
+    The thirty compared theorems state Lemmas 1 and 2, the energy budget and Theorems 1 to 7 of the paper,
+    except for the sentences listed at the end of WHAT_TO_READ.md.
+    The library also has explicit states in the periodic box that satisfy all hypotheses on salt fingering and
+    on semiconvection, and a rectangular cross-section. For layers with side walls the definition of the
+    cross-section contains the divergence theorem in the plane. CLAIM_MAP.tsv and WHAT_TO_READ.md list the
+    sentences of the paper that are not covered.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: []
+    tool_setup: Written with the help of AI.
+fidelity:
+  divergences: >-
+    A stationary flow has scalars that are bounded in L^2 uniformly in time and fluxes whose long-time averages
+    exist. For Boussinesq flows bounded kinetic and magnetic energy is asked for as well. Lemma 2 (ii) has the
+    uniform H^2 bound as its hypothesis, not the alternative with an ergodic stationary measure. The trace
+    inequality in its proof is replaced by a lower bound on vertical lines. The total dissipation is the average
+    of the sum of the viscous and the ohmic part. Theorem 6 is proved in all three geometries, and the paper
+    states it in the periodic box. Fields are restrictions of smooth fields on all of space-time.
+review:
+  status: agent-reviewed
+  reviewers: []
+  notes: >-
+    The statements were compared with the paper, and the proofs were checked with Lean's kernel and lake
+    comparator.
+alignment:
+  namespace: MixingLaw
+  statements:
+  - source: "Lemma 1, cross-variance balance on a window."
+    lean: MixingLaw.cross_variance_balance
+    module: RegistryChallenge
+    status: proved
+  - source: "Lemma 1, variance balance on a window."
+    lean: MixingLaw.variance_balance
+    module: RegistryChallenge
+    status: proved
+  - source: "Lemma 1, stationary balances."
+    lean: MixingLaw.stationary_balance
+    module: RegistryChallenge
+    status: proved
+  - source: "Lemma 2 (i)."
+    lean: MixingLaw.nusselt_periodic_dirichlet
+    module: RegistryChallenge
+    status: proved
+  - source: "Lemma 2 (ii)."
+    lean: MixingLaw.nusselt_neumann
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1 (i)."
+    lean: MixingLaw.cross_dissipation_identity
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1 (ii)."
+    lean: MixingLaw.diffusivity_envelope
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1 (iii), excess Nusselt numbers."
+    lean: MixingLaw.nusselt_envelope
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1 (iii), fixed fluxes."
+    lean: MixingLaw.neumann_envelope
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1 (iv)."
+    lean: MixingLaw.gradient_alignment_floor
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1 (v)."
+    lean: MixingLaw.shear_saturation
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2 (i)."
+    lean: MixingLaw.gram_elliptope
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2 (ii), region and factorization."
+    lean: MixingLaw.three_scalar_region
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2 (ii), forbidden triple."
+    lean: MixingLaw.forbidden_triple
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2 (ii), equal diffusivities."
+    lean: MixingLaw.coincident_diffusivities
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2 (iii)."
+    lean: MixingLaw.principal_minor_locking
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2 (iv)."
+    lean: MixingLaw.shear_singular_boundary
+    module: RegistryChallenge
+    status: proved
+  - source: "The energy budget."
+    lean: MixingLaw.energy_budget
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3 (i), bounds."
+    lean: MixingLaw.salt_fingering_bounds
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3 (i), total flux ratio and nonexistence."
+    lean: MixingLaw.salt_fingering_total
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3 (ii), bounds."
+    lean: MixingLaw.semiconvection_bounds
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3 (ii), total flux ratio and nonexistence."
+    lean: MixingLaw.semiconvection_total
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 4 (i)."
+    lean: MixingLaw.squeeze_pinch
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 4 (ii)."
+    lean: MixingLaw.flux_dissipation_floor
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 4 (ii), divergence."
+    lean: MixingLaw.flux_dissipation_diverges
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 5, both formulas."
+    lean: MixingLaw.buoyancy_gradient_norm
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 5, sign in salt fingering."
+    lean: MixingLaw.buoyancy_diffusive_negative
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 5, compensated mode."
+    lean: MixingLaw.compensated_mode
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 6."
+    lean: MixingLaw.nonparallel_elliptope
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 7."
+    lean: MixingLaw.finite_window_identity
+    module: RegistryChallenge
+    status: proved

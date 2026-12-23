@@ -1,0 +1,43 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "MixingLaw.cross_variance_balance",
+    "MixingLaw.variance_balance",
+    "MixingLaw.stationary_balance",
+    "MixingLaw.nusselt_periodic_dirichlet",
+    "MixingLaw.nusselt_neumann",
+    "MixingLaw.cross_dissipation_identity",
+    "MixingLaw.diffusivity_envelope",
+    "MixingLaw.nusselt_envelope",
+    "MixingLaw.neumann_envelope",
+    "MixingLaw.gradient_alignment_floor",
+    "MixingLaw.shear_saturation",
+    "MixingLaw.gram_elliptope",
+    "MixingLaw.three_scalar_region",
+    "MixingLaw.forbidden_triple",
+    "MixingLaw.coincident_diffusivities",
+    "MixingLaw.principal_minor_locking",
+    "MixingLaw.shear_singular_boundary",
+    "MixingLaw.energy_budget",
+    "MixingLaw.salt_fingering_bounds",
+    "MixingLaw.salt_fingering_total",
+    "MixingLaw.semiconvection_bounds",
+    "MixingLaw.semiconvection_total",
+    "MixingLaw.squeeze_pinch",
+    "MixingLaw.flux_dissipation_floor",
+    "MixingLaw.flux_dissipation_diverges",
+    "MixingLaw.buoyancy_gradient_norm",
+    "MixingLaw.buoyancy_diffusive_negative",
+    "MixingLaw.compensated_mode",
+    "MixingLaw.nonparallel_elliptope",
+    "MixingLaw.finite_window_identity"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
