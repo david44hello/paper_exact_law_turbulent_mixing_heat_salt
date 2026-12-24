@@ -1,3 +1,18 @@
+<!-- LIVE-LINKS-START -->
+**Checked by three separate proof checkers: Lean 4, nanoda and con-ron. Statements compared with Comparator. Registered on Palomar: [PALOMAR-2026-12-23-000017](https://palomar-registry.org/entry?id=PALOMAR-2026-12-23-000017&version=1).**
+
+The formalized main theorems are proved using only Lean's three standard axioms, with no external results assumed (scope exceptions listed below).
+
+| Check | What it tells the reader | Result |
+|---|---|---|
+| Lean 4 | every step of the proofs is correct | passed |
+| nanoda and con-ron | two other proof checkers, written independently, agree with Lean | passed |
+| Comparator | the theorems that are proved are exactly the ones we state | passed |
+| Palomar | a public registry of Lean proofs, which ran these checks again | registered December 23, 2026 |
+
+Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_exact_law_turbulent_mixing_heat_salt/
+<!-- LIVE-LINKS-END -->
+
 # Lean 4 formalization: One Exact Law Caps How Differently 3D Turbulence Mixes Heat, Salt, and Elements
 
 This folder proves Lemmas 1 and 2, the energy budget and Theorems 1 to 7 of the paper, except for the sentences that are listed at the end of [WHAT_TO_READ.md](WHAT_TO_READ.md). The statements are about velocity fields, scalars and magnetic fields that solve the equations of the paper in a periodic box or in a layer.
