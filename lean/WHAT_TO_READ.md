@@ -1,6 +1,6 @@
 # What to read
 
-This guide explains what the Lean files prove about *One Exact Law Caps How Differently 3D Turbulence Mixes Heat, Salt, and Elements* and where to look.
+This guide explains what the Lean files prove about *One Exact Law: Steady Turbulence Never Mixes Heat, Salt, and Elements More Unequally Than Molecules Do* (version 3) and where to look.
 
 ## The short version
 
@@ -24,14 +24,14 @@ This guide explains what the Lean files prove about *One Exact Law Caps How Diff
 | `DoubleDiffusion.SaltFingering` | The two lines above, $G_T, G_S > 0$, $R_\rho > 1$ and $\varepsilon_{\rm tot} > 0$ | Theorems 3 (i), 4 and 5 |
 | `DoubleDiffusion.Semiconvection` | The same with $G_T, G_S < 0$ and $R_0 > 1$ | Theorem 3 (ii) |
 
-Theorem 5 is about two scalars with `SolvesOn`, `Stationary` and `Vertical`, and it asks for $\beta > 0$. Theorem 6 asks for $g_i \ne 0$ in any directions and $K_{ii} > 0$. Theorem 7 asks for `Vertical` and for a gradient $\nabla c_i$ that is not zero somewhere in the closure of the interior of the region at some time of the window. It does not ask for stationarity. The energy budget also asks for $G_T \ne 0$ and $G_S \ne 0$, because $K_T$ and $K_S$ are quotients by them.
+Theorem 5 is stated in version 3 for a stationary double-diffusive flow satisfying the hypotheses of Theorem 1; Lean's `buoyancy_gradient_norm` asks for less (`SolvesOn`, `Stationary`, `Vertical`, and $\beta > 0$) and therefore implies the printed statement. Theorem 6 asks for $g_i \ne 0$ in any directions and $K_{ii} > 0$. Theorem 7 asks for `Vertical` and for a gradient $\nabla c_i$ that is not zero somewhere in the closure of the interior of the region at some time of the window. It does not ask for stationarity. The energy budget also asks for $G_T \ne 0$ and $G_S \ne 0$, because $K_T$ and $K_S$ are quotients by them.
 
 ## The definitions
 
 - **Smooth fields.** A field is a function on all of $\mathbb{R}\times\mathbb{R}^3$. "Smooth up to the boundary" means that it is the restriction of such a smooth function.
 - **Geometries.** `Geometry` is the periodic box (P), or a layer with fixed values (D) or fixed fluxes (N) at the plates. A layer is periodic in the horizontal directions, or it has side walls and a cross-section `CrossSection`.
 - **`CrossSection`.** A compact plane region of positive area with an arc length measure and an outer normal, for which the divergence theorem in the plane holds. This theorem is a field of the structure. `Examples/Rectangle.lean` proves that every rectangle $[0,a]\times[0,b]$ with $a, b > 0$ is a cross-section.
-- **Averages.** `stAvg` is the average over a window of length $T$, and `longAvg` is its limit for $T \to \infty$. Lean's `limUnder` gives some value even if there is no limit. So each statement on long-time averages also says that they converge, or their convergence is part of `Stationary`, or an earlier theorem says it. The table in [AUDIT_NOTES.md](AUDIT_NOTES.md) lists them.
+- **Averages.** `stAvg` is the average over a window of length $T$, and `longAvg` is its limit for $T \to \infty$. Lean's `limUnder` gives some value even if there is no limit. So each statement on long-time averages also says that they converge, or their convergence is part of `Stationary`, or an earlier theorem says it. `CLAIM_MAP.tsv` records the scope of each statement.
 - **Dissipation.** `εtot` is the long-time average of the sum of the viscous and the ohmic dissipation. If both averages exist, this is the sum of the two averages in the paper.
 - **Heat and salt.** In the files on two scalars, index 0 is heat and index 1 is salt.
 
@@ -67,21 +67,22 @@ There is no example of a flow in a layer that satisfies `Mixing`, `SaltFingering
 4. **Fixed fluxes.** In (N) the same argument is used after the mean of its vertical component is subtracted from each gradient. This gives the bounds for the Nusselt numbers.
 5. **Two scalars and buoyancy.** The energy budget is proved from the momentum and the induction equation. With $\varepsilon_{\rm tot} > 0$ it gives one more inequality for $K_S/K_T$. Together with step 3 it gives Theorems 3 and 4.
 
-## Where the Lean proof differs from the paper
+## Scope notes for version 3 and where the Lean proof differs from the paper
 
 1. **Lemma 2 (ii).** The paper uses a trace inequality in $H^2$ to show that the gradient of the full scalar does not vanish in the mean. Lean proves a lower bound for this gradient directly on vertical lines (`gradient_lower_bound` in `Proofs/Nusselt.lean`). The hypothesis is the same uniform $H^2$ bound.
-2. **Theorem 6** is proved in all three geometries. The paper states it in (P).
-3. **Theorem 2 (iii)** is proved for every saturated pair of indices.
-4. **Total flux ratios in Theorem 3.** The identification with the total fluxes uses Lemma 2 (i). In the periodic box it therefore needs zero net through-flow, which version 1 of the paper names in Lemma 2 and not again in Theorem 3. The other bounds of Theorem 3 do not need it.
+2. **Theorem 1 (iii) in (N).** `neumann_envelope` states `(ratioMatrix F.κ F.Keff).PosSemidef`, which is diagonally congruent to `((K_i^{\mathrm{eff}} + K_j^{\mathrm{eff}})/(\kappa_i + \kappa_j)) \succeq 0` (`Flow.kernel_Keff` in `Proofs/Nusselt.lean` proves the latter directly).
+3. **Theorem 1 (v) and Theorem 5.** Version 3 states $W \ne 0$ in Theorem 1 (v), matching `shear_saturation`. Version 3 states Theorem 5 under the hypotheses of Theorem 1 (`Flow.Mixing`); Lean's `buoyancy_gradient_norm` asks for less (`SolvesOn`, `Stationary`, `Vertical`, $\beta > 0$) and therefore implies the printed statement.
+4. **Statements moved to prose right after theorems in version 3.** Several items proved in Lean stand in the paragraph immediately following the corresponding theorem in version 3: the uncentered flux-ratio bound in (N) and the value $20/101$ for $\tau = 1/100$ (after Theorem 1, proved in `neumann_envelope` and `gradient_alignment_floor`), the points $(11, 110.1)$ and $(1, 1, 9.1)$ (after Theorem 2, proved in `forbidden_triple` and `shear_singular_boundary`), the comparison of $\tau R_0$ with $\sqrt\tau$ (after Theorem 3, proved in `semiconvection_bounds`), and the steady forced shear realizing the compensated mode (after Theorem 5, proved in `compensated_mode`).
+5. **More general in Lean.** Theorem 6 is proved in all three geometries (the paper states it in (P)). Theorem 2 (iii) is proved for every saturated pair of indices. The bounds of Theorem 3 other than the total flux ratios hold in (P) without zero net through-flow; identifying the total flux ratios uses Lemma 2 (i) and therefore zero net through-flow in (P), which version 3 states in Theorem 3.
 
 ## What is not covered
 
-1. In Lemma 2 (ii), the alternative hypothesis of an ergodic stationary measure, and the trace inequality. Its consequence, a positive mean square gradient, is proved in another way.
-2. The remark after Theorem 1 on reversed gradients for a fixed velocity.
-3. The remark after Theorem 2 on finite energy: the Poincaré bound, $\ker A \subseteq K^\perp$, and the consequences that $(1, 1, 9.1)$ and the lower endpoint are not attained.
-4. The magnetic energy balance as a separate statement, and the sentence that $\varepsilon_{\rm tot}$ reduces to $\nu\langle|\nabla u|^2\rangle + \varepsilon_\eta$.
-5. In Theorem 2 (ii), the sentence that describes the boundary of the feasible region. In Theorem 2 (iv), that the gradients lie in the span of two functions, and that the shear flow runs through a whole branch of the boundary curve. Lean proves rank at most 2, and that the flow stays on the hyperbola for $\kappa = (1, 1/10, 1/100)$.
-6. In Theorem 1 (iii), that the bound for the excess Nusselt numbers is strictly stronger than the one for the uncentered ratio. In Theorem 3 (i), that the total flux ratio need not lie below 1.
-7. The simulations, the numerical checks and the comparisons with the literature.
+1. **Proposition 1** (Section 3 and Appendix A): completeness of the law in the periodic box via finite-frequency shear flows.
+2. **Proposition 2** (Section 4): the smaller allowed region at finite Rayleigh number in (P) and (D).
+3. **Remarks 1 to 4** (Sections 3 and 4): Remark 1 (reversed gradients for a fixed velocity), Remark 2 (the boundary of the region and the finite-energy obstruction: Poincaré bound, $\ker\mathbf{A} \subseteq \mathbf{K}^\perp$, and that $(1, 1, 9.1)$ and the lower endpoint are not attained), Remark 3 (Theorem 3 with realized gradients in (N)), and Remark 4 (exact flows in (P) attaining equality in Proposition 2).
+4. **Lemma 2 (ii):** the alternative hypothesis of an ergodic stationary measure on $C^1(\bar\Omega)$, and the trace inequality (its consequence, a positive mean square gradient, is proved directly).
+5. **Conjecture 7.1 and Open Questions 7.2 to 7.4** (Section 7).
+6. **Prose descriptions and reductions:** the magnetic energy balance as a separate statement, and the sentence that $\varepsilon_{\rm tot}$ reduces to $\nu\langle|\nabla u|^2\rangle + \varepsilon_\eta$; in Theorem 2 (ii), the sentence that describes the boundary of the feasible region; in Theorem 2 (iv), that the gradients lie in the span of two functions and trace a whole branch of the boundary curve (Lean proves rank at most 2 and that the flow stays on the hyperbola for $\kappa = (1, 1/10, 1/100)$); in the text after Theorem 1, that the centered bound for excess Nusselt numbers in (N) is strictly stronger than the uncentered one; in the text after Theorem 3, that $\gamma_{\mathrm{SF}}^{\mathrm{tot}}$ can exceed $1$; and in the text after Theorem 5, a separate named lemma for $\chi_{\tilde b} < 0$ in semiconvection (which follows directly from `buoyancy_gradient_norm` and `semiconvection_bounds`).
+7. **All simulations, numerical checks and literature comparisons** (Section 6 and Appendix B).
 
 Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0; see `../LICENSE`.
