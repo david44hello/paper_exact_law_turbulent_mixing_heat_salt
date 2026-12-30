@@ -1,24 +1,31 @@
-# One Exact Law Caps How Differently 3D Turbulence Mixes Heat, Salt, and Elements
+# An Exact Law: Steady Turbulence Never Mixes Heat, Salt, and Elements More Unequally Than Molecules Do
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v2` (2026-12-23)  
+**Version:** `v3` (2026-12-30)  
 **Permanent record:** https://mathpreprints.org/PKZBQ.VDQTV  
-**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25549163  
-**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25510817
+**Preprint (Zenodo, v3):** https://doi.org/10.5281/zenodo.25774854  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25510817  
+**Hexagon Math:** https://hexagonmath.org/2612.06408
 
 ## Abstract
 
-Turbulent transport of several diffusing scalars (heat, salt, dissolved gases, helium, and heavy elements in oceans, stars, and giant-planet interiors) is routinely modeled by Reynolds analogy, which assigns every scalar the same eddy diffusivity. We prove an exact, parameter-free compatibility law that limits how far the eddy diffusivities K_i of different scalars can differ. It holds for every statistically stationary three-dimensional incompressible flow with nonzero scalar transport, passive or buoyancy-driven, in triply periodic domains without net through-flow and in fixed-value (Dirichlet) or fixed-flux (Neumann) layers, the latter with uniform H² bounds, at arbitrary Reynolds, Rayleigh, and Prandtl numbers, advecting M ≥ 2 scalars with molecular diffusivities κ_1, ..., κ_M (all positive) and parallel mean gradients. Exact variance and cross-variance balances express the absolute value of each microscale scalar-gradient correlation ρ_ij through K_i, K_j, κ_i, and κ_j alone, and force the matrix with entries (K_i + K_j)/(κ_i + κ_j) to be positive semidefinite. For two scalars with τ = κ_j/κ_i below 1 this gives τ ≤ K_j/K_i ≤ 1/τ, the Nusselt monotonicity Nu_j ≥ Nu_i with 1 ≤ (Nu_j − 1)/(Nu_i − 1) ≤ 1/τ² in all three geometries, and the gradient-alignment floor |ρ_ij| ≥ 2√τ/(1 + τ), attained exactly at Reynolds analogy; an explicit periodic shear family attains the upper diffusivity endpoint and approaches the lower one. For M ≥ 3 scalars with distinct diffusivities the law also excludes diffusivity triples that satisfy every pairwise bound. Combined with the energy budget of stationary dissipating unforced Boussinesq convection, it forbids Reynolds analogy in salt fingering (R_ρ > 1) and in semiconvection (R_0 > 1), keeps the turbulent flux ratio γ there below 1 and at or above τR_ρ and τR_0, respectively, rules out such states for R_ρ ≥ 1/τ or R_0 ≥ 1/τ, forces γ → 1 along every salt-fingering branch that approaches R_ρ = 1/τ, and gives the thermal-flux-to-dissipation floor τR_ρ/(1 − τR_ρ), which exceeds Osborn's 0.20 once τR_ρ exceeds 1/6. We also derive a closed-form buoyancy-gradient norm, an extension to non-parallel mean gradients, and exact finite-time-window balances, and we test the results in 57 three-dimensional direct numerical simulations of ocean salt fingering, low-Prandtl-number semiconvection, three-scalar turbulence, and wall-bounded layers, together with a nine-scalar tilted-front simulation.
+Heat, salt and heavier elements diffuse at very different molecular rates. How differently can turbulence mix them? In salt fingers, where salt drives the flow and heat holds it back, the energy budget bounds the ratio of the two turbulent diffusivities from one side only. We prove that in statistically stationary incompressible flow with parallel mean gradients, two turbulent diffusivities never differ by a larger factor than the molecular ones. Three or more scalars with distinct molecular diffusivities obey a further joint condition. Both follow from an exact law, which holds between walls that fix the scalars or, under uniform regularity bounds, their fluxes, and in periodic boxes without net vertical flow. In the box the law is complete: every set of turbulent diffusivities that satisfies it strictly is realized by a shear flow. With the energy budget, the law confines stationary salt fingers and semiconvection without mechanical forcing to a bounded region of density ratio and diffusivity ratio. In 57 three-dimensional simulations the agreement with the law improves as the runs come closer to a stationary state.
 
 ## Lean 4 Verification
 
-Lean 4 source: https://github.com/david44hello/paper_exact_law_turbulent_mixing_heat_salt/tree/v2/lean (checked with lake comparator using nanoda 0.4.32; Palomar entry: https://palomar-registry.org/entry?id=PALOMAR-2026-12-23-000017&version=1). All 30 checked statements (Lemmas 1 and 2, the energy budget, and Theorems 1 to 7) are proved from the differential equations, the boundary conditions and the hypotheses of each theorem, using only Lean's three standard axioms. For layers with side walls, the divergence theorem in the plane is part of the definition of the cross-section. The sentences without a Lean statement, among them the two remarks after Theorems 1 and 2 and the alternative hypothesis of an ergodic stationary measure in Lemma 2, are listed in the guide.
+Lean 4 source: https://github.com/david44hello/paper_exact_law_turbulent_mixing_heat_salt/tree/main/lean . All 30 compared theorems (Lemmas 1 and 2, the energy budget, and Theorems 1 to 7) are proved from the differential equations, the boundary conditions and the hypotheses of each theorem, using only Lean's three standard axioms, with no step of the paper's proofs and no cited theorem assumed. The 30 compared theorems match their stated Lean declarations in RegistryChallenge.lean under lake comparator using nanoda 0.4.32, and the proof is registered on Palomar: https://palomar-registry.org/entry?id=PALOMAR-2026-12-23-000017&version=1 . For layers with side walls, the divergence theorem in the plane is part of the definition of the cross-section (proved for rectangles). Not formalized in Lean: Proposition 1 (completeness in the periodic box), Proposition 2 (the region at finite Rayleigh number), Remarks 1 to 4, the alternative with an ergodic stationary measure in Lemma 2 (ii), Conjecture 7.1, Open Questions 7.2 to 7.4, and all simulations. The guide in the repository has the full list.
+
+Theorem numbers as in version 3 of the paper.
+
+Palomar entry: https://palomar-registry.org/entry?id=PALOMAR-2026-12-23-000017&version=1
+
+Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_exact_law_turbulent_mixing_heat_salt/
 
 ## Contents
 
-- `paper/exact_law_turbulent_mixing_heat_salt_v2.pdf`: the paper (v2, 21 pages).
-- `paper/exact_law_turbulent_mixing_heat_salt_v2.tex`: its LaTeX source.
-- `paper/figures/fig1_universal_envelope_bifurcation.pdf, paper/figures/fig3_ocean_sf_and_planet_oddc.pdf, paper/figures/fig2_m3_gram_elliptope.pdf, paper/figures/fig4_parity_walls_tilted.pdf`: the figures.
+- `paper/exact_law_turbulent_mixing_heat_salt_v3.pdf`: the paper (v3, 28 pages).
+- `paper/exact_law_turbulent_mixing_heat_salt_v3.tex`: its LaTeX source.
+- `paper/figures/fig_flux_ratios.pdf, paper/figures/fig_front_double_diffusion.pdf, paper/figures/fig_front_three_scalars.pdf, paper/figures/fig_identity.pdf, paper/figures/fig_parity.pdf, paper/figures/fig_reynolds.pdf, paper/figures/fig_tilted.pdf`: the figures.
 - `lean/`: the Lean 4 formalization.
 - `SHA256SUMS`: checksums of the files.
 
@@ -27,7 +34,7 @@ Earlier versions remain available at their tags.
 ## License
 
 - The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
-- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now, Apache License, Version 2.0.
+- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now. Apache License, Version 2.0.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs

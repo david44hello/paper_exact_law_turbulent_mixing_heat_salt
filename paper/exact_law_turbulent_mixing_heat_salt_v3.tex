@@ -1,0 +1,1243 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,enumitem,graphicx,microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage{placeins}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\hypersetup{
+  pdftitle={An Exact Law: Steady Turbulence Never Mixes Heat, Salt, and Elements More Unequally Than Molecules Do},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{conjecture}{Conjecture}[section]
+\newtheorem{question}[conjecture]{Open Question}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Nu}{Nu}
+\DeclareMathOperator{\Prandtl}{Pr}
+\DeclareMathOperator{\Rey}{Re}
+\DeclareMathOperator{\Ray}{Ra}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+
+\title[Steady Turbulence Never Mixes More Unequally Than Molecules]{An Exact Law: Steady Turbulence Never Mixes Heat, Salt,\\ and Elements More Unequally Than Molecules Do}
+\author{Dave Goel}
+\subjclass[2020]{Primary 76F25; Secondary 76R50, 76E06, 86A05}
+\keywords{differential diffusion, turbulent transport, double-diffusive convection, salt fingering, semiconvection, Gram matrix, Nusselt number, Reynolds analogy}
+
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\renewcommand{\topfraction}{0.99}
+\renewcommand{\textfraction}{0.01}
+\renewcommand{\floatpagefraction}{0.8}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{center}
+\vspace{-1.4\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25510818}{December 22, 2026, 02:44 UTC}\footnotemark[1]\;\textperiodcentered\;\href{https://mathpreprints.org/PKZBQ.VDQTV}{mathpreprints.org/PKZBQ.VDQTV}
+\end{center}
+{\renewcommand{\footnotesize}{\scriptsize}\footnotetext[1]{Public chronology (UTC; \href{https://mathpreprints.org/PKZBQ.VDQTV}{mathpreprints.org/PKZBQ.VDQTV} and \href{https://github.com/david44hello/paper_exact_law_turbulent_mixing_heat_salt/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,nosep,after=\vspace{-0.2\baselineskip}]
+\item \textbf{2026-12-22, 02:39 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25510818}{doi:10.5281/zenodo.25510818} (latest \href{https://doi.org/10.5281/zenodo.25510817}{25510817}) \textperiodcentered{} \href{https://github.com/david44hello/paper_exact_law_turbulent_mixing_heat_salt/tree/v1}{GitHub v1}
+\item \textbf{2026-12-23, 02:50 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25549163}{doi:10.5281/zenodo.25549163} \textperiodcentered{} \href{https://github.com/david44hello/paper_exact_law_turbulent_mixing_heat_salt/tree/v2}{GitHub v2}
+\item \textbf{2026-12-30, 02:45 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25774854}{doi:10.5281/zenodo.25774854} \textperiodcentered{} \href{https://github.com/david44hello/paper_exact_law_turbulent_mixing_heat_salt/tree/v3}{GitHub v3}
+\end{itemize}}}
+
+\begin{abstract}
+Heat, salt and heavier elements diffuse at very different molecular rates. How differently can turbulence mix them? In salt fingers, where salt drives the flow and heat holds it back, the energy budget bounds the ratio of the two turbulent diffusivities from one side only. We prove that in statistically stationary incompressible flow with parallel mean gradients, two turbulent diffusivities never differ by a larger factor than the molecular ones. Three or more scalars with distinct molecular diffusivities obey a further joint condition. Both follow from an exact law, which holds between walls that fix the scalars or, under uniform regularity bounds, their fluxes, and in periodic boxes without net vertical flow. In the box the law is complete: every set of turbulent diffusivities that satisfies it strictly is realized by a shear flow. With the energy budget, the law confines stationary salt fingers and semiconvection without mechanical forcing to a bounded region of density ratio and diffusivity ratio. In $57$ three-dimensional simulations the agreement with the law improves as the runs come closer to a stationary state.\footnotemark[2]
+\end{abstract}
+
+{\renewcommand{\footnotesize}{\scriptsize}\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 Lean~4 source: \url{https://github.com/david44hello/paper_exact_law_turbulent_mixing_heat_salt/tree/main/lean}}}
+
+\section{Introduction}
+\label{sec:intro}
+
+In sea water, heat diffuses about a hundred times faster than salt~\cite{Schmitt1994,Radko2013}. In the interiors of giant planets heat travels together with dissolved heavy elements, whose molecular diffusivities are again ten to a hundred times smaller~\cite{Moll2017,Garaud2018}. When the fluid is turbulent, the same eddies carry all these scalars at once, and one has to know how well each of them is mixed.
+
+On large scales the mixing is described by a turbulent diffusivity $K_i$ for each scalar: if $G_i$ is the mean vertical gradient of the scalar, then its turbulent flux is $-K_iG_i$. The simplest closure, known as Reynolds analogy, takes all $K_i$ to be equal, because eddies and not molecules do the mixing. Experiments and simulations show, however, that molecular differences survive in turbulence~\cite{JacksonRehmann2003,YeungPope1993,Yeung1998}, and this matters on large scales. Gargett and Holloway~\cite{GargettHolloway1992} mixed salt only $25\%$ faster than heat in an ocean model, and the overturning circulation fell to $60\%$ of its normal strength. In a staircase of salt fingers in the tropical Atlantic, Schmitt \emph{et al.}~\cite{Schmitt2005} measured that salt is in fact mixed about twice as fast as heat. The different diffusivities decide whether staircases of mixed layers form~\cite{Radko2003,Brown2013,Caulfield2021}. They also influence whether the dilute cores of Jupiter and Saturn~\cite{Wahl2017,MankovichFuller2021} mix, and how fast~\cite{Moll2017,Fuentes2024}. So how different can the turbulent diffusivities be?
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.93\textwidth]{figures/fig_front_double_diffusion.pdf}
+\caption{Which stationary states of double-diffusive convection without mechanical forcing are allowed by the energy budget and by our law, for every ratio $\tau=\kappa_S/\kappa_T<1$ of the molecular diffusivities. Both axes are logarithmic, in units of $\log(1/\tau)$. The density ratio $R_\rho$ compares what temperature and salinity contribute to the mean density gradient. Salt fingers, with warm salty water above cold fresh water, are on the right; semiconvection, with both gradients reversed, is on the left. (a) Stated before: the flow needs a source of energy, which leaves two wedges, and for walls with fixed values Joseph's criterion closes them beyond $R_\rho=1/\tau$ and $R_\rho=\tau$. (b) Our law adds the bounds $\tau\le K_S/K_T\le1/\tau$ (Theorem~\ref{thm:ddc}); at a finite Rayleigh number the region is smaller still (Proposition~\ref{prop:rayleigh}). Symbols: our simulations; an open symbol means that the run is still far from stationary (Section~\ref{sec:dns}).}
+\label{fig:front_ddc}
+\end{figure}
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/fig_front_three_scalars.pdf}
+\caption{Three scalars with molecular diffusivities $1:0.1:0.01$. (a) The bounds for the pairs allow the whole rectangle. (b) The law for all three scalars together cuts off two corners (Theorem~\ref{thm:elliptope}), and in the periodic box every point inside the curve is realized by a shear flow (Proposition~\ref{prop:complete}). Symbols: simulations of isotropic, rotating and stratified turbulence; open symbols are runs still far from stationary.}
+\label{fig:front_three}
+
+\medskip
+\makeatletter\def\@captype{table}\makeatother
+\footnotesize
+\caption{What was known and what this paper adds.}
+\label{tab:known}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}>{\raggedright\arraybackslash}p{0.42\textwidth}@{}}
+\toprule
+ & Previously known & This paper\\
+\midrule
+Two scalars & An identity between $K_i/K_j$ and the correlation of the gradients: de Szoeke (1998)~\cite{DeSzoeke1998}, after Stern (1968)~\cite{Stern1968}. For homogeneous flows the bounds are contained in the formula of the next row & The bounds $\tau\le K_j/K_i\le1/\tau$, also between walls; in the box, flows that attain the upper one and approach the lower one (Theorem~\ref{thm:envelope})\\
+Three or more scalars & Homogeneous flows without walls: contained in the spectral formula of homogenization theory~\cite{AvellanedaMajda1991,Avellaneda1995,MajdaKramer1999,Murphy2017}, but not stated & The law, with a direct proof that also covers layers with walls (Theorem~\ref{thm:elliptope}), and its converse in the box: all $K_i$ that satisfy it strictly are realized (Proposition~\ref{prop:complete})\\
+Nusselt numbers & Upper bounds for one of the two fluxes: Balmforth \emph{et al.}\ (2006)~\cite{Balmforth2006} & $1\le(\Nu_S-1)/(\Nu_T-1)\le\tau^{-2}$ in all three settings, under the assumptions of Theorem~\ref{thm:envelope}\\
+Salt fingers and semiconvection & One side of $K_S/K_T$, from the energy budget; no steady state beyond $1/\tau$ for walls with fixed values: Joseph (1976)~\cite{Joseph1976,Balmforth2006} & The other side of $K_S/K_T$; the limit $1/\tau$ also in periodic boxes, for fixed fluxes, and with rotation and magnetic fields (Theorem~\ref{thm:ddc}); a smaller region at finite Rayleigh number (Proposition~\ref{prop:rayleigh})\\
+Salt fingers near the limit & The flux ratio has a minimum and then approaches one: Radko (2005)~\cite{Radko2005} & A proof for stationary branches, and a lower bound for the heat flux over the dissipation (Theorem~\ref{thm:pinch})\\
+\bottomrule
+\end{tabular}
+\end{figure}
+
+We prove that they obey an exact law. Let $\kappa_1,\dots,\kappa_M$ be the molecular diffusivities of $M$ scalars with parallel mean gradients. In every statistically stationary flow of an incompressible fluid,
+\begin{equation}
+  \text{the matrix}\quad \Big(\frac{K_i+K_j}{\kappa_i+\kappa_j}\Big)_{i,j=1}^{M}\quad\text{is positive semidefinite}
+  \tag{L}\label{eq:law}
+\end{equation}
+(Theorems~\ref{thm:envelope} and~\ref{thm:elliptope}). We prove this in a periodic box without net vertical flow, in a layer whose walls hold the scalars at fixed values, and in a layer whose walls fix the fluxes, there under a uniform regularity bound. In the last case the law holds both with the gradients $G_i$ that the layer really has and with those that the walls impose. Our main results are this law, its completeness, and its consequences for salt fingers and semiconvection. Apart from the assumptions just named, the velocity is arbitrary. It may be stirred by a force or driven by the scalars themselves, it may rotate or carry a magnetic field, and no parameter has to be large or small.
+
+For two scalars with $\tau=\kappa_j/\kappa_i<1$, the law~\eqref{eq:law} says that
+\[
+  \tau\;\le\;\frac{K_j}{K_i}\;\le\;\frac1\tau .
+\]
+The turbulent diffusivities never differ by a larger factor than the molecular ones, in either direction. In the periodic box a steady shear flow attains the upper bound, and a rapidly oscillating one comes as close to the lower bound as we like. This case is close to earlier work: the identity behind it is due to de Szoeke~\cite{DeSzoeke1998}, who credits an earlier form of it to Stern~\cite{Stern1968}, and the bounds follow from it by the Cauchy--Schwarz inequality.
+
+With three or more scalars something new happens. The gradients of the scalars behave like vectors: if the first is perfectly aligned with the second, and the second with the third, then the first must also be aligned with the third. Bounds for single pairs do not contain this condition. If the molecular diffusivities are distinct, then~\eqref{eq:law} is therefore stronger than all the bounds for pairs together. Take the diffusivities $1:0.1:0.01$. The turbulent diffusivities $(K_1,K_2,K_3)=(1,10,1)$ satisfy the bounds for each of the three pairs, but no stationary flow can have them (Figure~\ref{fig:front_three}).
+
+Inside the region that~\eqref{eq:law} describes, no further condition on the numbers $K_1,\dots,K_M$ can hold for every flow in the periodic box. Whenever the matrix in~\eqref{eq:law} is positive definite, a vertical shear flow in the box has exactly these turbulent diffusivities. It is driven by a force that oscillates with finitely many frequencies (Proposition~\ref{prop:complete}). So in the box~\eqref{eq:law} describes exactly which turbulent diffusivities are possible, up to the boundary, where the matrix is singular. A sharper statement has to use more about the flow.
+
+The law has its strongest consequences where the scalars drive the flow. In \emph{double-diffusive convection}, heat and salt (or a heavy element) act on the density in opposite directions, so one releases energy while the other stores it. Let $R_\rho=\alpha G_T/(\beta G_S)$ be the density ratio, where $\alpha$ and $\beta$ measure how strongly temperature and salinity change the density. For \emph{salt fingers}, with warm salty water on top and $R_\rho>1$, the salt drives the motion. For \emph{semiconvection}, with $R_\rho<1$ and both gradients reversed, the heat drives it. A stationary flow without mechanical forcing must release energy, and this alone requires $K_S>R_\rho K_T$ for salt fingers and $K_S<R_\rho K_T$ for semiconvection. Equal turbulent diffusivities are thus impossible in both regimes. The law~\eqref{eq:law} supplies the bound on the other side (Figure~\ref{fig:front_ddc}):
+\[
+  R_\rho<\frac{K_S}{K_T}\le\frac1\tau\quad\text{for salt fingers},\qquad
+  \tau\le\frac{K_S}{K_T}<R_\rho\quad\text{for semiconvection}.
+\]
+In the staircase that Schmitt \emph{et al.}~\cite{Schmitt2005} measured, the density ratio is about $1.6$~\cite{SchmittLectures2005}. If salt fingers alone stir the water there, the energy budget requires them to mix salt more than $1.6$ times as fast as heat. The measured ratio is about $2$, with a wide margin of error. The bounds that the law adds, $0.01$ and $100$ for sea water, are wide. They become strong near the limits $R_\rho=1/\tau$ and $1/R_\rho=1/\tau$, and for scalars whose molecular diffusivities are closer to each other.
+
+The energy budget and the law contradict each other when $R_\rho\ge1/\tau$ or $1/R_\rho\ge1/\tau$, and then no stationary state exists, whatever its amplitude (Theorem~\ref{thm:ddc}). For layers with fixed values this limit is known: it is contained in Joseph's criterion for energy stability~\cite{Joseph1976}, as given by Balmforth \emph{et al.}~\cite{Balmforth2006}. We find that it is the tip of a whole region. At a finite Rayleigh number the region is smaller (Proposition~\ref{prop:rayleigh}), and in the periodic box simple exact flows reach its new edge. In a layer with fixed values the region closes exactly at Joseph's threshold. As salt fingers approach the tip, the buoyancy fluxes of heat and salt must come into balance, and the heat flux becomes large compared with the dissipation (Theorem~\ref{thm:pinch}).
+
+
+Table~\ref{tab:known} compares our results with what was known. Three further results use the same identity. Theorem~\ref{thm:bpe} expresses the mean square gradient of the buoyancy fluctuations, a small-scale quantity, in terms of the bulk fluxes. Theorem~\ref{thm:nonparallel} treats mean gradients in different directions, as in tilted ocean fronts. Theorem~\ref{thm:finite} keeps the drift terms and holds on every finite interval of time, so that it can be tested in simulations that are not yet stationary.
+
+In Section~\ref{sec:setup} we describe the three settings and prove the balances. Sections~\ref{sec:gram} to~\ref{sec:extensions} contain the theorems. In Section~\ref{sec:dns} we compare them with simulations, and in Section~\ref{sec:discussion} we discuss what remains open. The longer proofs, the details of the simulations and separate checks are in the appendices.
+
+\subsection{The idea of the proof}
+\label{sec:idea}
+
+The proof of~\eqref{eq:law} takes a few lines when the values of the scalars are fixed at the walls, or when the box is periodic. Let $c_i$ be the fluctuation of the $i$th scalar about its linear mean profile, $\mathbf u$ the velocity and $w$ its vertical component. We divide by the mean gradient and put $q_i=c_i/G_i$. Then
+\[
+  \partial_tq_i+\mathbf u\cdot\nabla q_i+w=\kappa_i\nabla^2q_i,\qquad K_i=-\langle wq_i\rangle,
+\]
+where $\langle\,\cdot\,\rangle$ is the average over the domain and over a long time. All scalars now obey the same equation, and only the diffusivity differs. We multiply the equation for $q_i$ by $q_j$, the equation for $q_j$ by $q_i$, and average the sum. The time derivative drops out because the flow is stationary, and the advection term drops out because it is incompressible. What is left is
+\[
+  \langle\nabla q_i\cdot\nabla q_j\rangle=\frac{K_i+K_j}{\kappa_i+\kappa_j}.
+\]
+On the left are the inner products of $M$ vector fields. For all real numbers $v_1,\dots,v_M$ we therefore have
+\[
+  \sum_{i,j}v_iv_j\,\frac{K_i+K_j}{\kappa_i+\kappa_j}=\Big\langle\Big|\sum_iv_i\nabla q_i\Big|^2\Big\rangle\ge0,
+\]
+and this is~\eqref{eq:law}. The velocity has disappeared, except through the numbers $K_i$. For this reason we do not need to know what drives it.
+
+For two scalars the determinant of the matrix must not be negative, and it has the sign of
+\[
+  (\kappa_iK_i-\kappa_jK_j)(\kappa_iK_j-\kappa_jK_i).
+\]
+If $\kappa_j<\kappa_i$ and one of the factors is negative, then the other one is positive, and the product would be negative. So neither factor is negative, and these are the two bounds. When the fluxes are fixed at the walls, the mean gradient inside the layer adjusts itself. There we subtract from each $\nabla q_i$ the average of its vertical component before we form the inner products, which gives the law also for the diffusivities that belong to the adjusted gradients (Appendix~\ref{app:proofs}).
+
+\subsection{Earlier work}
+\label{sec:earlier}
+
+\emph{Two scalars.} Stern~\cite{Stern1968} related the correlation of the gradients of temperature and salinity to their variances. De Szoeke~\cite{DeSzoeke1998} derived the balances of variance and covariance for two tracers in a slowly varying mean state, solved them for $K_1/K_2$ and found two reciprocal values for each correlation of the gradients; his equation~(20) is our identity~\eqref{eq:cross-id}. He then argued, from the additional principle that no combination of the two tracers may have negative dissipation, that the two turbulent diffusivities are equal, and he allowed that the ocean may violate this principle. Unforced stationary double diffusion always violates it, by Theorem~\ref{thm:ddc}. In simulations of isotropic turbulence, Yeung and Pope~\cite{YeungPope1993} and Yeung~\cite{Yeung1998} measured how the gradients of scalars with different diffusivities are correlated.
+
+\emph{Homogenization.} For passive scalars in homogeneous flows, periodic or random, homogenization theory represents the turbulent diffusivity as $K(\kappa)=\int\frac{\kappa}{\kappa^2+\lambda^2}\,d\mu(\lambda)$ with a positive measure $\mu$ that depends only on the flow~\cite{AvellanedaMajda1991,Avellaneda1995,MajdaKramer1999,Murphy2017}. The law~\eqref{eq:law} can be read off from this formula, for any number of scalars. Avellaneda and Majda~\cite[p.~357]{AvellanedaMajda1991} remarked that the formula can yield bounds on the diffusivity when its value is known at other molecular diffusivities, but did not work them out. Which values $K(\kappa_1),\dots,K(\kappa_M)$ such a formula can take is an interpolation problem of Nevanlinna and Pick for odd positive real functions, and its solution is known~\cite[Theorem~2.8]{terHorst2026}. Proposition~\ref{prop:complete} realizes the solutions by shear flows. Our proof of~\eqref{eq:law} does not use the formula. It is a few lines long, and it also covers layers with walls and finite times.
+
+\emph{Double diffusion.} Joseph~\cite{Joseph1976} found the threshold below which every disturbance of a layer with fixed values dies out. In the form of Balmforth \emph{et al.}~\cite[Eq.~(3.21)]{Balmforth2006}, this threshold is infinite exactly when $R_\rho\ge1/\tau$ for salt fingers or $R_0\ge1/\tau$ for semiconvection. Stern~\cite{Stern1982} showed that the flux ratio is at least $\sqrt\tau$ at a sharp interface between two deep layers. Balmforth \emph{et al.}~\cite{Balmforth2006} used the same balances together with the background method of Doering and Constantin~\cite{DoeringConstantin1994} to bound the flux of the unstably stratified scalar between two plates. Traxler \emph{et al.}~\cite{Traxler2011}, Radko~\cite{Radko2013}, Yang \emph{et al.}~\cite{Yang2015,Yang2016} and Garaud~\cite{Garaud2018} developed scaling theories for the fluxes, and Shen and Veronis~\cite{ShenVeronis1997} discussed their energetic balance. Radko~\cite{Radko2005} described how the flux ratio of salt fingers passes through a minimum and approaches one. Middleton and Taylor~\cite{MiddletonTaylor2020} and their coauthors~\cite{Middleton2021,MiddletonTaylor2025}, building on Winters \emph{et al.}~\cite{Winters1995}, connected the release of potential energy with the angle between the gradients of the scalars.
+
+\section{The setting and the balances}
+\label{sec:setup}
+
+Let $\mathbf{u}(\mathbf{x},t)$ be a sufficiently smooth three-dimensional velocity field with $\nabla\cdot\mathbf{u} = 0$ that carries $M \ge 2$ scalar fields $C_1,\dots,C_M$. Their molecular diffusivities $\kappa_1,\dots,\kappa_M > 0$ are constant and need not be distinct. When we order a pair, we write $\kappa_j \le \kappa_i$ and $\tau_{ij} := \kappa_j/\kappa_i \in (0, 1]$. We consider three settings.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item[\textbf{(P)}] \emph{Periodic box.} $\Omega = \mathbb{T}^3 = \prod_{\alpha=1}^3 [0, L_\alpha)$, with uniform mean gradients $\mathbf{g}_i \in \mathbb{R}^3 \setminus \{\mathbf{0}\}$ and $C_i(\mathbf{x},t) = \mathbf{g}_i\cdot\mathbf{x} + c_i(\mathbf{x},t)$, where $\mathbf{u}$ and $c_i$ are periodic.
+  \item[\textbf{(D)}] \emph{Layer with fixed values (Dirichlet).} $\Omega = \Omega_\perp \times [0, H]$. The horizontal cross-section $\Omega_\perp$ is periodic, or it has insulating impermeable side walls, $\mathbf{n}\cdot\nabla c_i = 0$ and $\mathbf{u}\cdot\mathbf{n} = 0$ on $\partial\Omega_\perp\times[0,H]$. The mean gradients are $\mathbf{g}_i = G_i\hat{\mathbf{z}}$ with $G_i = (C_i(H) - C_i(0))/H \ne 0$, and $C_i(\mathbf{x},t) = C_i(0) + G_i z + c_i(\mathbf{x},t)$ with $c_i|_{z=0,H} = 0$. The plates are impermeable, $w|_{z=0,H} = 0$, and either no-slip or stress-free.
+  \item[\textbf{(N)}] \emph{Layer with fixed fluxes (Neumann).} The same domain, with fixed uniform vertical fluxes $F_i = -\kappa_i\partial_z C_i|_{z=0,H} = -\kappa_i G_i^{\mathrm{flux}} \ne 0$ at the plates, and $C_i(\mathbf{x},t) = G_i^{\mathrm{flux}} z + c_i(\mathbf{x},t)$ with $\partial_z c_i|_{z=0,H} = 0$, insulating side walls and impermeable plates $w|_{z=0,H} = 0$.
+\end{enumerate}
+
+In all three settings the fluctuations obey the exact equations
+\begin{equation}
+  \partial_t c_i + \mathbf{u}\cdot\nabla c_i + \mathbf{u}\cdot\mathbf{g}_i = \kappa_i \nabla^2 c_i, \qquad i = 1,\dots,M,
+  \label{eq:scalar-pde}
+\end{equation}
+with $\mathbf{g}_i = G_i\hat{\mathbf{z}}$ in (D) and $\mathbf{g}_i = G_i^{\mathrm{flux}}\hat{\mathbf{z}}$ in (N). We assume nothing about the momentum equation that drives $\mathbf{u}$ in Theorems~\ref{thm:envelope}, \ref{thm:elliptope} and~\ref{thm:nonparallel}. The flow may be passive or driven by buoyancy, rotating, magnetized or forced, laminar or turbulent.
+
+For a finite averaging window $[t_0, t_0+T]$, $T > 0$, we write the average over space and time and the drift between the end points as
+\begin{equation}
+  \langle f \rangle_T := \frac{1}{T|\Omega|}\int_{t_0}^{t_0+T}\!\!\int_\Omega f(\mathbf{x},t)\,d\mathbf{x}\,dt,
+  \qquad
+  \Delta_T(f) := \frac{1}{T|\Omega|}\int_\Omega \big[f(\mathbf{x},t_0+T) - f(\mathbf{x},t_0)\big]\,d\mathbf{x}.
+\end{equation}
+In a statistically stationary state we write $\langle f \rangle := \lim_{T\to\infty}\langle f \rangle_T$. The fluctuations are then bounded in $L^2$, and therefore $\Delta_T(c_i c_j)\to0$ as $T\to\infty$.
+
+\begin{lemma}[Balances of variance and cross-variance]
+\label{lem:cross-balance}
+In all three geometries \textup{(P)}, \textup{(D)}, and \textup{(N)}, every sufficiently regular solution of~\eqref{eq:scalar-pde} satisfies, for every $i,j \in \{1,\dots,M\}$ and every finite window $[t_0, t_0+T]$,
+\begin{align}
+  \frac{1}{2}\Delta_T(c_i^2) + \mathbf{g}_i\cdot\langle\mathbf{u}c_i\rangle_T &= -\kappa_i\langle|\nabla c_i|^2\rangle_T, \label{eq:var-fin}\\
+  \Delta_T(c_i c_j) + \mathbf{g}_i\cdot\langle\mathbf{u}c_j\rangle_T + \mathbf{g}_j\cdot\langle\mathbf{u}c_i\rangle_T &= -(\kappa_i + \kappa_j)\langle\nabla c_i\cdot\nabla c_j\rangle_T. \label{eq:cross-fin}
+\end{align}
+In particular, whenever the flow is statistically stationary ($\Delta_T(c_i c_j) \to 0$),
+\begin{equation}
+  -\mathbf{g}_i\cdot\langle\mathbf{u}c_i\rangle = \kappa_i\langle|\nabla c_i|^2\rangle,
+  \qquad
+  -\mathbf{g}_i\cdot\langle\mathbf{u}c_j\rangle - \mathbf{g}_j\cdot\langle\mathbf{u}c_i\rangle = (\kappa_i + \kappa_j)\langle\nabla c_i\cdot\nabla c_j\rangle.
+  \label{eq:stat-balances}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Multiply~\eqref{eq:scalar-pde} for $c_i$ by $c_j$, multiply~\eqref{eq:scalar-pde} for $c_j$ by $c_i$, add the resulting equations, and integrate over $\Omega \times [t_0, t_0+T]$. By the product rule and divergence theorem,
+\begin{equation*}
+  \int_\Omega \big[c_j(\mathbf{u}\cdot\nabla c_i) + c_i(\mathbf{u}\cdot\nabla c_j)\big]\,d\mathbf{x}
+  = \int_{\partial\Omega} (\mathbf{u}\cdot\mathbf{n})\,c_i c_j\,dS - \int_\Omega (\nabla\cdot\mathbf{u})\,c_i c_j\,d\mathbf{x} = 0,
+\end{equation*}
+since $\nabla\cdot\mathbf{u} = 0$ in $\Omega$ and $\mathbf{u}\cdot\mathbf{n} = 0$ on solid boundaries (or cancels by periodicity in (P)). For the diffusive terms, Green's first identity gives
+\begin{equation*}
+  \int_\Omega \big(\kappa_i c_j\nabla^2 c_i + \kappa_j c_i\nabla^2 c_j\big)\,d\mathbf{x}
+  = \int_{\partial\Omega}\big(\kappa_i c_j\nabla c_i\cdot\mathbf{n} + \kappa_j c_i\nabla c_j\cdot\mathbf{n}\big)\,dS
+    - (\kappa_i + \kappa_j)\int_\Omega \nabla c_i\cdot\nabla c_j\,d\mathbf{x}.
+\end{equation*}
+The boundary integral vanishes identically in (P) by periodicity, in (D) because $c_i = c_j = 0$ on $z = 0, H$ and $\nabla c_i\cdot\mathbf{n} = \nabla c_j\cdot\mathbf{n} = 0$ on sidewalls, and in (N) because $\nabla c_i\cdot\mathbf{n} = \nabla c_j\cdot\mathbf{n} = 0$ on all boundaries. Dividing by $T|\Omega|$ yields~\eqref{eq:cross-fin}, and setting $j = i$ yields~\eqref{eq:var-fin}.
+\end{proof}
+
+\begin{lemma}[Turbulent diffusivity and Nusselt number]
+\label{lem:nusselt}
+Let $\mathbf{g}_i = G_i\hat{\mathbf{z}}$ in \textup{(P)} (with zero net vertical through-flow $\langle w\rangle_{\mathrm{horiz}} = 0$) or \textup{(D)}, or $\mathbf{g}_i = G_i^{\mathrm{flux}}\hat{\mathbf{z}}$ in \textup{(N)} (under uniform-in-time $H^2(\Omega)$ regularity or an ergodic stationary measure on $C^1(\bar{\Omega})$) for a statistically stationary flow.
+\begin{enumerate}[label=(\roman*),leftmargin=*,nosep]
+  \item In \textup{(P)} and \textup{(D)}, defining the turbulent eddy diffusivity $K_i := -\langle w c_i\rangle/G_i$ and Nusselt number $\Nu_i := \langle w C_i - \kappa_i\partial_z C_i\rangle/(-\kappa_i G_i)$, we have $K_i = \kappa_i(\Nu_i - 1) = \kappa_i\langle|\nabla c_i|^2\rangle/G_i^2 \ge 0$ and $\Nu_i \ge 1$.
+  \item In \textup{(N)}, let $G_i^{\mathrm{eff}} := (\overline{C_i}(H) - \overline{C_i}(0))/H$ be the realized mean vertical gradient across the layer and $\Nu_i^{\mathrm{N}} := F_i / (-\kappa_i G_i^{\mathrm{eff}}) = G_i^{\mathrm{flux}}/G_i^{\mathrm{eff}}$ the Nusselt number for fixed fluxes. Then
+  \[
+    K_i^{\mathrm{N}} := -\frac{\langle w c_i\rangle}{G_i^{\mathrm{flux}}} = \kappa_i\big(1 - (\Nu_i^{\mathrm{N}})^{-1}\big) = \frac{\kappa_i\langle|\nabla c_i|^2\rangle}{(G_i^{\mathrm{flux}})^2} \ge 0,
+    \qquad
+    K_i^{\mathrm{eff}} := -\frac{\langle w c_i\rangle}{G_i^{\mathrm{eff}}} = \Nu_i^{\mathrm{N}} K_i^{\mathrm{N}} = \kappa_i(\Nu_i^{\mathrm{N}} - 1).
+  \]
+  Moreover $\kappa_i\langle|\nabla C_i|^2\rangle = \kappa_i G_i^{\mathrm{flux}} G_i^{\mathrm{eff}} = \kappa_i (G_i^{\mathrm{flux}})^2 / \Nu_i^{\mathrm{N}} > 0$, so that $\Nu_i^{\mathrm{N}} \ge 1$ and $0 \le K_i^{\mathrm{N}} < \kappa_i$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In \textup{(P)} (with zero net vertical through-flow $\langle w\rangle_{\mathrm{horiz}} = 0$) and \textup{(D)} (where $\overline{w}(z) \equiv 0$ by incompressibility and impermeable plates), $\langle\partial_z c_i\rangle = 0$ by periodicity or $c_i|_{z=0,H} = 0$, so $\langle w C_i - \kappa_i\partial_z C_i\rangle = \langle w c_i\rangle - \kappa_i G_i$, giving $\Nu_i = 1 + K_i/\kappa_i \ge 1$ via~\eqref{eq:stat-balances}. In \textup{(N)}, horizontal averaging of the constant vertical flux gives $-\kappa_i G_i^{\mathrm{flux}} = \langle w c_i\rangle - \kappa_i G_i^{\mathrm{eff}}$, so the flux-normalized convective diffusivity $K_i^{\mathrm{N}} := -\langle w c_i\rangle/G_i^{\mathrm{flux}}$ (distinct from the realized-gradient diffusivity $K_i^{\mathrm{eff}} := -\langle w c_i\rangle/G_i^{\mathrm{eff}} = \Nu_i^{\mathrm{N}} K_i^{\mathrm{N}}$) satisfies $K_i^{\mathrm{N}}/\kappa_i = 1 - G_i^{\mathrm{eff}}/G_i^{\mathrm{flux}} = 1 - (\Nu_i^{\mathrm{N}})^{-1}$. Expanding the full scalar gradient dissipation using $\langle\partial_z c_i\rangle = G_i^{\mathrm{eff}} - G_i^{\mathrm{flux}}$ yields
+\begin{equation*}
+  \kappa_i\langle|\nabla C_i|^2\rangle = \kappa_i (G_i^{\mathrm{flux}})^2 + 2\kappa_i G_i^{\mathrm{flux}}(G_i^{\mathrm{eff}} - G_i^{\mathrm{flux}}) + (G_i^{\mathrm{flux}})^2\kappa_i\!\left(1 - \frac{G_i^{\mathrm{eff}}}{G_i^{\mathrm{flux}}}\right) = \kappa_i G_i^{\mathrm{flux}} G_i^{\mathrm{eff}} > 0,
+\end{equation*}
+so $G_i^{\mathrm{eff}}$ shares the sign of $G_i^{\mathrm{flux}}$ and $\Nu_i^{\mathrm{N}} = (1 - K_i^{\mathrm{N}}/\kappa_i)^{-1} \ge 1$.
+The last inequality is strict because of the trace bound $|G_i^{\mathrm{flux}}| = |\partial_z C_i|_{z=0}| \le c\|\nabla C_i\|_{L^2}^{1/2}\|C_i\|_{H^2}^{1/2}$: since the $H^2(\Omega)$ norm is bounded uniformly in time and $G_i^{\mathrm{flux}}\ne0$, the mean gradient energy $\langle|\nabla C_i|^2\rangle$ cannot vanish. For an ergodic stationary measure it is positive because $\nabla C_i\ne0$ at the plates in every state.
+\end{proof}
+
+\section{The law}
+\label{sec:gram}
+
+Throughout this section $K_i > 0$ is the turbulent diffusivity of Lemma~\ref{lem:nusselt}, that is, $K_i = \kappa_i(\Nu_i-1)$ in (P) and (D), and $K_i^{\mathrm{N}} = \kappa_i(1-(\Nu_i^{\mathrm{N}})^{-1})$ in (N). As before, $\tau_{ij} = \kappa_j/\kappa_i \in (0, 1]$ whenever $\kappa_j \le \kappa_i$. The correlation of the gradients of two scalars is
+\begin{equation}
+  \rho_{ij} := \frac{\langle\nabla c_i\cdot\nabla c_j\rangle}{\|\nabla c_i\|_2\,\|\nabla c_j\|_2} \in [-1, 1],
+  \qquad
+  \|\nabla c_i\|_2 := \langle|\nabla c_i|^2\rangle^{1/2}.
+  \label{eq:rho-def}
+\end{equation}
+This is a small-scale quantity. Part~(i) of the first theorem expresses it in terms of bulk quantities alone. This identity is the source of everything else: part (ii) is the bound for two scalars, part (iii) restates it for the Nusselt numbers, part (iv) gives the least possible correlation, and part (v) shows that in the periodic box the bound cannot be improved.
+
+\begin{theorem}[The law for two scalars]
+\label{thm:envelope}
+Let a three-dimensional incompressible flow be statistically stationary in setting \textup{(P)} with zero net vertical through-flow, $\langle w\rangle_{\mathrm{horiz}} = 0$, in setting \textup{(D)}, or in setting \textup{(N)} under the $H^2(\Omega)$ regularity of Lemma~\ref{lem:nusselt}(ii). Let the mean gradients be parallel, $\mathbf{g}_i = G_i\hat{\mathbf{z}}$ with $G_i \ne 0$, and let $K_i > 0$ for all $i$. In \textup{(N)}, $G_i$ and $K_i$ stand for $G_i^{\mathrm{flux}}$ and $K_i^{\mathrm{N}}$.
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=2pt]
+  \item For all $i$ and $j$,
+  \begin{equation}
+    \rho_{ij} = \sgn(G_i G_j)\,\frac{\sqrt{\kappa_i\kappa_j}}{\kappa_i + \kappa_j}\!\left(\sqrt{\frac{K_i}{K_j}} + \sqrt{\frac{K_j}{K_i}}\right).
+    \label{eq:cross-id}
+  \end{equation}
+  \item If $\kappa_j < \kappa_i$, then
+  \begin{equation}
+    \tau_{ij} \le \frac{K_j}{K_i} \le \frac{1}{\tau_{ij}}.
+    \label{eq:diff-envelope}
+  \end{equation}
+  If $\kappa_j = \kappa_i$, then $K_j = K_i$.
+  \item If $\kappa_j < \kappa_i$, then in all three settings
+  \begin{equation}
+    1 \le \frac{\Nu_j - 1}{\Nu_i - 1} \le \frac{1}{\tau_{ij}^2},
+    \label{eq:nu-envelope}
+  \end{equation}
+  where $\Nu_i = \Nu_i^{\mathrm{N}}$ in \textup{(N)}. In particular, $\Nu_j \ge \Nu_i$. In \textup{(N)} the diffusivities $K_i^{\mathrm{eff}} = \kappa_i(\Nu_i^{\mathrm{N}} - 1)$ of the realized gradients also satisfy $\tau_{ij} \le K_j^{\mathrm{eff}}/K_i^{\mathrm{eff}} \le \tau_{ij}^{-1}$, and the full matrix $\big((K_i^{\mathrm{eff}}+K_j^{\mathrm{eff}})/(\kappa_i+\kappa_j)\big)_{i,j=1}^M$ is positive semidefinite.
+  \item If $\kappa_j < \kappa_i$, then
+  \begin{equation}
+    |\rho_{ij}| \ge \frac{2\sqrt{\tau_{ij}}}{1 + \tau_{ij}} > 0,
+    \label{eq:reynolds-floor}
+  \end{equation}
+  with equality if and only if $K_i = K_j$.
+  \item In \textup{(P)}, let $\kappa_j < \kappa_i$, $W\ne0$, $k \in (2\pi/L_x)\mathbb{Z}\setminus\{0\}$ and $\omega \in [0,\infty)$. The turbulent diffusivities of the shear flow $\mathbf{u}(\mathbf{x},t) = W\cos(kx)\cos(\omega t)\hat{\mathbf{z}}$ are~\cite{MajdaKramer1999}
+  \[
+    K_i(\omega) = \frac{W^2}{4}\frac{\kappa_i k^2}{\omega^2 + (\kappa_i k^2)^2}\quad(\omega>0),
+  \]
+  with $W^2/2$ in place of $W^2/4$ at $\omega=0$. The ratio $K_j/K_i$ equals $1/\tau_{ij}$ at $\omega = 0$, tends to $\tau_{ij}$ from above as $\omega/(\kappa_i k^2) \to \infty$, and takes every value in $(\tau_{ij}, 1/\tau_{ij}]$. At $\omega_* = k^2\sqrt{\kappa_i\kappa_j}$ we have $K_i = K_j$ and equality in~\eqref{eq:reynolds-floor}.
+\end{enumerate}
+\end{theorem}
+
+Part (iii) says that turbulence enhances the transport of the slowly diffusing scalar at least as much as that of the other one. In (N) it is stronger than what (ii) gives directly, which is $1 \le [1 - (\Nu_j^{\mathrm{N}})^{-1}]/[1 - (\Nu_i^{\mathrm{N}})^{-1}] \le \tau_{ij}^{-2}$. By part (iv), the gradients of two scalars can never become uncorrelated: for heat and salt in sea water, with $\tau = 0.01$, we have $|\rho_{\nabla T,\nabla S}| \ge 20/101 \approx 0.198$. The shear flow of part (v) solves the Navier--Stokes equations with constant pressure and the body force $\mathbf{f} = W[-\omega\sin(\omega t) + \nu k^2\cos(\omega t)]\cos(kx)\hat{\mathbf{z}}$. Its nonlinear terms vanish, $\mathbf{u}\cdot\nabla\mathbf{u} \equiv 0$ and $\mathbf{u}\cdot\nabla c_i \equiv 0$.
+
+\begin{proof}
+From~\eqref{eq:stat-balances}, $\|\nabla c_i\|_2 = |G_i|\sqrt{K_i/\kappa_i}$ and $(\kappa_i+\kappa_j)\langle\nabla c_i\cdot\nabla c_j\rangle = -G_i\langle wc_j\rangle - G_j\langle wc_i\rangle = G_i G_j(K_i + K_j)$. Dividing by $(\kappa_i+\kappa_j)\|\nabla c_i\|_2\|\nabla c_j\|_2$ gives~\eqref{eq:cross-id}. By the Cauchy--Schwarz inequality for the average $\langle\,\cdot\,\rangle$ (on each finite window, and then $T \to \infty$), $|\rho_{ij}| \le 1$, which for $x := \sqrt{K_j/K_i} > 0$ reads $x + x^{-1} \le \tau_{ij}^{1/2} + \tau_{ij}^{-1/2}$, equivalently $(x - \tau_{ij}^{1/2})(x - \tau_{ij}^{-1/2}) \le 0$, proving~\eqref{eq:diff-envelope}. With Lemma~\ref{lem:nusselt}(i), \eqref{eq:diff-envelope} becomes~\eqref{eq:nu-envelope} in \textup{(P)} and \textup{(D)}, while Lemma~\ref{lem:nusselt}(ii) gives the weaker bound $1 \le [1 - (\Nu_j^{\mathrm{N}})^{-1}]/[1 - (\Nu_i^{\mathrm{N}})^{-1}] \le \tau_{ij}^{-2}$.
+By AM--GM, $x + x^{-1} \ge 2$ with equality if and only if $x = 1$ ($K_i = K_j$), proving~\eqref{eq:reynolds-floor}.
+The parts that concern \textup{(N)} in (iii), and part (v), are proved in Appendix~\ref{app:proofs}.
+\end{proof}
+
+\begin{remark}[Signs of the mean gradients]
+For a given velocity field, reversing the sign of one $G_i$ changes the sign of $\rho_{ij}$ in~\eqref{eq:cross-id}, but neither $|\rho_{ij}|$ nor~\eqref{eq:diff-envelope}, because $K_i = \kappa_i\langle|\nabla c_i|^2\rangle/G_i^2$ does not depend on this sign. If the scalars drive the flow, then reversing $G_i$ changes the velocity as well, and the law holds for the new flow.
+\end{remark}
+
+For more than two scalars we collect the numbers of part (i), without their signs, in one matrix $\widetilde{\mathbf G}$. It is the matrix in~\eqref{eq:law} with rows and columns rescaled so that the diagonal entries are $1$; its entries are the sizes of the correlations. If the first scalar is perfectly aligned with the second, and the second with the third, then the first and the third must be aligned as well, and this is what the determinant in part (ii) measures.
+
+\begin{theorem}[The law for any number of scalars]
+\label{thm:elliptope}
+Define the symmetric $M\times M$ matrix $\widetilde{\mathbf{G}}(K_1,\dots,K_M)$ by $\widetilde{G}_{ii} = 1$ and
+\begin{equation}
+  \widetilde{G}_{ij}(K_1,\dots,K_M) := \frac{\sqrt{\kappa_i\kappa_j}}{\kappa_i + \kappa_j}\!\left(\sqrt{\frac{K_i}{K_j}} + \sqrt{\frac{K_j}{K_i}}\right), \qquad 1 \le i,j \le M.
+  \label{eq:G-tilde}
+\end{equation}
+Under the hypotheses of Theorem~\ref{thm:envelope}:
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=2pt]
+  \item $\widetilde{\mathbf{G}}(K_1,\dots,K_M) \succeq 0$. Equivalently, the matrix with entries $A_{ij} := (K_i + K_j)/(\kappa_i + \kappa_j) = \langle(\nabla c_i/G_i)\cdot(\nabla c_j/G_j)\rangle$ satisfies $\mathbf{A} \succeq 0$.
+  \item Let $M = 3$ and $\kappa_1 > \kappa_2 > \kappa_3 > 0$. In the plane of $(x, y) := (K_2/K_1, K_3/K_1)$, the admissible region is the part of the region $\widetilde{G}_{ij} \le 1$ allowed by the pairs in which
+  \[
+    \det\widetilde{\mathbf{G}} = 1 + 2\widetilde{G}_{12}\widetilde{G}_{23}\widetilde{G}_{13} - \widetilde{G}_{12}^2 - \widetilde{G}_{23}^2 - \widetilde{G}_{13}^2 \ge 0 .
+  \]
+  For $\kappa_1:\kappa_2:\kappa_3 = 1 : \frac{1}{10} : \frac{1}{100}$,
+  \begin{equation}
+    \det\widetilde{\mathbf{G}}(1, x, y) = -\frac{81\,(101 x - 10 y - 10)(10 x y + 10 x - 101 y)}{1111^2\, x y}.
+    \label{eq:det-factor}
+  \end{equation}
+  The triple $(K_1, K_2, K_3) = (1, 10, 1)$ satisfies all three bounds~\eqref{eq:diff-envelope}, yet $\det\widetilde{\mathbf{G}} = -6561/10201 < 0$, so that no flow as in Theorem~\ref{thm:envelope} has these diffusivities. If instead $\kappa_1 = \kappa_2$, then $K_1 = K_2$ and $\det\widetilde{\mathbf{G}} = 0$, and the third scalar adds no condition beyond those for the pairs.
+  \item If $\widetilde{G}_{12} = 1$ for some pair, which we call $(1,2)$, then $\det\widetilde{\mathbf{G}}_{\{1,2,k\}} = -(\widetilde{G}_{1k} - \widetilde{G}_{2k})^2$ for each $k \in \{3,\dots,M\}$, and therefore $\widetilde{G}_{1k} = \widetilde{G}_{2k}$.
+  \item In \textup{(P)}, let $\kappa_1 > \dots > \kappa_M > 0$ and $M\ge3$. For the shear flow of Theorem~\ref{thm:envelope}(v) with $\omega \in (0,\infty)$, all gradients $\nabla c_i$ lie in the two-dimensional space $\operatorname{span}\{\sin(kx)\cos(\omega t), \sin(kx)\sin(\omega t)\}$. Hence $\rank(\widetilde{\mathbf{G}}) \le 2$ and $\det\widetilde{\mathbf{G}} = 0$, and for $\kappa=(1,\frac1{10},\frac1{100})$ the flows trace one branch of the boundary given by~\eqref{eq:det-factor}.
+\end{enumerate}
+\end{theorem}
+
+In part (ii) the boundary consists of pieces of a straight line and of a hyperbola in the $(x,y)$ plane. Figure~\ref{fig:front_three} shows the same region with $K_3/K_2=y/x$ on the vertical axis. Points of these curves outside the region allowed by the pairs, for example $x = 11$, $y = 110.1$, do not belong to it, because there $1 - \widetilde{G}_{12}^2 = -109/1331 < 0$. Part (iii) says that a pair at the end of its range ties all other scalars to it. The flows of part (iv) run along the hyperbola. The other branch, on the straight line, contains for example $K = (1, 1, 9.1)$ for $\kappa = (1, 0.1, 0.01)$.
+
+\begin{proof}
+The matrix $\mathbf{G} = (\rho_{ij})$ consists of the averaged inner products of the normalized gradients $\hat{\mathbf{v}}_i = \nabla c_i/\|\nabla c_i\|_2$, so $\mathbf{v}^\top\mathbf{G}\mathbf{v} = \langle|\sum_i v_i\hat{\mathbf{v}}_i|^2\rangle \ge 0$ for all $\mathbf{v} \in \mathbb{R}^M$. With $D = \diag(\sgn(G_1),\dots,\sgn(G_M))$, \eqref{eq:cross-id} gives $\widetilde{\mathbf{G}} = D\mathbf{G}D$, which is therefore positive semidefinite as well. For $M=3$ this implies $\det\widetilde{\mathbf{G}} \ge 0$, and~\eqref{eq:det-factor} follows by expanding the determinant. For $\kappa = (1, 1/10, 1/100)$ and $K = (1, 10, 1)$ we find $\widetilde{G}_{12} = \widetilde{G}_{23} = 1$ and $\widetilde{G}_{13} = 20/101$, so $\det\widetilde{\mathbf{G}} = -(1 - 20/101)^2 = -6561/10201 < 0$. If $\kappa_1=\kappa_2$, then $K_1=K_2$ by Theorem~\ref{thm:envelope}(ii), and the first two rows of $\widetilde{\mathbf{G}}$ agree. Parts (iii) and (iv) follow by evaluating $\det\widetilde{\mathbf{G}}$ at $\widetilde{G}_{12} = 1$ and from $\dim\operatorname{span}\{\nabla c_1,\dots,\nabla c_M\} \le 2$.
+\end{proof}
+
+The law of Theorem~\ref{thm:elliptope} is not only necessary. In the periodic box it is also sufficient, up to the boundary of the allowed region.
+
+\begin{proposition}[The law is complete]
+\label{prop:complete}
+Let $\kappa_1,\dots,\kappa_M>0$ be distinct, let $G_1,\dots,G_M\ne0$, and let $K_1,\dots,K_M>0$ be such that the matrix with entries $(K_i+K_j)/(\kappa_i+\kappa_j)$ is positive definite. Then there are finitely many amplitudes $W_m$ and distinct frequencies $\omega_m\ge0$ such that the flow
+\[
+  \mathbf{u}=\cos(kx)\sum_m W_m\cos(\omega_m t)\,\hat{\mathbf z},\qquad k=2\pi/L_x,
+\]
+in setting \textup{(P)} has exactly the turbulent diffusivities $K_1,\dots,K_M$.
+\end{proposition}
+
+Like the flow of Theorem~\ref{thm:envelope}(v), this one needs a body force. The scalars respond to each frequency separately, so the vectors $(K_1,\dots,K_M)$ reached by such flows form a convex cone. It remains to see that no point allowed by~\eqref{eq:law} lies outside this cone. A linear inequality that holds on the cone amounts to a polynomial in $\lambda^2$ that is nowhere negative, where $\lambda$ stands for the frequency. Such a polynomial can be written as $|N(\mathrm i\lambda)|^2$ with a real polynomial $N$, and this square leads back to~\eqref{eq:law}. The details are in Appendix~\ref{app:proofs}. On the boundary, where the matrix is singular, both cases occur.
+
+\begin{remark}[The boundary of the region]
+\label{rem:realizability}
+The flows of Theorem~\ref{thm:elliptope}(iv) lie on the boundary. Some other boundary points cannot be reached by a flow with finite energy. To see this, write $q_i := c_i/G_i$, so that $A_{ij} = \langle\nabla q_i\cdot\nabla q_j\rangle$ and $K_i = -\langle w q_i\rangle$. If $\langle w^2\rangle < \infty$ and the mean vertical through-flow is zero, the Cauchy--Schwarz and Poincar\'e inequalities yield $|\mathbf{v}^\top\mathbf{K}|^2 \le C_P^2\langle w^2\rangle\,\mathbf{v}^\top\mathbf{A}\mathbf{v}$ for every $\mathbf{v} \in \mathbb{R}^M$, whence $\ker\mathbf{A} \subseteq \mathbf{K}^\perp$. The boundary point $K = (1, 1, 9.1)$ for $\kappa = (1, 0.1, 0.01)$ satisfies $\mathbf{A}(10, -11, 1)^\top = \mathbf{0}$ but $(10, -11, 1)\mathbf{K}^\top = 8.1 \ne 0$, so it is not reached. For the same reason the lower bound $K_j/K_i = \tau_{ij}$ for a pair is only approached, as in Theorem~\ref{thm:envelope}(v) for $\omega \to \infty$.
+\end{remark}
+
+\section{Salt fingers and semiconvection}
+\label{sec:ddc}
+
+We now let the scalars drive the flow. Consider Boussinesq convection without mechanical forcing. The equation of state is linear, $\rho/\rho_0 = 1 - \alpha(T - T_0) + \beta(S - S_0)$, and the buoyancy is $b = g(\alpha\theta - \beta s)$ with $\alpha,\beta,g > 0$. Here $\theta$ and $s$ are the fluctuations of temperature and salinity, with $\tau := \kappa_S/\kappa_T \in (0, 1)$. The momentum equation is
+\begin{equation}
+  \partial_t\mathbf{u} + \mathbf{u}\cdot\nabla\mathbf{u} = -\nabla p + \nu\nabla^2\mathbf{u} + b\,\hat{\mathbf{z}} - 2\boldsymbol{\Omega}\times\mathbf{u} + \frac{1}{\rho_0}\mathbf{J}\times\mathbf{B}.
+  \label{eq:boussinesq}
+\end{equation}
+The viscosity $\nu > 0$, with $\Prandtl = \nu/\kappa_T$, and the rotation $\boldsymbol{\Omega}$ are arbitrary. The magnetic field is optional. It satisfies $\nabla\cdot\mathbf{B} = 0$, $\mathbf{J} = \mu_0^{-1}\nabla\times\mathbf{B}$ and $\partial_t\mathbf{B} = \nabla\times(\mathbf{u}\times\mathbf{B}) + \eta\nabla^2\mathbf{B}$ with $\eta > 0$, and no net Poynting flux enters through the boundary, $\int_{\partial\Omega}(\mathbf{E}\times\mathbf{B})\cdot\mathbf{n}\,dS = 0$; this holds for periodic or perfectly conducting walls without an external electromotive force. The mechanical boundary conditions are such that viscous stresses do no work at the boundary: periodic in \textup{(P)}, and horizontally periodic with no-slip or planar stress-free impermeable plates in \textup{(D)} and \textup{(N)}. On curved stress-free side walls the dissipation is given by the strain-rate tensor $\mathbf{S} = \frac{1}{2}(\nabla\mathbf{u} + \nabla\mathbf{u}^\top)$ and not by $\nabla\mathbf{u}$~\cite{Guermond2013}. In this section, ``stationary'' includes the requirement that the kinetic and magnetic energies remain bounded.
+
+We multiply~\eqref{eq:boussinesq} by $\mathbf{u}$ and average. The Coriolis force does no work, and the stationary balance of magnetic energy gives $\frac{1}{\rho_0}\langle\mathbf{u}\cdot(\mathbf{J}\times\mathbf{B})\rangle = -\varepsilon_\eta := -\frac{\eta}{\rho_0\mu_0}\langle|\nabla\times\mathbf{B}|^2\rangle \le 0$. The total dissipation is $\varepsilon_{\mathrm{tot}} := 2\nu\langle|\mathbf{S}|^2\rangle + \varepsilon_\eta$, which on periodic, no-slip or planar stress-free domains equals $\nu\langle|\nabla\mathbf{u}|^2\rangle + \varepsilon_\eta$. For a stationary flow that dissipates energy we obtain
+\begin{equation}
+  \varepsilon_{\mathrm{tot}} = \langle w b \rangle = g\big(\alpha\langle w\theta\rangle - \beta\langle w s\rangle\big) = g\big(\beta G_S K_S - \alpha G_T K_T\big) > 0.
+  \label{eq:tke-budget}
+\end{equation}
+All energy that is dissipated must come from the buoyancy fluxes.
+
+\begin{theorem}[Salt fingers and semiconvection]
+\label{thm:ddc}
+Consider a statistically stationary Boussinesq flow as above, without mechanical forcing and with $\varepsilon_{\mathrm{tot}} > 0$, in setting \textup{(P)}, \textup{(D)} or \textup{(N)}, at arbitrary $\Ray$, $\Prandtl$ and $\boldsymbol{\Omega}$. In \textup{(P)} let the net vertical through-flow be zero. In \textup{(N)}, $G_T, G_S$ and $K_T, K_S$ stand for $G_T^{\mathrm{flux}}, G_S^{\mathrm{flux}}$ and $K_T^{\mathrm{N}}, K_S^{\mathrm{N}}$; the regularity assumption of Theorem~\ref{thm:envelope} is not needed here, because the proof of~\eqref{eq:diff-envelope} uses only the balances of Lemma~\ref{lem:cross-balance}.
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=2pt]
+  \item \emph{Salt fingers} ($G_T, G_S > 0$ and $R_\rho := \alpha G_T / (\beta G_S) > 1$). Then $K_S\ne K_T$, and
+  \begin{equation}
+    R_\rho < \frac{K_S}{K_T} \le \frac{1}{\tau},
+    \qquad
+    \tau R_\rho \le \gamma_{\mathrm{SF}}^{\mathrm{turb}} := R_\rho\frac{K_T}{K_S} < 1,
+    \qquad
+    \rho_{\nabla\theta,\nabla s} > \frac{\sqrt{\tau}}{1+\tau}\!\left(R_\rho^{1/2} + R_\rho^{-1/2}\right) > \frac{2\sqrt{\tau}}{1+\tau}.
+    \label{eq:sf-bounds}
+  \end{equation}
+  In particular $R_\rho < 1/\tau$: for $R_\rho \ge 1/\tau$ no such state exists, at any amplitude. In \textup{(P)} and \textup{(D)} the ratio of the total buoyancy fluxes satisfies $\gamma_{\mathrm{SF}}^{\mathrm{tot}} := R_\rho\frac{K_T + \kappa_T}{K_S + \kappa_S} > \tau R_\rho$. In \textup{(N)} it is fixed by the walls, $\gamma_{\mathrm{SF}}^{\mathrm{tot,(N)}} = R_\rho^{\mathrm{flux}}/\tau$.
+  \item \emph{Semiconvection} ($G_T, G_S < 0$ and $R_0 := \beta|G_S|/(\alpha|G_T|) > 1$). Then $K_S\ne K_T$, and
+  \begin{equation}
+    \tau \le \frac{K_S}{K_T} < \frac{1}{R_0},
+    \qquad
+    \tau R_0 \le \gamma_{\mathrm{ODDC}}^{\mathrm{turb}} := R_0\frac{K_S}{K_T} < 1,
+    \qquad
+    \rho_{\nabla\theta,\nabla s} > \frac{\sqrt{\tau}}{1+\tau}\!\left(R_0^{1/2} + R_0^{-1/2}\right) > \frac{2\sqrt{\tau}}{1+\tau}.
+    \label{eq:oddc-bounds}
+  \end{equation}
+  In particular $R_0 < 1/\tau$: for $R_0 \ge 1/\tau$ no such state exists, at any amplitude. In \textup{(P)} and \textup{(D)} the ratio of the total buoyancy fluxes satisfies $\tau R_0 \le \gamma_{\mathrm{ODDC}}^{\mathrm{tot}} := \tau R_0\frac{\Nu_S}{\Nu_T} < 1$. In \textup{(N)} it is fixed by the walls, $\gamma_{\mathrm{ODDC}}^{\mathrm{tot,(N)}} = \tau R_0^{\mathrm{flux}} < 1$.
+\end{enumerate}
+\end{theorem}
+
+The label ODDC stands for oscillatory double-diffusive convection, another name for semiconvection. For salt fingers $\gamma_{\mathrm{SF}}^{\mathrm{tot}}$ can exceed $1$ when $\Nu_S$ is moderate. For semiconvection we can compare with Stern's bound $\sqrt\tau$ for a sharp interface between two deep layers~\cite{Stern1982}, which is a different configuration~\cite{Moll2017}: our lower bound $\tau R_0$ in the bulk is larger than $\sqrt{\tau}$ exactly when $R_0 > \tau^{-1/2}$. The middle expression in the third inequality of~\eqref{eq:sf-bounds} and~\eqref{eq:oddc-bounds} is the value of the correlation at which, by de Szoeke's equation~(25), the dissipation of buoyancy variance changes sign~\cite{DeSzoeke1998}.
+
+\begin{proof}
+Since $\varepsilon_{\mathrm{tot}} > 0$ in~\eqref{eq:tke-budget}, at least one of $K_T$ and $K_S$ is positive. If one of them were zero, then one diagonal entry of the positive semidefinite matrix $A_{ij} = (K_i + K_j)/(\kappa_i + \kappa_j)$ would vanish, hence its whole row, and the other one would be zero as well. So both are positive, and we can use~\eqref{eq:diff-envelope}.
+
+\emph{Salt fingers.} Here~\eqref{eq:tke-budget} reads $\varepsilon_{\mathrm{tot}} = g\beta G_S K_S(1 - R_\rho K_T/K_S) > 0$. The energy budget gives the first of the two inequalities
+\[
+  R_\rho<\frac{K_S}{K_T}\le\frac1\tau,
+\]
+and the law~\eqref{eq:diff-envelope} gives the second. It follows that $R_\rho<1/\tau$ and that $\gamma_{\mathrm{SF}}^{\mathrm{turb}} = R_\rho K_T/K_S$ lies in $[\tau R_\rho,1)$. In \textup{(P)} and \textup{(D)}, $K_S \le K_T/\tau$ and $\kappa_S = \tau\kappa_T$ give
+\[
+  \frac{K_T + \kappa_T}{K_S + \kappa_S} \ge \frac{\tau(K_T + \kappa_T)}{K_T + \tau^2\kappa_T} > \tau,
+\]
+and hence $\gamma_{\mathrm{SF}}^{\mathrm{tot}} > \tau R_\rho$.
+
+\emph{Semiconvection.} Here~\eqref{eq:tke-budget} reads $\varepsilon_{\mathrm{tot}} = g\alpha|G_T|K_T(1 - R_0 K_S/K_T) > 0$. Now the law gives the first inequality and the energy budget the second,
+\[
+  \tau\le\frac{K_S}{K_T}<\frac1{R_0}.
+\]
+It follows that $R_0<1/\tau$ and that $\gamma_{\mathrm{ODDC}}^{\mathrm{turb}}=R_0K_S/K_T$ lies in $[\tau R_0,1)$. In \textup{(P)} and \textup{(D)} we have $\Nu_S \ge \Nu_T$ by Theorem~\ref{thm:envelope}(iii), so that $\gamma_{\mathrm{ODDC}}^{\mathrm{tot}} = \tau R_0\Nu_S/\Nu_T \ge \tau R_0$. Moreover, since $R_0K_S<K_T$ and $\tau R_0 < 1$,
+\[
+  \gamma_{\mathrm{ODDC}}^{\mathrm{tot}} = \frac{R_0(K_S + \tau\kappa_T)}{K_T + \kappa_T} < \frac{K_T + \tau R_0\kappa_T}{K_T + \kappa_T} < 1.
+\]
+
+In \textup{(N)} the fluxes at the walls are $F_i = -\kappa_i G_i^{\mathrm{flux}}$, which gives the stated total flux ratios. Finally, $x + x^{-1}$ increases for $x>1$. We insert $K_S/K_T>R_\rho>1$ for salt fingers and $K_T/K_S>R_0>1$ for semiconvection into~\eqref{eq:cross-id} and obtain the bounds for $\rho_{\nabla\theta,\nabla s}$.
+\end{proof}
+
+\begin{remark}[Fixed fluxes and realized gradients]
+\label{rem:realized}
+In \textup{(N)} the theorem speaks of the gradients $G_i^{\mathrm{flux}}$ that the walls impose. The gradients $G_i^{\mathrm{eff}}$ that the layer really has are smaller, and the two density ratios differ by the factor $\Nu_S/\Nu_T\ge1$. The bounds on $K_S/K_T$ and on the turbulent flux ratio, and the limit $1/\tau$, also hold with the realized gradients, that is, with $G_i^{\mathrm{eff}}$ and $K_i^{\mathrm{eff}}$ in place of $G_i^{\mathrm{flux}}$ and $K_i^{\mathrm{N}}$, whenever the density ratio $R_\rho$ or $R_0$ formed with them exceeds $1$ and the regularity assumption of Theorem~\ref{thm:envelope} holds. Indeed $-\langle wc_i\rangle=G_i^{\mathrm{flux}}K_i^{\mathrm{N}}=G_i^{\mathrm{eff}}K_i^{\mathrm{eff}}$, so that the energy budget~\eqref{eq:tke-budget} has the same form, and the diffusivities $K_i^{\mathrm{eff}}$ obey the law by Theorem~\ref{thm:envelope}(iii).
+\end{remark}
+
+Theorem~\ref{thm:ddc} does not contain the Rayleigh number. At a finite Rayleigh number viscosity and diffusion leave less room. Joseph~\cite{Joseph1976} found when the motion must die out in a layer with fixed values (see~\cite[Eq.~(3.21)]{Balmforth2006}). Above that threshold we can say where the stationary states lie.
+
+Let $\Omega$ be horizontally periodic. We denote by $R_c$ the largest number such that
+\[
+  \langle wq\rangle_\Omega^2\le\frac{H^4}{R_c}\,\langle|\nabla\mathbf u|^2\rangle_\Omega\,\langle|\nabla q|^2\rangle_\Omega
+\]
+for all divergence-free $\mathbf u$ and all $q$ that satisfy the boundary conditions of $\mathbf u$ and $c_i$, where $\langle\,\cdot\,\rangle_\Omega$ is the average over $\Omega$. In \textup{(D)}, $R_c$ is the critical Rayleigh number of ordinary convection in the same layer. In \textup{(P)} we require zero net vertical flow and let $H$ be any fixed length; then $R_c=(2\pi H/L)^4$, where $L$ is the longest horizontal side of the box.
+
+\begin{proposition}[The region at finite Rayleigh number]
+\label{prop:rayleigh}
+Consider a flow as in Theorem~\ref{thm:ddc} in setting \textup{(P)} or \textup{(D)}, with $\Omega$ horizontally periodic and with plates in \textup{(D)} that are no-slip or stress-free. Let $r=K_S/K_T$ and $\Ray_T=g\alpha|G_T|H^4/(\nu\kappa_T)$. Then
+\[
+  \Ray_T\Big(\frac r{R_\rho}-1\Big)(r-\tau)\ge R_c\,(1-\tau^2)\,r\quad\text{for salt fingers},
+\]
+\[
+  \Ray_T\,(1-R_0r)(r-\tau)\ge R_c\,(1-\tau^2)\,r\quad\text{for semiconvection}.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $q_T=\theta/G_T$ and $q_S=s/G_S$, and consider the combination $q=r\,q_T-\tau\,q_S$. Among all combinations of $q_T$ and $q_S$ it is the one that gives the strongest bound: it makes the ratio of $\langle wq\rangle^2$ and $\langle|\nabla q|^2\rangle$ as large as possible. Since $K_T=-\langle wq_T\rangle$ and $rK_T=-\langle wq_S\rangle$, we have $\langle wq\rangle=-(1-\tau)\,r\,K_T$. The entries of $\mathbf A$ in Theorem~\ref{thm:elliptope}(i) give
+\[
+  \langle|\nabla q|^2\rangle=\frac{K_T}{\kappa_T}\Big[r^2+\tau r-\frac{2\tau r(1+r)}{1+\tau}\Big]=\frac{K_T}{\kappa_T}\,\frac{(1-\tau)\,r\,(r-\tau)}{1+\tau}.
+\]
+We apply the inequality that defines $R_c$ at each time, average over time, and use the Cauchy--Schwarz inequality and $\nu\langle|\nabla\mathbf u|^2\rangle\le\varepsilon_{\mathrm{tot}}$. This gives
+\[
+  (1-\tau)^2r^2K_T^2\le\frac{H^4}{R_c}\,\frac{\varepsilon_{\mathrm{tot}}}{\nu}\,\frac{K_T}{\kappa_T}\,\frac{(1-\tau)\,r\,(r-\tau)}{1+\tau}.
+\]
+By~\eqref{eq:tke-budget}, $\varepsilon_{\mathrm{tot}}$ equals $g\alpha|G_T|K_T(r/R_\rho-1)$ for salt fingers and $g\alpha|G_T|K_T(1-R_0r)$ for semiconvection. We insert this and divide by $K_T^2\,r\,(1-\tau)/(1+\tau)>0$.
+\end{proof}
+
+The bounds of Theorem~\ref{thm:ddc} remain and have to be added, $R_\rho<r\le1/\tau$ for salt fingers and $\tau\le r<1/R_0$ for semiconvection: the first inequality does not contain $r\le1/\tau$, and each product is also positive when both of its factors are negative. As $\Ray_T\to\infty$, the two conditions together give the region of Theorem~\ref{thm:ddc}. At a finite value the region is smaller, and it is empty below a threshold. For salt fingers the condition is weakest at $r=1/\tau$, the largest value that the law allows. For semiconvection it is weakest at $r=\sqrt{\tau/R_0}$. So stationary states require
+\[
+  \Ray_T\Big(\frac1{\tau R_\rho}-1\Big)\ge R_c
+  \qquad\text{and}\qquad
+  \sqrt{\Ray_T}\,\big(1-\sqrt{\tau R_0}\big)\ge\sqrt{R_c\,(1-\tau^2)},
+\]
+respectively. In \textup{(D)} these are Joseph's conditions.
+
+\begin{remark}[Exact flows]
+\label{rem:sharp}
+In \textup{(P)} exact flows give equality in both cases. Let $\boldsymbol\Omega=0$ and $\mathbf B=0$, let $x$ run along the longest horizontal side $L$, and put $k=2\pi/L$. For vertical flows $w(x,t)$, known as elevator modes~\cite{Xie2017}, we have $\mathbf u\cdot\nabla\mathbf u=0$ and $\mathbf u\cdot\nabla c_i=0$, so that the full nonlinear equations become linear. The steady finger $w=W\cos kx$ exists without forcing when $\Ray_T\big(1/(\tau R_\rho)-1\big)=R_c$. It has $K_S/K_T=1/\tau$ and gives equality for salt fingers. The wave $w=W\cos kx\cos\omega t$ exists without forcing when, with $\sigma=\omega/(\kappa_Tk^2)$,
+\[
+  R_0=\frac{1+\Prandtl}{\Prandtl+\tau}\cdot\frac{\tau^2+\sigma^2}{1+\sigma^2},\qquad
+  \frac{\Ray_T}{R_c}=\frac{(\Prandtl+\tau)(1+\sigma^2)}{(1-\tau)\Prandtl}.
+\]
+It has
+\[
+  \frac{K_S}{K_T}=\frac{\tau\,(1+\Prandtl)}{(\Prandtl+\tau)\,R_0}
+\]
+and gives equality for semiconvection.
+
+It follows that the bounds $\tau\le K_S/K_T\le1/\tau$ and the limits $1/\tau$ in Theorem~\ref{thm:ddc} cannot be improved if they are to hold for all Prandtl numbers. For salt fingers, the steady finger lies on the upper edge of the region for every $R_\rho$ between $1$ and $1/\tau$. For semiconvection the whole region is filled. If $1<R_0<1/\tau$ and $\tau<r<1/R_0$, put $\gamma=rR_0$; then the wave with
+\[
+  \Prandtl=\frac{\tau(1-\gamma)}{\gamma-\tau},\qquad \sigma^2=\frac{R_0-\gamma\tau}{\gamma/\tau-R_0}
+\]
+has $K_S/K_T=r$ at the inverse density ratio $R_0$. So for semiconvection every point with equality in Proposition~\ref{prop:rayleigh} is attained, each with its own Prandtl number. For salt fingers we know this only for the point $r=1/\tau$.
+\end{remark}
+
+The bounds $\tau R_\rho\le\gamma_{\mathrm{SF}}^{\mathrm{turb}}<1$ look familiar from linear theory. A single finger with wavenumber $k$ that grows at the rate $\lambda>0$ has the flux ratio $R_\rho(\lambda+\kappa_Sk^2)/(\lambda+\kappa_Tk^2)$, which is larger than $\tau R_\rho$, and it can rise only if this ratio is less than $1$. By Theorem~\ref{thm:ddc} the same window holds for stationary fingers of any strength. Near the limit $R_\rho = 1/\tau$ the two bounds come together. This has two consequences.
+
+\begin{theorem}[Salt fingers near the limit]
+\label{thm:pinch}
+Consider statistically stationary salt fingers without mechanical forcing, with $\varepsilon_{\mathrm{tot}} > 0$ and $1 < R_\rho < 1/\tau$, as in Theorem~\ref{thm:ddc}.
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=2pt]
+  \item If a branch $\gamma_{\mathrm{SF}}^{\mathrm{turb}}(R_\rho)$ of stationary states is defined arbitrarily close to $1/\tau$, then $\gamma_{\mathrm{SF}}^{\mathrm{turb}}(R_\rho)\to1$ from below as $R_\rho \to 1/\tau$ from below. No such branch is decreasing on its whole range. If it is defined and continuous on $[R_1,1/\tau)$ and $\gamma_{\mathrm{SF}}^{\mathrm{turb}}(R_2) < \gamma_{\mathrm{SF}}^{\mathrm{turb}}(R_1)$ for some $R_2 > R_1$, then it has an interior minimum on a compact interval $[R_1, R_3] \subset (1, 1/\tau)$.
+  \item Let $\mathcal{B}_T = -\alpha g\langle w\theta\rangle = \alpha g G_T K_T$, so that $\varepsilon_{\mathrm{tot}} = \beta g G_S K_S - \alpha g G_T K_T$. Then
+  \begin{equation}
+    \Gamma_{\mathrm{SF}} := \frac{\mathcal{B}_T}{\varepsilon_{\mathrm{tot}}} = \frac{\gamma_{\mathrm{SF}}^{\mathrm{turb}}}{1 - \gamma_{\mathrm{SF}}^{\mathrm{turb}}} \ge \frac{\tau R_\rho}{1 - \tau R_\rho}.
+    \label{eq:super-osborn}
+  \end{equation}
+  In particular, $\Gamma_{\mathrm{SF}}\to\infty$ along branches with $R_\rho \to 1/\tau$, and $\Gamma_{\mathrm{SF}}>0.20$ whenever $\tau R_\rho > 1/6$.
+\end{enumerate}
+\end{theorem}
+
+In \textup{(P)} and \textup{(D)} the ratio $\Ray_T/R_c$ has to grow without bound along such a branch. Indeed, by Proposition~\ref{prop:rayleigh} stationary salt fingers exist at a given $\Ray_T$ at most up to $\tau R_\rho=\Ray_T/(\Ray_T+R_c)$, and at this end the flux ratio has the same value $\Ray_T/(\Ray_T+R_c)$. Radko~\cite{Radko2005} discussed the interior minimum and the approach to one, and part (i) gives a proof for the turbulent flux ratio of stationary states. It does not exclude further oscillations of the branch. Radko's criterion for the formation of layers contains the total flux ratio when molecular diffusion is retained~\cite{Radko2003,Radko2005,Traxler2011}. In part (ii), $0.20$ is the classical value of Osborn~\cite{Osborn1980} for the ratio of buoyancy flux to dissipation in shear turbulence, which is still the common reference in the ocean~\cite{PeltierCaulfield2003,Gregg2018}. He excluded double diffusion explicitly, and by~\eqref{eq:super-osborn} the ratio is always larger there once $\tau R_\rho>1/6$. For heat and salt in sea water this means $R_\rho>16.7$, far above the value of about $1.6$ in the Atlantic staircase.
+
+\begin{proof}
+By Theorem~\ref{thm:ddc}, $\tau R_\rho \le \gamma_{\mathrm{SF}}^{\mathrm{turb}}(R_\rho) < 1$, and the lower bound tends to $1$ as $R_\rho \to 1/\tau$. This gives the limit in (i). A branch that tends to $1$ from below cannot be decreasing on its whole range. If it is continuous and $\gamma_{\mathrm{SF}}^{\mathrm{turb}}(R_2)<\gamma_{\mathrm{SF}}^{\mathrm{turb}}(R_1)$ with $R_1<R_2$, then there is $R_3>R_2$ with $\gamma_{\mathrm{SF}}^{\mathrm{turb}}(R_3)>\gamma_{\mathrm{SF}}^{\mathrm{turb}}(R_2)$, and the least value on $[R_1,R_3]$ is attained in the interior. For (ii), $\varepsilon_{\mathrm{tot}} = \mathcal{B}_T[(\gamma_{\mathrm{SF}}^{\mathrm{turb}})^{-1} - 1]$ gives $\Gamma_{\mathrm{SF}} = \gamma_{\mathrm{SF}}^{\mathrm{turb}}/(1 - \gamma_{\mathrm{SF}}^{\mathrm{turb}})$. Since $x/(1-x)$ increases on $[0, 1)$ and $\gamma_{\mathrm{SF}}^{\mathrm{turb}} \ge \tau R_\rho$, this proves~\eqref{eq:super-osborn}. If $\tau R_\rho > 1/6$, then $\Gamma_{\mathrm{SF}} > (1/6)/(5/6) = 0.20$.
+\end{proof}
+
+\section{Buoyancy gradients, tilted gradients and finite times}
+\label{sec:extensions}
+
+The balances behind the law have three further uses. The first one gives the size of the buoyancy gradient, which is hard to resolve, from the fluxes. The second one treats mean gradients in different directions. The third one holds for finite times, and we need it for the simulations in Section~\ref{sec:dns}.
+
+\begin{theorem}[Size of the buoyancy gradient]
+\label{thm:bpe}
+Let $\tilde{b} := b/g = \alpha\theta - \beta s$ in a statistically stationary double-diffusive flow that satisfies the hypotheses of Theorem~\ref{thm:envelope}, with $R_\rho = \alpha G_T/(\beta G_S)$ for salt fingers and $R_\rho = R_0^{-1}$ for semiconvection, so that $G_T G_S > 0$ in both. Then
+\begin{equation}
+  \langle|\nabla\tilde{b}|^2\rangle = \frac{(\beta G_S)^2}{\kappa_T}\!\left[\left(R_\rho^2 - \frac{2 R_\rho}{1 + \tau}\right)K_T + \left(\frac{1}{\tau} - \frac{2 R_\rho}{1 + \tau}\right)K_S\right] \ge 0.
+  \label{eq:bpe-id}
+\end{equation}
+The right side vanishes at $R_\rho = 1/\tau$ and $K_S/K_T = 1/\tau$. The diffusive term $\chi_{\tilde{b}} := \langle\nabla\tilde{b}\cdot(\alpha\kappa_T\nabla\theta - \beta\kappa_S\nabla s)\rangle$ in the budget of the buoyancy variance equals
+\[
+  \chi_{\tilde{b}} = (\beta G_S)^2(R_\rho - 1)(R_\rho K_T - K_S),
+\]
+which is strictly negative for the salt fingers of Theorem~\ref{thm:ddc}, where $K_S > R_\rho K_T$.
+\end{theorem}
+
+At $R_\rho=K_S/K_T=1/\tau$ the temperature and salinity fluctuations compensate each other in the density. A steady forced elevator flow realizes this case; an unforced flow cannot, because the buoyancy production vanishes there. For the semiconvection of Theorem~\ref{thm:ddc} $\chi_{\tilde b}$ is negative as well, because there $R_\rho<1$ and $K_S<R_\rho K_T$. The formula for $\chi_{\tilde b}$ corresponds to de Szoeke's equation~(24)~\cite{DeSzoeke1998}. Its negative sign agrees with the analysis of Middleton and Taylor~\cite{MiddletonTaylor2020}, in which double diffusion releases background potential energy; their full budget also contains a weight in sorted coordinates.
+
+\begin{proof}
+Expanding $\langle|\nabla(\alpha\theta - \beta s)|^2\rangle = \alpha^2\langle|\nabla\theta|^2\rangle + \beta^2\langle|\nabla s|^2\rangle - 2\alpha\beta\langle\nabla\theta\cdot\nabla s\rangle$ and substituting $\langle|\nabla\theta|^2\rangle = G_T^2 K_T/\kappa_T$, $\langle|\nabla s|^2\rangle = G_S^2 K_S/(\tau\kappa_T)$, and $\langle\nabla\theta\cdot\nabla s\rangle = G_T G_S(K_T + K_S)/[(1+\tau)\kappa_T]$ from~\eqref{eq:stat-balances} directly yields~\eqref{eq:bpe-id}. Substituting $R_\rho = 1/\tau$ and $K_S = K_T/\tau$ cancels the bracket identically to zero. In the same way, \eqref{eq:stat-balances} gives $\chi_{\tilde b}=\alpha^2G_T^2K_T+\beta^2G_S^2K_S-\alpha\beta G_TG_S(K_T+K_S)=(\beta G_S)^2(R_\rho-1)(R_\rho K_T-K_S)$.
+\end{proof}
+
+The second use concerns mean gradients that are not parallel, as in tilted ocean fronts and lateral intrusions~\cite{RuddickKerr2003}.
+
+\begin{theorem}[Mean gradients in different directions]
+\label{thm:nonparallel}
+Let $\mathbf{g}_1,\dots,\mathbf{g}_M \in \mathbb{R}^3 \setminus \{\mathbf{0}\}$ be arbitrary mean gradients in a statistically stationary flow in setting \textup{(P)}, with $K_{ii} := -\mathbf{g}_i\cdot\langle\mathbf{u}c_i\rangle/\|\mathbf{g}_i\|^2 > 0$. Put $K_{ij} := -(\mathbf{g}_i\cdot\langle\mathbf{u}c_j\rangle + \mathbf{g}_j\cdot\langle\mathbf{u}c_i\rangle)/(2\|\mathbf{g}_i\|\|\mathbf{g}_j\|)$. Then the correlation matrix $\mathbf{G} = (\rho_{ij})_{i,j=1}^M$ has the entries
+\begin{equation}
+  G_{ij} = \rho_{ij} = \frac{2\sqrt{\kappa_i\kappa_j}}{\kappa_i + \kappa_j}\,\frac{K_{ij}}{\sqrt{K_{ii}K_{jj}}} \in [-1, 1]
+  \label{eq:nonparallel-gram}
+\end{equation}
+and is positive semidefinite. In particular $|K_{ij}| \le \frac{\kappa_i + \kappa_j}{2\sqrt{\kappa_i\kappa_j}}\sqrt{K_{ii}K_{jj}}$. When the gradients are parallel, $G_{ij} = \sgn(G_i G_j)\widetilde{G}_{ij}$, and we recover Theorem~\ref{thm:elliptope}.
+\end{theorem}
+
+\begin{proof}
+Immediate from~\eqref{eq:stat-balances}: $\|\nabla c_i\|_2 = \|\mathbf{g}_i\|\sqrt{K_{ii}/\kappa_i}$ and $(\kappa_i + \kappa_j)\langle\nabla c_i\cdot\nabla c_j\rangle = 2\|\mathbf{g}_i\|\|\mathbf{g}_j\|K_{ij}$, so $\rho_{ij}$ takes the form~\eqref{eq:nonparallel-gram}, and $\mathbf{G} = (\rho_{ij})$ is the spacetime $L^2$ gradient Gram matrix and hence positive semidefinite.
+\end{proof}
+
+Finally, a computed flow is never exactly stationary, but Lemma~\ref{lem:cross-balance} keeps the drift terms, and with them the law is exact on every interval of time.
+
+\begin{theorem}[Finite times]
+\label{thm:finite}
+Let $[t_0, t_0+T]$ be any finite window, $T > 0$, without the assumption that the flow is stationary. Let $\mathbf{g}_i = G_i\hat{\mathbf{z}}$ with $G_i \ne 0$ (in \textup{(N)}, $G_i=G_i^{\mathrm{flux}}$), and $\nabla c_i \not\equiv 0$ on $[t_0, t_0+T]$. Define $K_i^{(T)} := -\langle w c_i\rangle_T/G_i$,
+\[
+  K_i^{\mathrm{diss},(T)} := K_i^{(T)} - \frac{\Delta_T(c_i^2)}{2 G_i^2} = \frac{\kappa_i\langle|\nabla c_i|^2\rangle_T}{G_i^2} > 0,
+  \qquad
+  \delta_{ij}^{(T)} := -\frac{\Delta_T(c_i c_j)}{G_i G_j}.
+\]
+Then in all three settings the correlation matrix $\mathbf{G}^{(T)} = (\rho_{ij}^{(T)})_{i,j=1}^M$ of the window has the entries
+\begin{equation}
+  \rho_{ij}^{(T)} = \sgn(G_i G_j)\,\frac{\sqrt{\kappa_i\kappa_j}}{\kappa_i + \kappa_j}\,\frac{K_i^{(T)} + K_j^{(T)} + \delta_{ij}^{(T)}}{\sqrt{K_i^{\mathrm{diss},(T)} K_j^{\mathrm{diss},(T)}}} \in [-1, 1]
+  \label{eq:finite-window}
+\end{equation}
+and is positive semidefinite.
+\end{theorem}
+
+\begin{proof}
+Divide~\eqref{eq:cross-fin} by $(\kappa_i + \kappa_j)\|\nabla c_i\|_{2,T}\|\nabla c_j\|_{2,T}$ using~\eqref{eq:var-fin} for the denominator norms.
+\end{proof}
+
+\section{Comparison with simulations}
+\label{sec:dns}
+
+We carried out $57$ three-dimensional simulations in four groups: $19$ runs of salt fingers, $19$ of semiconvection, $13$ of stirred turbulence with three scalars, and $6$ of layers between plates. One more simulation carries nine scalars whose mean gradients point in different directions. Appendix~\ref{app:dns} describes the runs and lists the numbers.
+
+The theorems are exact, so simulations cannot make them more certain. They answer two other questions. Where in the allowed region do turbulent flows really lie? And how well does the stationary law describe a flow that is observed only for a limited time?
+
+\emph{How stationary are the runs?} We measure each turbulent diffusivity in two ways, by the flux and by the dissipation of variance. In a stationary state the two agree (Lemma~\ref{lem:nusselt}). We call the largest relative difference among the scalars of a run its \emph{mismatch}. Many runs were too short for the slowly diffusing scalars, and only $22$ of the $57$ have a mismatch of at most $10\%$. These are drawn with filled symbols, and we call the others \emph{drifting}. This number does not use the correlations of the gradients, so it does not favor runs that agree with the theorems.
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.80\textwidth]{figures/fig_parity.pdf}
+\caption{The correlation of the gradients of two scalars, measured directly at the small scales, against the value that Theorems~\ref{thm:envelope} and~\ref{thm:nonparallel} give from the bulk fluxes. Filled symbols: $30$ pairs of scalars from the $22$ runs with a mismatch of at most $10\%$. Stars: $7$ pairs with tilted mean gradients, for which the mismatch was not recorded. Open circles: $57$ pairs from drifting runs.}
+\label{fig:parity}
+\end{figure}
+
+\emph{The identity.} Figure~\ref{fig:parity} compares the correlation of the gradients, measured directly, with the formula~\eqref{eq:cross-id}. The closer a run is to a stationary state, the better the two agree (Table~\ref{tab:mismatch}). When the drift terms of Theorem~\ref{thm:finite} are included, the balance of the cross-variance closes in every run, with a relative residual of at most $2\%$ for salt fingers and below $1\%$ in all other runs. Where the balances of the variances were recorded, they close as well; the largest residual, $6.8\%$ for the salinity, belongs to a drifting run of salt fingers.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Difference between the measured correlation of the gradients and the formula~\eqref{eq:cross-id}, for all runs whose mismatch is at most the given value.}
+\label{tab:mismatch}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Mismatch at most & Runs & Pairs of scalars & Median difference & Largest difference\\
+\midrule
+$2\%$ & $7$ & $9$ & $0.0005$ & $0.003$\\
+$5\%$ & $15$ & $23$ & $0.0024$ & $0.008$\\
+$10\%$ & $22$ & $30$ & $0.0041$ & $0.042$\\
+all runs & $57$ & $87$ & $0.022$ & $0.62$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.84\textwidth]{figures/fig_flux_ratios.pdf}
+\caption{Flux ratios and their bounds. (a) Salt fingers at $\Prandtl=7$: the turbulent flux ratio against $\tau R_\rho$. The bounds $\tau R_\rho\le\gamma_{\mathrm{SF}}^{\mathrm{turb}}<1$ come together at $\tau R_\rho=1$. (b) The same runs, if the dissipation was recorded: the ratio of heat flux and dissipation, measured directly, with the lower bound of Theorem~\ref{thm:pinch}(ii). Symbols as in (a). (c) Semiconvection at $\Prandtl=\tau=0.05$ and $0.03$: the total flux ratio against $R_0$, with the lower bound $\tau R_0$ of Theorem~\ref{thm:ddc}. The horizontal lines show Stern's value $\sqrt\tau$ for a sharp interface. Open symbols: drifting runs.}
+\label{fig:flux_ratios}
+\end{figure}
+
+\emph{Salt fingers.} The runs cover $\tau=0.25$, $0.1$ and $0.05$; for sea water $\tau$ is smaller still, about $0.01$. In three of the $19$ runs almost no convection developed. We leave them out of the figures (Appendix~\ref{app:dns}), except for Figure~\ref{fig:parity}, because the identity holds for weak motion too. The others lie inside the allowed region of Theorem~\ref{thm:ddc}, and with growing density ratio they are squeezed into its corner (Figures~\ref{fig:front_ddc} and~\ref{fig:flux_ratios}(a)). For $\tau=0.25$, excluding the drifting run, the turbulent flux ratio falls and then rises, reaching its lowest value $0.769$ at $R_\rho=1.6$; Theorem~\ref{thm:pinch}(i) requires an interior minimum on every continuous branch that initially decreases and continues to the limit $R_\rho \to 1/\tau$ as the Rayleigh number grows. For $\tau=0.1$ the runs suggest the same, with the least value $0.651$ at $R_\rho=2$, but the neighboring runs are drifting. The ratio $\Gamma_{\mathrm{SF}}$ of heat flux and dissipation lies between $1.7$ and $8.5$, far above $0.20$ (Figure~\ref{fig:flux_ratios}(b)). At its largest value, for $\tau=0.25$ and $R_\rho=3.3$, the direct measurement and the value computed from the flux ratio agree to $0.03\%$.
+
+\emph{Semiconvection.} All $19$ runs satisfy the bounds of Theorem~\ref{thm:ddc}(ii). They also show how these are related to Stern's value $\sqrt\tau$ for a sharp interface. At low $R_0$ the total flux ratio in the bulk falls below $\sqrt\tau$, as earlier simulations found~\cite{Rosenblum2011,Mirouh2012,Wood2013,Garaud2018}, but it stays above $\tau R_0$. At high $R_0$ our bound is the larger one, and the runs come close to it: for $\tau=0.03$ and $R_0=10$ the total flux ratio is $0.313$, the bound is $0.300$, and $\sqrt\tau=0.173$ (Figure~\ref{fig:flux_ratios}(c)).
+
+\emph{Three scalars.} Isotropic turbulence, strong rotation and stratification take the flow to very different places in the allowed region of Figure~\ref{fig:front_three}. In the isotropic runs the turbulent diffusivities approach each other as the Reynolds number grows: from $\Rey_\lambda=3$ to $333$ the ratio $K_2/K_1$ falls from $4.4$ to $1.6$ and $K_3/K_2$ from $2.4$ to $1.05$. The correlation $\rho_{13}$ drops from $0.52$ to near its stationary lower bound $0.198$, and stands at $0.26$ in the last run. All these runs are still drifting, so we take this as a hint and not as a measurement. In a drifting run the measured correlation can also lie slightly below the bound~\eqref{eq:reynolds-floor} for stationary flows. This happens for $13$ of the $39$ pairs, and Theorem~\ref{thm:finite} accounts for it.
+
+\emph{Plates and tilted gradients.} In the six runs between plates, $\Nu_j\ge\Nu_i$ holds for fixed values and for fixed fluxes, and the Nusselt numbers obtained from the difference of the scalars between the plates satisfy~\eqref{eq:nu-envelope} in every run. In one drifting run with fixed fluxes, the Nusselt numbers estimated from the interior flux violate the upper bound, $17.7$ against $16$; this shows how far the run still is from a stationary state. In the simulation with nine scalars, the cross-diffusivity $K_{0j}$ of Theorem~\ref{thm:nonparallel} is not zero when two mean gradients are orthogonal, and it stays within its bound at all seven angles.
+
+\section{Discussion}
+\label{sec:discussion}
+
+The law~\eqref{eq:law} uses three properties: the diffusivities are constant, the flow is incompressible, and the scalars have no sources in the interior. Compressibility, temperature- or salinity-dependent diffusivities, a nonlinear equation of state, or radiative and chemical sources add explicit terms to~\eqref{eq:scalar-pde}, and the same multiplication then yields an identity with corresponding extra terms. The law also needs parallel mean gradients (Theorem~\ref{thm:nonparallel} gives its form for other directions, in the periodic box), and the same kind of condition at the walls for all scalars. If one scalar is held at fixed values and another one at fixed fluxes, the boundary terms in the cross-variance balance of Lemma~\ref{lem:cross-balance} need not vanish, and our proof does not apply. For a closure model the law is a simple test. Any set of turbulent diffusivities that a model predicts for several scalars should give a positive semidefinite matrix.
+
+Proposition~\ref{prop:complete} says that inside the allowed region no further condition on the turbulent diffusivities holds for all flows in the periodic box. What we do not know is where inside the allowed region \emph{turbulent} flows lie. Reynolds analogy corresponds to one point of it. By Theorem~\ref{thm:envelope}, this point can be recognized at the smallest scales, because there the correlation of the gradients takes its least possible value.
+
+\begin{conjecture}[Least correlation at high Reynolds number]\label{conj:floor}
+Let two passive scalars with $\tau=\kappa_j/\kappa_i<1$ and parallel mean gradients be carried by statistically stationary turbulence in a periodic box, stirred isotropically at large scales. Then, as $\Rey\to\infty$ with $\nu/\kappa_i$ and $\nu/\kappa_j$ fixed,
+\[
+  |\rho_{ij}|\longrightarrow\frac{2\sqrt\tau}{1+\tau}.
+\]
+\end{conjecture}
+
+By Theorem~\ref{thm:envelope} this is the same as $K_j/K_i\to1$. De Szoeke~\cite{DeSzoeke1998} argued for the least correlation from an additional principle, and Yeung~\cite{Yeung1998} reported that in simulations with mean gradients the correlation of the gradients is given by the molecular diffusivities alone. We expect this limit because eddies should dominate the mixing once molecular diffusion becomes negligible. Our simulations point in this direction, but the runs at the highest Reynolds numbers are still drifting. For heat and salt in sea water the limit would be $0.198$.
+
+\begin{question}[Stationary states without forcing]\label{q:subcritical}
+Which points of the region in Figure~\ref{fig:front_ddc} are reached by stationary flows without forcing, for a given Prandtl number? Theorem~\ref{thm:ddc} allows semiconvection up to $R_0=1/\tau$, but at large Rayleigh number the linear instability ends at $R_0=(1+\Prandtl)/(\Prandtl+\tau)$~\cite{Balmforth2006}. For heat and salt in water these values are $100$ and about $1.1$. Between plates, steady convection of finite amplitude is known beyond the linear limit when $\tau$ is small enough~\cite{HuppertMoore1976,Proctor1981}. For salt fingers we know exact flows only on the upper edge $K_S/K_T=1/\tau$.
+\end{question}
+
+\begin{question}[Variable diffusivity]\label{q:variable}
+Does an exact order between the Nusselt numbers of composition and heat survive in anelastic or compressible stellar convection, where the thermal diffusivity $\kappa_T(z)$ varies with depth?
+\end{question}
+
+\begin{question}[Where the flux ratio is least]\label{q:minimum}
+Theorem~\ref{thm:pinch}(i) does not say at which density ratio $R_\rho^*$ the flux ratio of salt fingers is least, and it does not control the total flux ratio, on which the formation of staircases depends. Can the law, combined with the background method~\cite{Balmforth2006}, give rigorous bounds on $R_\rho^*$ and on the height of the steps at finite $\Ray$?
+\end{question}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\appendix
+
+\section{Fixed fluxes, and shear flows in the box}
+\label{app:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:envelope}\textup{(iii)} in \textup{(N)}, and of Theorem~\ref{thm:envelope}\textup{(v)}]
+To prove~\eqref{eq:nu-envelope} in \textup{(N)}, write $q_i := c_i / G_i^{\mathrm{flux}}$ and $a_i := K_i^{\mathrm{N}}/\kappa_i = 1 - (\Nu_i^{\mathrm{N}})^{-1} \in (0,1)$. By Lemma~\ref{lem:nusselt}(ii), $\langle\partial_z q_i\rangle = G_i^{\mathrm{eff}}/G_i^{\mathrm{flux}} - 1 = -a_i$, so the vertical component of $\nabla q_i + a_i\hat{\mathbf{z}}$ has average zero, and the inner products of these fields form the positive semidefinite matrix
+\begin{equation*}
+  B_{ij}^{\mathrm{N}} := \big\langle (\nabla q_i + a_i\hat{\mathbf{z}})\cdot(\nabla q_j + a_j\hat{\mathbf{z}})\big\rangle
+  = \langle\nabla q_i\cdot\nabla q_j\rangle - a_i a_j
+  = \frac{\kappa_i a_i + \kappa_j a_j}{\kappa_i + \kappa_j} - a_i a_j \succeq 0.
+\end{equation*}
+We multiply it from both sides by the diagonal matrix $D := \diag(\Nu_1^{\mathrm{N}},\dots,\Nu_M^{\mathrm{N}})$ where $\Nu_i^{\mathrm{N}} = (1 - a_i)^{-1} > 0$. This gives
+\begin{equation*}
+  (D\mathbf{B}^{\mathrm{N}} D)_{ij}
+  = \frac{\kappa_i a_i(1-a_j) + \kappa_j a_j(1-a_i)}{(\kappa_i + \kappa_j)(1-a_i)(1-a_j)}
+  = \frac{\kappa_i(\Nu_i^{\mathrm{N}} - 1) + \kappa_j(\Nu_j^{\mathrm{N}} - 1)}{\kappa_i + \kappa_j}
+  = \frac{K_i^{\mathrm{eff}} + K_j^{\mathrm{eff}}}{\kappa_i + \kappa_j} \succeq 0.
+\end{equation*}
+This is the matrix $\mathbf{A}$ with $K_i^{\mathrm{eff}} = \kappa_i(\Nu_i^{\mathrm{N}} - 1)$ in place of $K_i$. As before, the determinants for pairs, $(D\mathbf{B}^{\mathrm{N}} D)_{ii}(D\mathbf{B}^{\mathrm{N}} D)_{jj} \ge (D\mathbf{B}^{\mathrm{N}} D)_{ij}^2$, yield $\tau_{ij} \le K_j^{\mathrm{eff}}/K_i^{\mathrm{eff}} \le \tau_{ij}^{-1}$, which is~\eqref{eq:nu-envelope} in \textup{(N)} (and yields $\widetilde{\mathbf{G}}(\mathbf{K}^{\mathrm{eff}}) \succeq 0$ for any $M \ge 2$).
+
+Finally, for $\mathbf{u} = W\cos(kx)\cos(\omega t)\hat{\mathbf{z}}$, the exact time-periodic solution of~\eqref{eq:scalar-pde} is $c_i(x,t) = -G_i W\cos(kx)[\kappa_i k^2\cos(\omega t) + \omega\sin(\omega t)]/[\omega^2 + (\kappa_i k^2)^2]$, yielding $K_i(\omega)$ and $K_j(\omega)/K_i(\omega) = \tau_{ij}(\omega^2 + \kappa_i^2 k^4)/(\omega^2 + \kappa_j^2 k^4)$, which achieves all stated limits and equals $1$ at $\omega_* = k^2\sqrt{\kappa_i\kappa_j}$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:complete}]
+The equations of the scalars are linear for this flow, and different frequencies do not interact in the time average. By Theorem~\ref{thm:envelope}(v) the turbulent diffusivities are therefore
+\[
+  K_i=\sum_m a_m v_i(\lambda_m),\qquad v_i(\lambda)=\frac{\kappa_i}{\kappa_i^2+\lambda^2},\quad \lambda_m=\frac{\omega_m}{k^2},
+\]
+with $a_m=W_m^2/(4k^2)$ if $\omega_m>0$ and $a_m=W_m^2/(2k^2)$ if $\omega_m=0$. So every point of the convex cone $\mathcal C$ generated by the vectors $v(\lambda)=(v_1(\lambda),\dots,v_M(\lambda))$, $\lambda\ge0$, is attained. We show that $K=(K_1,\dots,K_M)$ lies in $\mathcal C$.
+
+The vectors $v(\lambda)$ span $\mathbb{R}^M$, because the numbers $\kappa_i^2$ are distinct. Hence $\mathcal C$ has interior points, and $K$ is one of them if $y\cdot K>0$ for every $y\ne0$ in $\mathbb{R}^M$ such that $y\cdot v(\lambda)\ge0$ for all $\lambda\ge0$. Take such a vector $y$. Then
+\[
+  \sum_i\frac{y_i\kappa_i}{\kappa_i^2+\lambda^2}=\frac{P(\lambda^2)}{\prod_i(\kappa_i^2+\lambda^2)}
+\]
+with a real polynomial $P\not\equiv0$ of degree at most $M-1$ that is nonnegative on $[0,\infty)$. We factor $P$. A root $-a^2\le0$ contributes $\lambda^2+a^2=|a+\mathrm i\lambda|^2$, a root $b^2>0$ has even order and contributes $(\lambda^2-b^2)^2=|b^2+(\mathrm i\lambda)^2|^2$, and a pair of complex roots $c,\bar c$ contributes $|(\mathrm i\lambda)^2+e\,\mathrm i\lambda+|c||^2$ with $e^2=2|c|-2\operatorname{Re}c$. So there is a real polynomial $N$ of degree at most $M-1$ with $P(\lambda^2)=|N(\mathrm{i}\lambda)|^2$. By partial fractions, $N(s)/\prod_i(\kappa_i+s)=\sum_i z_i/(\kappa_i+s)$ with a real vector $z\ne0$. From
+\[
+  \frac{1}{(\kappa_i+\mathrm{i}\lambda)(\kappa_j-\mathrm{i}\lambda)}=\frac{1}{\kappa_i+\kappa_j}\Big(\frac1{\kappa_i+\mathrm{i}\lambda}+\frac1{\kappa_j-\mathrm{i}\lambda}\Big)
+\]
+we obtain
+\[
+  \Big|\sum_i\frac{z_i}{\kappa_i+\mathrm{i}\lambda}\Big|^2=\sum_i\Big(2z_i\sum_j\frac{z_j}{\kappa_i+\kappa_j}\Big)\frac{\kappa_i}{\kappa_i^2+\lambda^2}.
+\]
+The functions $\kappa_i/(\kappa_i^2+\lambda^2)$ of $\lambda$ are linearly independent, and so $y_i=2z_i\sum_j z_j/(\kappa_i+\kappa_j)$. Therefore
+\[
+  y\cdot K=\sum_{i,j}\frac{2K_iz_iz_j}{\kappa_i+\kappa_j}=\sum_{i,j}\frac{K_i+K_j}{\kappa_i+\kappa_j}\,z_iz_j>0,
+\]
+because the matrix is positive definite.
+\end{proof}
+
+\section{The simulations}
+\label{app:dns}
+
+All simulations are three-dimensional and use double precision. The method is pseudospectral, with the two-thirds rule against aliasing. The viscous and diffusive terms are integrated exactly by an integrating factor, and the other terms by a second-order Runge--Kutta method with a time step that adapts to the velocity. Periodic boxes have $96^3$ to $160^3$ points. For the runs that the scalars drive, the sides are $24$ to $40$ (salt fingers) and $50$ or $60$ (semiconvection) in units of $(\kappa_T\nu/(g\alpha|G_T|))^{1/4}$. The layers between plates have $48^3$ to $64^3$ points and stress-free plates; there the scalars are expanded in sines for fixed values and in cosines for fixed fluxes. Each run first develops for some time and is then measured over a window, whose length was limited by computing time. A run gives the turbulent diffusivities $K_i$ and, independently of them, the correlations $\rho_{ij}$ of the gradients.
+
+Two numbers describe the quality of a run. The \emph{mismatch} is $\max_i|K_i^{\mathrm{flux}}-K_i^{\mathrm{diss}}|/K_i^{\mathrm{flux}}$, where the two diffusivities come from the flux and from the dissipation of variance; it vanishes in a stationary state. The \emph{residual} is the discrepancy between the two sides of the balance~\eqref{eq:cross-fin} over the measured window, including all drift terms, divided by its dissipation term. It tests the simulation itself and should be small whether or not the flow is stationary. In the tables, $\rho$ is given as measured directly and as computed from~\eqref{eq:cross-id}.
+
+\subsection{Salt fingers}
+\label{sec:suite1}
+
+There are $19$ runs with $\Prandtl = 7$: eight for $\tau = 0.25$ with $R_\rho$ from $1.2$ to $3.6$, ten for $\tau = 0.10$ with $R_\rho$ from $1.4$ to $8.5$, and one for $\tau=0.05$ with $R_\rho=3$. Two of them have $160^3$ points ($\tau = 0.10$, $R_\rho = 2$, and $\tau = 0.05$, $R_\rho = 3$); Table~\ref{tab:suite1} lists twelve runs. In $16$ runs we recorded how much of the variance of the salinity gradient lies in the last $15\%$ of the wavenumbers. In five of them it is between $1.5\%$ and $5.8\%$, so that the salinity is only just resolved; in the others it is below $1\%$.
+
+Three runs carry almost no heat: $\Nu_T-1$ is about $8\times10^{-5}$ for $\tau=0.25$, $R_\rho=3.6$, about $5\times10^{-5}$ for $\tau=0.10$, $R_\rho=8.5$, and $0.008$ for $\tau=0.10$, $R_\rho=3.5$. Two of them are in the table, because the identities hold for weak motion as well, but they say nothing about turbulence. The two runs with $160^3$ points are drifting, with a mismatch of $73\%$ and $79\%$, and in the second one $\Nu_T-1$ is only $0.025$.
+
+With the diffusivities taken from the fluxes, all $19$ runs satisfy the bounds of Theorems~\ref{thm:envelope}, \ref{thm:ddc} and~\ref{thm:pinch}. With the diffusivities taken from the dissipation, six drifting runs violate the bound $\gamma_{\mathrm{SF}}^{\mathrm{turb}}<1$. The residual of the cross-variance is at most $1.97\times 10^{-2}$. In the drifting run with $160^3$ points and $\tau = 0.05$ the residual of the salinity variance reaches $6.8\%$.
+
+\begin{table}[htbp]
+\centering
+\caption{Salt fingers, $\Prandtl = 7$. The column $\Gamma_{\mathrm{SF}}$ is computed from the flux ratio as $\gamma_{\mathrm{SF}}^{\mathrm{turb}}/(1-\gamma_{\mathrm{SF}}^{\mathrm{turb}})$, and the column after it is the lower bound of Theorem~\ref{thm:pinch}(ii), rounded down. $^\dagger$Lowest sampled value for this $\tau$. $^\ddagger$Almost no motion.}
+\label{tab:suite1}
+\footnotesize
+\begin{tabular}{@{}ccccccccccc@{}}
+\toprule
+Grid & $\tau$ & $R_\rho$ & $K_S/K_T$ & $\gamma_{\mathrm{SF}}^{\mathrm{turb}}$ & $\tau R_\rho$ & $\Gamma_{\mathrm{SF}}$ & $\frac{\tau R_\rho}{1-\tau R_\rho}$ & $\rho$ measured/formula & Mismatch & Residual \\
+\midrule
+$96^3$ & $0.25$ & $1.40$ & $1.7828$ & $0.7853$ & $0.350$ & $3.657$ & $0.538$ & $0.8347/0.8337$ & $1.8\%$ & $1.30\times 10^{-4}$ \\
+$96^3$ & $0.25$ & $1.60$ & $2.0807$ & $0.7690^\dagger$ & $0.400$ & $3.329$ & $0.666$ & $0.8487/0.8543$ & $9.2\%$ & $2.64\times 10^{-4}$ \\
+$96^3$ & $0.25$ & $2.00$ & $2.5752$ & $0.7766$ & $0.500$ & $3.477$ & $1.000$ & $0.8907/0.8912$ & $0.7\%$ & $4.52\times 10^{-4}$ \\
+$96^3$ & $0.25$ & $2.50$ & $3.1055$ & $0.8050$ & $0.625$ & $4.129$ & $1.666$ & $0.9313/0.9319$ & $0.1\%$ & $9.13\times 10^{-4}$ \\
+$96^3$ & $0.25$ & $3.30$ & $3.6865$ & $0.8952$ & $0.825$ & $8.538$ & $4.714$ & $0.9827/0.9763$ & $3.0\%$ & $3.64\times 10^{-4}$ \\
+$96^3$ & $0.25$ & $3.60$ & $3.8016$ & $0.9470^\ddagger$ & $0.900$ & $17.857$ & $9.000$ & $0.9992/0.9851$ & $6.7\%$ & $3.59\times 10^{-3}$ \\
+\addlinespace
+$128^3$ & $0.10$ & $1.80$ & $2.7306$ & $0.6592$ & $0.180$ & $1.934$ & $0.219$ & $0.6450/0.6490$ & $14\%$ & $1.31\times 10^{-4}$ \\
+$128^3$ & $0.10$ & $2.00$ & $3.0743$ & $0.6505^\dagger$ & $0.200$ & $1.862$ & $0.250$ & $0.6659/0.6680$ & $1.6\%$ & $4.35\times 10^{-4}$ \\
+$128^3$ & $0.10$ & $2.50$ & $3.6216$ & $0.6903$ & $0.250$ & $2.229$ & $0.333$ & $0.7336/0.6982$ & $20\%$ & $3.35\times 10^{-4}$ \\
+$96^3$ & $0.10$ & $7.50$ & $9.3987$ & $0.7980$ & $0.750$ & $3.950$ & $3.000$ & $0.9810/0.9751$ & $2.1\%$ & $6.95\times 10^{-4}$ \\
+$96^3$ & $0.10$ & $8.50$ & $9.5259$ & $0.8923^\ddagger$ & $0.850$ & $8.285$ & $5.666$ & $0.9968/0.9804$ & $5.3\%$ & $7.48\times 10^{-3}$ \\
+$160^3$ & $0.05$ & $3.00$ & $4.7661$ & $0.6295$ & $0.150$ & $1.699$ & $0.176$ & $0.9727/0.5625$ & $79\%$ & $1.96\times 10^{-2}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The turbulent flux ratio has a minimum inside the sampled range for both values of $\tau$. For $\tau = 0.10$ the minimum lies at $R_\rho=2$ on the $128^3$ grid, where the mismatch is $1.6\%$; the neighboring runs use a different box ($L = 30$ against $36$). In the $16$ runs in which we recorded the dissipation, the ratio $\mathcal{B}_T/\varepsilon_{\mathrm{tot}}$ is also known directly. Its largest value is $8.540$, at $\tau=0.25$ and $R_\rho=3.3$, where the flux ratio gives $8.538$. In the drifting run at $R_\rho=1.2$ the two values are $3.68$ and $3.38$. The dissipation was not recorded for $R_\rho=3.6$, for $R_\rho=8.5$, and for $R_\rho=2$ on the $128^3$ grid.
+
+Theorem~\ref{thm:bpe} can be tested in the same runs. For $\tau = 0.25$ and $R_\rho = 2$ and $2.5$, where the mismatch is at most $0.74\%$, the measured mean square of the buoyancy gradient agrees with~\eqref{eq:bpe-id} within $0.75\%$ and $0.62\%$. Near the limit $R_\rho=1/\tau$ the test fails, although the residuals stay below $7.5\times 10^{-3}$: at $R_\rho=3.6$ and $8.5$ formula and measurement differ by several times the measured value. There the two terms of~\eqref{eq:bpe-id} almost cancel, and a small drift is enough to spoil the difference.
+
+Figure~\ref{fig:identity}(a) shows the correlation of the gradients against the ratio of the diffusivities, for salt fingers, semiconvection and three scalars together.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.84\textwidth]{figures/fig_identity.pdf}
+\caption{(a) The identity~\eqref{eq:cross-id}: size of the correlation of the gradients against the ratio of the turbulent diffusivities. The curves are exact and have their minimum at equal diffusivities. Filled symbols: runs in periodic boxes with a mismatch of at most $10\%$; small open symbols: drifting runs; for three scalars we show the first and the third. Stars: the steady shear flow, which reaches the right end of each curve, and a rapidly oscillating one, which comes close to the left end. (b) The bounds~\eqref{eq:nu-envelope} on the Nusselt numbers, with the runs in periodic boxes in which motion developed, except for the one with $\tau=0.0625$; colors show $\tau$ as in (a), and shapes show the kind of flow.}
+\label{fig:identity}
+\end{figure}
+
+\subsection{Semiconvection}
+\label{sec:suite2}
+
+There are $19$ runs on a $96^3$ grid, for $\Prandtl=\tau=0.05$, $0.03$ and $0.10$. The inverse density ratio $R_0$ lies on both sides of $\tau^{-1/2}$, which is $4.47$, $5.77$ and $3.16$ in the three cases. Table~\ref{tab:suite2} lists eleven runs. All $19$ satisfy the bounds of Theorem~\ref{thm:ddc}(ii). The residuals are at most $6.5\times 10^{-4}$ for the cross-variance and $3.7\times 10^{-3}$ for the variances.
+
+Many of these runs equilibrate slowly, and only five have a mismatch of at most $10\%$. A clear case is $\tau = 0.05$, $R_0 = 8.5$: the mismatch is $33\%$, the viscous dissipation and the buoyancy production differ by a factor of about two, and the measured correlation differs from the formula by $0.14$. With the drift terms of Theorem~\ref{thm:finite} its balance closes to $1.5\times 10^{-4}$.
+
+\begin{table}[htbp]
+\centering
+\caption{Semiconvection. The two flux ratios are the turbulent one and the total one, which is to be compared with $\tau R_0$ and $\sqrt\tau$.}
+\label{tab:suite2}
+\footnotesize
+\begin{tabular}{@{}cccccccccc@{}}
+\toprule
+$\Prandtl=\tau$ & $R_0$ & $K_S/K_T$ & $\gamma_{\mathrm{ODDC}}^{\mathrm{turb}}$ & $\gamma_{\mathrm{ODDC}}^{\mathrm{tot}}$ & $\tau R_0$ & $\sqrt{\tau}$ & $\rho$ measured/formula & Mismatch & Residual \\
+\midrule
+$0.05$ & $1.70$ & $0.2415$ & $0.4106$ & $0.2072$ & $0.0850$ & $0.2236$ & $0.5168/0.5380$ & $20\%$ & $1.54\times 10^{-4}$ \\
+$0.05$ & $2.50$ & $0.1835$ & $0.4588$ & $0.2144$ & $0.1250$ & $0.2236$ & $0.5833/0.5883$ & $2.7\%$ & $5.94\times 10^{-5}$ \\
+$0.05$ & $5.50$ & $0.1133$ & $0.6230$ & $0.3259$ & $0.2750$ & $0.2236$ & $0.8041/0.7044$ & $29\%$ & $1.46\times 10^{-4}$ \\
+$0.05$ & $8.50$ & $0.0907$ & $0.7707$ & $0.4556$ & $0.4250$ & $0.2236$ & $0.9114/0.7714$ & $33\%$ & $1.54\times 10^{-4}$ \\
+\addlinespace
+$0.03$ & $1.20$ & $0.5532$ & $0.6638$ & $0.1481$ & $0.0360$ & $0.1732$ & $0.7894/0.3512$ & $91\%$ & $9.89\times 10^{-5}$ \\
+$0.03$ & $6.50$ & $0.0665$ & $0.4324$ & $0.2193$ & $0.1950$ & $0.1732$ & $0.7374/0.6954$ & $9.6\%$ & $8.71\times 10^{-5}$ \\
+$0.03$ & $10.00$ & $0.0484$ & $0.4838$ & $0.3130$ & $0.3000$ & $0.1732$ & $0.8281/0.8015$ & $7.2\%$ & $1.61\times 10^{-4}$ \\
+$0.03$ & $13.00$ & $0.0540$ & $0.7023$ & $0.4055$ & $0.3900$ & $0.1732$ & $0.8760/0.7626$ & $26\%$ & $2.48\times 10^{-4}$ \\
+\addlinespace
+$0.10$ & $1.60$ & $0.2986$ & $0.4778$ & $0.2869$ & $0.1600$ & $0.3162$ & $0.6684/0.6832$ & $16\%$ & $2.09\times 10^{-5}$ \\
+$0.10$ & $2.20$ & $0.2433$ & $0.5354$ & $0.3043$ & $0.2200$ & $0.3162$ & $0.7329/0.7246$ & $3.1\%$ & $6.72\times 10^{-5}$ \\
+$0.10$ & $4.50$ & $0.1420$ & $0.6388$ & $0.4681$ & $0.4500$ & $0.3162$ & $0.9234/0.8713$ & $14\%$ & $1.56\times 10^{-4}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For $R_0 < \tau^{-1/2}$ the total flux ratio falls below $\sqrt\tau$ for all three values of $\tau$. This happens in five runs of the table: $0.207$ and $0.214$ against $0.224$ for $\tau = 0.05$, $0.287$ and $0.304$ against $0.316$ for $\tau = 0.10$, and $0.148$ against $0.173$ for $\tau = 0.03$. The mismatch is about $3\%$ in two of them. The turbulent flux ratio stays above $\sqrt\tau$ in these runs. For $R_0 > \tau^{-1/2}$ the total flux ratio comes within $4.0\%$ of the bound $\tau R_0$ at $\tau = 0.03$, $R_0 = 13$, and within $4.1\%$ at $\tau = 0.10$, $R_0 = 4.5$; both runs are drifting.
+
+\subsection{Three scalars in stirred turbulence}
+\label{sec:suite3}
+
+There are $13$ runs with three scalars, on grids of $96^3$, $128^3$ and $160^3$ points. In twelve of them the molecular diffusivities are $1:0.1:0.01$, and in one they are $1:0.25:0.0625$. The turbulence is isotropic, rotating at rate $\Omega$, or stably stratified with buoyancy frequency $N$. Table~\ref{tab:suite3} lists ten runs.
+
+\begin{table}[htbp]
+\centering
+\caption{Three scalars with $\kappa_1:\kappa_2:\kappa_3 = 1:0.1:0.01$. Here $\max|\Delta G|$ is the largest difference between an entry of the measured correlation matrix and the formula of Theorem~\ref{thm:envelope}. Under strong rotation the flow forms columns, and the slowest scalar equilibrates very slowly.}
+\label{tab:suite3}
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+Turbulence & Grid & $\Rey_\lambda$ & $K_2/K_1$ & $K_3/K_2$ & $\rho_{13}$ & $\max|\Delta G|$ & $\lambda_{\min}(\widetilde{\mathbf{G}})$ & $\det\widetilde{\mathbf{G}}$ & Mismatch & Residual \\
+\midrule
+isotropic & $96^3$ & $3.1$ & $4.4364$ & $2.3940$ & $0.5201$ & $0.1816$ & $0.1821$ & $0.2575$ & $57\%$ & $1.17\times 10^{-5}$ \\
+isotropic & $96^3$ & $24.7$ & $3.2337$ & $1.5042$ & $0.4462$ & $0.1830$ & $0.2238$ & $0.3372$ & $70\%$ & $1.52\times 10^{-5}$ \\
+isotropic & $128^3$ & $91.1$ & $1.6635$ & $1.1047$ & $0.2003$ & $0.0189$ & $0.2701$ & $0.4149$ & $29\%$ & $2.43\times 10^{-4}$ \\
+isotropic & $128^3$ & $146.6$ & $1.5283$ & $1.0850$ & $0.1840$ & $0.0296$ & $0.2732$ & $0.4197$ & $58\%$ & $6.50\times 10^{-4}$ \\
+isotropic & $160^3$ & $332.6$ & $1.5575$ & $1.0485$ & $0.2575$ & $0.0709$ & $0.2724$ & $0.4188$ & $37\%$ & $1.54\times 10^{-4}$ \\
+rotating, $\Omega=2$ & $96^3$ & $144.2$ & $2.6164$ & $1.1661$ & $0.2697$ & $0.0616$ & $0.2426$ & $0.3718$ & $26\%$ & $6.34\times 10^{-4}$ \\
+rotating, $\Omega=8$ & $96^3$ & $137.2$ & $6.6499$ & $1.6926$ & $0.9853$ & $0.6237$ & $0.1043$ & $0.1549$ & $89\%$ & $3.46\times 10^{-7}$ \\
+stratified, $N=1$ & $96^3$ & $86.8$ & $1.2344$ & $0.9748$ & $0.1985$ & $0.0036$ & $0.2780$ & $0.4278$ & $4.3\%$ & $8.69\times 10^{-4}$ \\
+stratified, $N=3$ & $96^3$ & $207.9$ & $0.6779$ & $0.6352$ & $0.2603$ & $0.0533$ & $0.2696$ & $0.4115$ & $41\%$ & $1.67\times 10^{-4}$ \\
+stratified, $N=8$ & $96^3$ & $98.7$ & $0.2165$ & $0.1737$ & $0.5235$ & $0.0062$ & $0.1266$ & $0.1438$ & $2.4\%$ & $1.40\times 10^{-4}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In all $13$ runs the matrix $\widetilde{\mathbf{G}}$ is positive semidefinite, the Nusselt numbers have the order required by~\eqref{eq:nu-envelope}, and the residuals are at most $8.7\times 10^{-4}$.
+
+The isotropic runs with diffusivities $1:0.1:0.01$ (Figure~\ref{fig:reynolds}) go from $(K_2/K_1, K_3/K_2) = (4.44, 2.39)$ at $\Rey_\lambda=3.1$ to $(1.53, 1.09)$ at $\Rey_\lambda = 146.6$ and $(1.56, 1.05)$ at $\Rey_\lambda = 332.6$. Their mismatch lies between $29\%$ and $70\%$. In the run with $\Rey_\lambda = 332.6$, on $160^3$ points, $\Nu_i - 1$ is $6.96$, $108.3$ and $1135.9$ for the three scalars.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.70\textwidth]{figures/fig_reynolds.pdf}
+\caption{Isotropic turbulence with three scalars, against the Reynolds number $\Rey_\lambda$. (a) The ratios of the turbulent diffusivities approach $1$. (b) The correlation of the gradients of the first and the third scalar, with the lower bound $20/101$ of~\eqref{eq:reynolds-floor} for stationary flows. All six runs are drifting.}
+\label{fig:reynolds}
+\end{figure}
+
+Because the windows are finite, a measured correlation can lie below the stationary bound~\eqref{eq:reynolds-floor}. We counted all $39$ pairs of the $13$ runs. In $13$ pairs, from six runs, the measured value is below the bound, and in $11$ of them by more than $0.002$. For the pair $(1,3)$ alone this happens in four runs. In the example of weak stratification, $N=1$, the measured value for the pair $(2,3)$ is $0.5717$ against a bound of $0.5750$. These runs therefore test Theorem~\ref{thm:finite}. They do not show that the correlation converges to its bound.
+
+The runs with strong rotation, $\Omega=8$, and with strong stratification, $N=8$, lie near two opposite corners of the allowed region, at $(6.65, 1.69)$ and $(0.22, 0.17)$. They use the viscosity $0.06$, the forcing amplitude $0.7$ and a linear drag $0.08$ at large scales for numerical stability, so they are single points of the region and not the end of a series. At $N=8$ there is almost no turbulent transport, $\Nu_1-1\approx3\times10^{-4}$, and we leave this run out of Figure~\ref{fig:front_three}. With weak stratification, $N = 1$, the diffusivities are almost equal: $K_2/K_1 = 1.23$, $K_3/K_2 = 0.97$ and $\rho_{13} = 0.1985$, close to the bound $0.1980$.
+
+We also computed the two shear flows of Theorem~\ref{thm:envelope}(v) for $\tau=0.01$, $0.10$ and $0.25$. The steady flow reaches the upper bound. The rapidly oscillating flow comes within about one part in $10^4$ of the lower bound.
+
+\subsection{Layers between plates}
+\label{sec:suite4}
+
+There are six runs between plates, three with fixed values and three with fixed fluxes. In each group, two runs are stirred, with two and with three scalars, and one is driven by salt fingers (Table~\ref{tab:suite4}). The boundary conditions hold to $5.9\times 10^{-15}$. The entries of the measured correlation matrix agree with Theorem~\ref{thm:envelope} within $0.002$ for fixed values and within $0.032$ for fixed fluxes.
+
+With fixed fluxes there are two estimates of the Nusselt number: from the flux in the interior, and from the difference of the mean scalar between the plates. They agree in a stationary state. The second estimate satisfies~\eqref{eq:nu-envelope} in all runs, with $(\Nu_j-1)/(\Nu_i-1)=19.02\le100$ for two stirred scalars, $8.66\le16$, $29.01\le400$ and $3.35\le25$ for the three pairs of three stirred scalars, and $13.11\le16$ for salt fingers. In the run with salt fingers and fixed fluxes the mismatch is $21.5\%$, and the first estimate gives $17.72$, which violates the bound $16$. This run is not stationary, and the balance with drift terms closes to $5.7\times 10^{-3}$.
+
+\begin{table}[htbp]
+\centering
+\caption{Layers between plates. The Nusselt numbers are listed in the order of decreasing molecular diffusivity. The runs with two stirred scalars have $\tau=0.1$. For fixed values the two estimates are the same by definition.}
+\label{tab:suite4}
+\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Walls & Flow & $\Nu$ from the flux & $\Nu$ from the plates & $\max|\Delta G|$ & $\det\widetilde{\mathbf{G}}$ & Mismatch & Residual \\
+\midrule
+fixed values & stirred, two scalars & $[1.065, 2.721]$ & $[1.065, 2.721]$ & $0.0003$ & $0.5841$ & $0.4\%$ & $9.23\times 10^{-6}$ \\
+fixed values & stirred, three scalars & $[1.065, 1.679, 3.720]$ & $[1.065, 1.679, 3.720]$ & $0.0005$ & $0.0413$ & $0.4\%$ & $1.09\times 10^{-5}$ \\
+fixed values & salt fingers, $R_\rho=2$ & $[1.211, 3.150]$ & $[1.211, 3.150]$ & $0.0019$ & $0.2102$ & $2.0\%$ & $6.85\times 10^{-3}$ \\
+fixed fluxes & stirred, two scalars & $[1.113, 2.983]$ & $[1.114, 3.167]$ & $0.0030$ & $0.6543$ & $1.6\%$ & $3.06\times 10^{-6}$ \\
+fixed fluxes & stirred, three scalars & $[1.113, 1.950, 3.726]$ & $[1.114, 1.987, 4.305]$ & $0.0074$ & $0.0257$ & $4.6\%$ & $3.06\times 10^{-6}$ \\
+fixed fluxes & salt fingers, $R_\rho=1.8$ & $[1.072, 2.270]$ & $[1.045, 1.593]$ & $0.0313$ & $0.2689$ & $21\%$ & $5.71\times 10^{-3}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Tilted mean gradients}
+\label{sec:tilted}
+
+One simulation on a $96^3$ grid carries nine scalars at the same time. The mean gradients of seven of them form the angles $0^\circ, 30^\circ,\dots,180^\circ$ with a reference gradient $\mathbf g_0$, and three gradients are mutually orthogonal. Figure~\ref{fig:tilted} shows the cross-diffusivity $K_{0j}$ of Theorem~\ref{thm:nonparallel}. At $90^\circ$ it is $0.15$ and not zero, far below its bound of $5.0$; at $0^\circ$ and $180^\circ$ it is $2.61$ and $-2.61$. The measured correlations agree with~\eqref{eq:nonparallel-gram} within $0.019$, and the residuals are at most $8.1\times 10^{-5}$. For the three orthogonal gradients the matrix computed from the fluxes has least eigenvalue $0.842$ and determinant $0.975$, and the measured one has $0.858$ and $0.979$. The least eigenvalue of the full $9\times 9$ matrix is zero to machine precision.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.70\textwidth]{figures/fig_tilted.pdf}
+\caption{Mean gradients that form an angle. (a) The cross-diffusivity $K_{0j}$, with its bound from Theorem~\ref{thm:nonparallel}. (b) The correlation of the gradients, measured directly and computed from the fluxes with~\eqref{eq:nonparallel-gram}.}
+\label{fig:tilted}
+\end{figure}
+
+\subsection{Separate checks}
+\label{app:checks}
+
+We recomputed all numbers that follow from the stored averages of the runs with a second program, and we checked the identities of Theorems~\ref{thm:elliptope}, \ref{thm:bpe} and~\ref{thm:nonparallel} on exact shear flows with two to four scalars and the balances of Theorem~\ref{thm:finite} in a small simulation in two dimensions. The full fields of the simulations were not stored, so the residuals, the errors at the boundaries, the least eigenvalue of the $9\times9$ matrix and the entries of the $3\times3$ matrices for orthogonal gradients are reported as the simulations gave them.
+
+
+\FloatBarrier
+
+\begin{thebibliography}{47}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Schmitt(1994)]{Schmitt1994}
+Raymond~W. Schmitt.
+\newblock Double diffusion in oceanography.
+\newblock \emph{Annual Review of Fluid Mechanics}, 26:\penalty0 255--285, 1994.
+\newblock \doi{10.1146/annurev.fl.26.010194.001351}.
+
+\bibitem[Radko(2013)]{Radko2013}
+Timour Radko.
+\newblock \emph{Double-Diffusive Convection}.
+\newblock Cambridge University Press, Cambridge, 2013.
+\newblock \doi{10.1017/CBO9781139034173}.
+
+\bibitem[Moll et~al.(2017)Moll, Garaud, Mankovich, and Fortney]{Moll2017}
+R.~Moll, P.~Garaud, C.~Mankovich, and J.~J. Fortney.
+\newblock Double-diffusive erosion of the core of {J}upiter.
+\newblock \emph{The Astrophysical Journal}, 849\penalty0 (1):\penalty0 24,
+  2017.
+\newblock \doi{10.3847/1538-4357/aa8d74}.
+
+\bibitem[Garaud(2018)]{Garaud2018}
+Pascale Garaud.
+\newblock Double-diffusive convection at low {P}randtl number.
+\newblock \emph{Annual Review of Fluid Mechanics}, 50:\penalty0 275--298, 2018.
+\newblock \doi{10.1146/annurev-fluid-122316-045234}.
+
+\bibitem[Jackson and Rehmann(2003)]{JacksonRehmann2003}
+P.~Ryan Jackson and Chris~R. Rehmann.
+\newblock Laboratory measurements of differential diffusion in a diffusively
+  stable, turbulent flow.
+\newblock \emph{Journal of Physical Oceanography}, 33:\penalty0 1592--1603,
+  2003.
+\newblock \doi{10.1175/2405.1}.
+
+\bibitem[Yeung and Pope(1993)]{YeungPope1993}
+P.~K. Yeung and S.~B. Pope.
+\newblock Differential diffusion of passive scalars in isotropic turbulence.
+\newblock \emph{Physics of Fluids A: Fluid Dynamics}, 5\penalty0 (10):\penalty0
+  2467--2478, 1993.
+\newblock \doi{10.1063/1.858760}.
+
+\bibitem[Yeung(1998)]{Yeung1998}
+P.~K. Yeung.
+\newblock Correlations and conditional statistics in differential diffusion:
+  {S}calars with uniform mean gradients.
+\newblock \emph{Physics of Fluids}, 10\penalty0 (10):\penalty0 2621--2635,
+  1998.
+\newblock \doi{10.1063/1.869775}.
+
+\bibitem[Gargett and Holloway(1992)]{GargettHolloway1992}
+Ann~E. Gargett and Greg Holloway.
+\newblock Sensitivity of the {GFDL} ocean model to different diffusivities for
+  heat and salt.
+\newblock \emph{Journal of Physical Oceanography}, 22\penalty0 (10):\penalty0
+  1158--1177, 1992.
+\newblock \doi{10.1175/1520-0485(1992)022<1158:SOTGOM>2.0.CO;2}.
+
+\bibitem[Schmitt et~al.(2005)Schmitt, Ledwell, Montgomery, Polzin, and
+  Toole]{Schmitt2005}
+R.~W. Schmitt, J.~R. Ledwell, E.~T. Montgomery, K.~L. Polzin, and J.~M. Toole.
+\newblock Enhanced diapycnal mixing by salt fingers in the thermocline of the
+  tropical {A}tlantic.
+\newblock \emph{Science}, 308\penalty0 (5722):\penalty0 685--688, 2005.
+\newblock \doi{10.1126/science.1108678}.
+
+\bibitem[Radko(2003)]{Radko2003}
+Timour Radko.
+\newblock A mechanism for layer formation in a double-diffusive fluid.
+\newblock \emph{Journal of Fluid Mechanics}, 497:\penalty0 365--380, 2003.
+\newblock \doi{10.1017/S0022112003006785}.
+
+\bibitem[Brown et~al.(2013)Brown, Garaud, and Stellmach]{Brown2013}
+J.~M. Brown, P.~Garaud, and S.~Stellmach.
+\newblock Chemical transport and spontaneous layer formation in fingering
+  convection in astrophysics.
+\newblock \emph{The Astrophysical Journal}, 768\penalty0 (1):\penalty0 34,
+  2013.
+\newblock \doi{10.1088/0004-637X/768/1/34}.
+
+\bibitem[Caulfield(2021)]{Caulfield2021}
+C.~P. Caulfield.
+\newblock Layering, instabilities, and mixing in turbulent stratified flows.
+\newblock \emph{Annual Review of Fluid Mechanics}, 53:\penalty0 113--145, 2021.
+\newblock \doi{10.1146/annurev-fluid-042320-100458}.
+
+\bibitem[Wahl et~al.(2017)Wahl, Hubbard, Militzer, Guillot, Miguel, Movshovitz,
+  Kaspi, Helled, Reese, Galanti, Levin, Connerney, and Bolton]{Wahl2017}
+Sean~M. Wahl, William~B. Hubbard, Burkhard Militzer, Tristan Guillot, Yamila
+  Miguel, Naor Movshovitz, Yohai Kaspi, Ravit Helled, Daniel Reese, Eli
+  Galanti, Steven Levin, John~E. Connerney, and Scott~J. Bolton.
+\newblock Comparing {J}upiter interior structure models to {J}uno gravity
+  measurements and the role of a dilute core.
+\newblock \emph{Geophysical Research Letters}, 44\penalty0 (10):\penalty0
+  4649--4659, 2017.
+\newblock \doi{10.1002/2017GL073160}.
+
+\bibitem[Mankovich and Fuller(2021)]{MankovichFuller2021}
+Christopher~R. Mankovich and Jim Fuller.
+\newblock A diffuse core in {S}aturn revealed by ring seismology.
+\newblock \emph{Nature Astronomy}, 5:\penalty0 1103--1109, 2021.
+\newblock \doi{10.1038/s41550-021-01448-3}.
+
+\bibitem[Fuentes et~al.(2024)Fuentes, Hindman, Fraser, and Anders]{Fuentes2024}
+J.~R. Fuentes, Bradley~W. Hindman, Adrian~E. Fraser, and Evan~H. Anders.
+\newblock Evolution of semiconvective staircases in rotating flows:
+  Consequences for fuzzy cores in giant planets.
+\newblock \emph{The Astrophysical Journal Letters}, 975\penalty0 (1):\penalty0
+  L1, 2024.
+\newblock \doi{10.3847/2041-8213/ad84dc}.
+
+\bibitem[de~Szoeke(1998)]{DeSzoeke1998}
+Roland~A. de~Szoeke.
+\newblock The dissipation of fluctuating tracer variances.
+\newblock \emph{Journal of Physical Oceanography}, 28\penalty0 (10):\penalty0
+  2064--2074, 1998.
+\newblock \doi{10.1175/1520-0485(1998)028<2064:TDOFTV>2.0.CO;2}.
+
+\bibitem[Stern(1968)]{Stern1968}
+Melvin~E. Stern.
+\newblock {T}--{S} gradients on the micro-scale.
+\newblock \emph{Deep-Sea Research}, 15:\penalty0 245--250, 1968.
+\newblock \doi{10.1016/0011-7471(68)90001-6}.
+
+\bibitem[Avellaneda and Majda(1991)]{AvellanedaMajda1991}
+Marco Avellaneda and Andrew~J. Majda.
+\newblock An integral representation and bounds on the effective diffusivity in
+  passive advection by laminar and turbulent flows.
+\newblock \emph{Communications in Mathematical Physics}, 138:\penalty0
+  339--391, 1991.
+\newblock \doi{10.1007/BF02099496}.
+
+\bibitem[Avellaneda and Vergassola(1995)]{Avellaneda1995}
+Marco Avellaneda and Massimo Vergassola.
+\newblock Stieltjes integral representation of effective diffusivities in
+  time-dependent flows.
+\newblock \emph{Physical Review E}, 52\penalty0 (3):\penalty0 3249--3251, 1995.
+\newblock \doi{10.1103/PhysRevE.52.3249}.
+
+\bibitem[Majda and Kramer(1999)]{MajdaKramer1999}
+Andrew~J. Majda and Peter~R. Kramer.
+\newblock Simplified models for turbulent diffusion: {T}heory, numerical
+  modelling, and physical phenomena.
+\newblock \emph{Physics Reports}, 314\penalty0 (4--5):\penalty0 237--574, 1999.
+\newblock \doi{10.1016/S0370-1573(98)00083-0}.
+
+\bibitem[Murphy et~al.(2017)Murphy, Cherkaev, Xin, Zhu, and Golden]{Murphy2017}
+N.~Benjamin Murphy, Elena Cherkaev, Jack Xin, Jingyi Zhu, and Kenneth~M.
+  Golden.
+\newblock Spectral analysis and computation of effective diffusivities in
+  space-time periodic incompressible flows.
+\newblock \emph{Annals of Mathematical Sciences and Applications}, 2\penalty0
+  (1):\penalty0 3--66, 2017.
+\newblock \doi{10.4310/AMSA.2017.v2.n1.a1}.
+
+\bibitem[Balmforth et~al.(2006)Balmforth, Ghadge, Kettapun, and
+  Mandre]{Balmforth2006}
+N.~J. Balmforth, S.~A. Ghadge, A.~Kettapun, and S.~D. Mandre.
+\newblock Bounds on double-diffusive convection.
+\newblock \emph{Journal of Fluid Mechanics}, 569:\penalty0 29--50, 2006.
+\newblock \doi{10.1017/S0022112006002230}.
+
+\bibitem[Joseph(1976)]{Joseph1976}
+Daniel~D. Joseph.
+\newblock \emph{Stability of Fluid Motions {II}}, volume~28 of \emph{Springer
+  Tracts in Natural Philosophy}.
+\newblock Springer, Berlin, 1976.
+
+\bibitem[Radko(2005)]{Radko2005}
+Timour Radko.
+\newblock What determines the thickness of layers in a thermohaline staircase?
+\newblock \emph{Journal of Fluid Mechanics}, 523:\penalty0 79--98, 2005.
+\newblock \doi{10.1017/S0022112004002290}.
+
+\bibitem[Schmitt(2005)]{SchmittLectures2005}
+R.~W. Schmitt.
+\newblock Lecture notes: Salt fingers.
+\newblock
+  \href{https://ocw.mit.edu/courses/12-820-turbulence-in-the-ocean-and-atmosphere-spring-2006/}{MIT
+  OpenCourseWare} course 12.820, Turbulence in the Ocean and Atmosphere, 2005.
+
+\bibitem[ter Horst et~al.(2026)ter Horst, van~der Merwe, Vinnikov, and
+  Woerdeman]{terHorst2026}
+S.~ter Horst, A.~van~der Merwe, V.~Vinnikov, and H.~J. Woerdeman.
+\newblock Matrix-point interpolation for positive real odd functions in one and
+  several variables, 2026.
+\newblock Preprint, \href{https://arxiv.org/abs/2611.26240}{arXiv:2611.26240}
+
+\bibitem[Stern(1982)]{Stern1982}
+Melvin~E. Stern.
+\newblock Inequalities and variational principles in double-diffusive
+  turbulence.
+\newblock \emph{Journal of Fluid Mechanics}, 114:\penalty0 105--121, 1982.
+\newblock \doi{10.1017/S0022112082000068}.
+
+\bibitem[Doering and Constantin(1994)]{DoeringConstantin1994}
+Charles~R. Doering and Peter Constantin.
+\newblock Variational bounds on energy dissipation in incompressible flows:
+  Shear flow.
+\newblock \emph{Physical Review E}, 49\penalty0 (5):\penalty0 4087--4099, 1994.
+\newblock \doi{10.1103/PhysRevE.49.4087}.
+
+\bibitem[Traxler et~al.(2011)Traxler, Garaud, and Stellmach]{Traxler2011}
+A.~Traxler, P.~Garaud, and S.~Stellmach.
+\newblock Numerically determined transport laws for fingering
+  (``thermohaline'') convection in astrophysics.
+\newblock \emph{The Astrophysical Journal Letters}, 728\penalty0 (2):\penalty0
+  L29, 2011.
+\newblock \doi{10.1088/2041-8205/728/2/L29}.
+
+\bibitem[Yang et~al.(2015)Yang, van~der Poel, Ostilla-M\'onico, Sun, Verzicco,
+  Grossmann, and Lohse]{Yang2015}
+Yantao Yang, Erwin~P. van~der Poel, Rodolfo Ostilla-M\'onico, Chao Sun, Roberto
+  Verzicco, Siegfried Grossmann, and Detlef Lohse.
+\newblock Salinity transfer in bounded double diffusive convection.
+\newblock \emph{Journal of Fluid Mechanics}, 768:\penalty0 476--491, 2015.
+\newblock \doi{10.1017/jfm.2015.93}.
+
+\bibitem[Yang et~al.(2016)Yang, Verzicco, and Lohse]{Yang2016}
+Yantao Yang, Roberto Verzicco, and Detlef Lohse.
+\newblock Scaling laws and flow structures of double diffusive convection in
+  the finger regime.
+\newblock \emph{Journal of Fluid Mechanics}, 802:\penalty0 667--689, 2016.
+\newblock \doi{10.1017/jfm.2016.484}.
+
+\bibitem[Shen and Veronis(1997)]{ShenVeronis1997}
+Colin~Y. Shen and George Veronis.
+\newblock Numerical simulation of two-dimensional salt fingers.
+\newblock \emph{Journal of Geophysical Research: Oceans}, 102\penalty0
+  (C10):\penalty0 23131--23143, 1997.
+\newblock \doi{10.1029/97JC01580}.
+
+\bibitem[Middleton and Taylor(2020)]{MiddletonTaylor2020}
+L.~Middleton and J.~R. Taylor.
+\newblock A general criterion for the release of background potential energy
+  through double diffusion.
+\newblock \emph{Journal of Fluid Mechanics}, 893:\penalty0 R3, 2020.
+\newblock \doi{10.1017/jfm.2020.259}.
+
+\bibitem[Middleton et~al.(2021)Middleton, Fine, MacKinnon, Alford, and
+  Taylor]{Middleton2021}
+L.~Middleton, E.~C. Fine, J.~A. MacKinnon, M.~H. Alford, and J.~R. Taylor.
+\newblock Estimating dissipation rates associated with double diffusion.
+\newblock \emph{Geophysical Research Letters}, 48\penalty0 (15):\penalty0
+  e2021GL092779, 2021.
+\newblock \doi{10.1029/2021GL092779}.
+
+\bibitem[Middleton et~al.(2025)Middleton, Brown, and
+  Taylor]{MiddletonTaylor2025}
+L.~Middleton, J.~M. Brown, and J.~R. Taylor.
+\newblock Reconciling layering mechanisms in double-diffusive and
+  single-diffusive fluids.
+\newblock \emph{Journal of Fluid Mechanics}, 1019:\penalty0 R1, 2025.
+\newblock \doi{10.1017/jfm.2025.10539}.
+
+\bibitem[Winters et~al.(1995)Winters, Lombard, Riley, and D'Asaro]{Winters1995}
+Kraig~B. Winters, Peter~N. Lombard, James~J. Riley, and Eric~A. D'Asaro.
+\newblock Available potential energy and mixing in density-stratified fluids.
+\newblock \emph{Journal of Fluid Mechanics}, 289:\penalty0 115--128, 1995.
+\newblock \doi{10.1017/S002211209500125X}.
+
+\bibitem[Guermond et~al.(2013)Guermond, L\'eorat, Luddens, and
+  Nore]{Guermond2013}
+Jean-Luc Guermond, Jacques L\'eorat, Francky Luddens, and Caroline Nore.
+\newblock Remarks on the stability of the {N}avier--{S}tokes equations
+  supplemented with stress boundary conditions.
+\newblock \emph{European Journal of Mechanics - B/Fluids}, 39:\penalty0 1--10,
+  2013.
+\newblock \doi{10.1016/j.euromechflu.2012.11.003}.
+
+\bibitem[Xie et~al.(2017)Xie, Miquel, Julien, and Knobloch]{Xie2017}
+Jin-Han Xie, Benjamin Miquel, Keith Julien, and Edgar Knobloch.
+\newblock A reduced model for salt-finger convection in the small diffusivity
+  ratio limit.
+\newblock \emph{Fluids}, 2\penalty0 (1):\penalty0 6, 2017.
+\newblock \doi{10.3390/fluids2010006}.
+
+\bibitem[Osborn(1980)]{Osborn1980}
+T.~R. Osborn.
+\newblock Estimates of the local rate of vertical diffusion from dissipation
+  measurements.
+\newblock \emph{Journal of Physical Oceanography}, 10\penalty0 (1):\penalty0
+  83--89, 1980.
+\newblock \doi{10.1175/1520-0485(1980)010<0083:EOTLRO>2.0.CO;2}.
+
+\bibitem[Peltier and Caulfield(2003)]{PeltierCaulfield2003}
+W.~R. Peltier and C.~P. Caulfield.
+\newblock Mixing efficiency in stratified shear flows.
+\newblock \emph{Annual Review of Fluid Mechanics}, 35:\penalty0 135--167, 2003.
+\newblock \doi{10.1146/annurev.fluid.35.101101.161144}.
+
+\bibitem[Gregg et~al.(2018)Gregg, D'Asaro, Riley, and Kunze]{Gregg2018}
+M.~C. Gregg, E.~A. D'Asaro, J.~J. Riley, and E.~Kunze.
+\newblock Mixing efficiency in the ocean.
+\newblock \emph{Annual Review of Marine Science}, 10:\penalty0 443--473, 2018.
+\newblock \doi{10.1146/annurev-marine-121916-063643}.
+
+\bibitem[Ruddick and Kerr(2003)]{RuddickKerr2003}
+Barry Ruddick and Oliver Kerr.
+\newblock Oceanic thermohaline intrusions: theory.
+\newblock \emph{Progress in Oceanography}, 56\penalty0 (3--4):\penalty0
+  483--497, 2003.
+\newblock \doi{10.1016/S0079-6611(03)00029-6}.
+
+\bibitem[Rosenblum et~al.(2011)Rosenblum, Garaud, Traxler, and
+  Stellmach]{Rosenblum2011}
+E.~Rosenblum, P.~Garaud, A.~Traxler, and S.~Stellmach.
+\newblock Turbulent mixing and layer formation in double-diffusive convection:
+  {T}hree-dimensional numerical simulations and theory.
+\newblock \emph{The Astrophysical Journal}, 731\penalty0 (1):\penalty0 66,
+  2011.
+\newblock \doi{10.1088/0004-637X/731/1/66}.
+
+\bibitem[Mirouh et~al.(2012)Mirouh, Garaud, Stellmach, Traxler, and
+  Wood]{Mirouh2012}
+G.~M. Mirouh, P.~Garaud, S.~Stellmach, A.~L. Traxler, and T.~S. Wood.
+\newblock A new model for mixing by double-diffusive convection
+  (semi-convection). {I}. {T}he conditions for layer formation.
+\newblock \emph{The Astrophysical Journal}, 750\penalty0 (1):\penalty0 61,
+  2012.
+\newblock \doi{10.1088/0004-637X/750/1/61}.
+
+\bibitem[Wood et~al.(2013)Wood, Garaud, and Stellmach]{Wood2013}
+T.~S. Wood, P.~Garaud, and S.~Stellmach.
+\newblock A new model for mixing by double-diffusive convection
+  (semi-convection). {II}. {T}he transport of heat and composition through
+  layers.
+\newblock \emph{The Astrophysical Journal}, 768\penalty0 (2):\penalty0 157,
+  2013.
+\newblock \doi{10.1088/0004-637X/768/2/157}.
+
+\bibitem[Huppert and Moore(1976)]{HuppertMoore1976}
+Herbert~E. Huppert and Daniel~R. Moore.
+\newblock Nonlinear double-diffusive convection.
+\newblock \emph{Journal of Fluid Mechanics}, 78:\penalty0 821--854, 1976.
+\newblock \doi{10.1017/S0022112076002759}.
+
+\bibitem[Proctor(1981)]{Proctor1981}
+M.~R.~E. Proctor.
+\newblock Steady subcritical thermohaline convection.
+\newblock \emph{Journal of Fluid Mechanics}, 105:\penalty0 507--521, 1981.
+\newblock \doi{10.1017/S0022112081003315}.
+
+\end{thebibliography}
+
+
+\end{document}
