@@ -1,6 +1,6 @@
 # What to read
 
-This guide explains what the Lean files prove about *One Exact Law: Steady Turbulence Never Mixes Heat, Salt, and Elements More Unequally Than Molecules Do* (version 3) and where to look.
+This guide explains what the Lean files prove about *An Exact Law: Steady Turbulence Never Mixes Heat, Salt, and Elements More Unequally Than Molecules Do* (version 3) and where to look.
 
 ## The short version
 

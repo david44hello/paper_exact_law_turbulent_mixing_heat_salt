@@ -13,7 +13,7 @@ The formalized main theorems are proved using only Lean's three standard axioms,
 Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_exact_law_turbulent_mixing_heat_salt/
 <!-- LIVE-LINKS-END -->
 
-# Lean 4 formalization: One Exact Law: Steady Turbulence Never Mixes Heat, Salt, and Elements More Unequally Than Molecules Do
+# Lean 4 formalization: An Exact Law: Steady Turbulence Never Mixes Heat, Salt, and Elements More Unequally Than Molecules Do
 
 Theorem numbers as in version 3 of the paper.
 
